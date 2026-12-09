@@ -304,9 +304,19 @@ function start(renderer) {
 
   // Näytön kuva piirretään koodilla: kalenterinäkymä, joka muistuttaa ajanvarausta
   const screenCanvas = document.createElement('canvas');
-  screenCanvas.width = 1024; screenCanvas.height = 640;
+  screenCanvas.width = 1536; screenCanvas.height = 960;
   const g2 = screenCanvas.getContext('2d');
+  // Oikea kuvakaappaus Kalention hallintanäkymästä (demotili); piirretty kalenteri on varalla, kunnes kuva latautuu
+  const shot = new Image();
+  shot.onload = () => { drawScreen(screen.userData.p || 0); screenTex.needsUpdate = true; };
+  shot.src = 'assets/kalentio-hallinta.jpg';
   function drawScreen(glow) {
+    if (shot.complete && shot.naturalWidth) {
+      g2.drawImage(shot, 0, 0, 1536, 960);
+      if (glow > 0) { g2.fillStyle = `rgba(224,112,47,${glow * 0.08})`; g2.fillRect(0, 0, 1536, 960); }
+      return;
+    }
+    g2.setTransform(1.5, 0, 0, 1.5, 0, 0);
     const W = 1024, H = 640;
     g2.fillStyle = '#0d0d0f'; g2.fillRect(0, 0, W, H);
     g2.fillStyle = '#16161a'; g2.fillRect(0, 0, W, 56); g2.fillRect(0, 56, 190, H);
@@ -334,6 +344,7 @@ function start(renderer) {
       g2.fillText('Varaus', gx + d * cw + 14, gy + r * rh + 26);
     });
     if (glow > 0) { g2.fillStyle = `rgba(224,112,47,${glow * 0.12})`; g2.fillRect(0, 0, W, H); }
+    g2.setTransform(1, 0, 0, 1, 0, 0);
   }
   drawScreen(0);
   const screenTex = new THREE.CanvasTexture(screenCanvas);
