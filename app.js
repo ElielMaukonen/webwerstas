@@ -264,8 +264,9 @@ function start(renderer) {
     return g;
   };
   const LW = 32, LD = 22;
-  const alu = [mat(0xb4b8be, 1, 0.38), mat(0xe2e5e8, 1, 0.08)];
-  const keyMat = mat(0x141416, 0.3, 0.6);
+  // Hopeinen alumiini kuten MacBook Prossa: mattapintainen kuori ja hiottu reuna
+  const alu = [mat(0xd2d5da, 0.55, 0.38), mat(0xeef0f2, 0.9, 0.12)];
+  const keyMat = mat(0x111113, 0.2, 0.55);
   const laptop = new THREE.Group();
   laptop.visible = false;
   scene.add(laptop);
@@ -273,26 +274,47 @@ function start(renderer) {
   // Runko
   const base = new THREE.Mesh(slab(LW, LD, 1.6, 1.1), alu);
   laptop.add(base);
-  // Näppäimistö: 13 × 5 näppäintä yhtenä InstancedMeshinä
-  const keyGeo = slab(1.75, 1.75, 0.3, 0.2, 0.06);
-  const cols = 13, rows = 5, pitch = 2.15;
-  const keys = new THREE.InstancedMesh(keyGeo, keyMat, cols * rows + 1);
+  // Näppäimistön tumma syvennys
+  const well = new THREE.Mesh(slab(27.2, 12.1, 0.6, 0.02, 0.02), mat(0x0b0b0c, 0.3, 0.8));
+  well.position.set(0, 1.12, -LD / 2 + 7.35);
+  laptop.add(well);
+  // Näppäimistö: matala funktiorivi + 5 riviä, yksi InstancedMesh
+  const cols = 14, pitch = 1.86, ks = 1.6;
+  const keyGeo = slab(ks, ks, 0.25, 0.16, 0.05);
+  const fnGeo = slab(ks, 0.85, 0.2, 0.16, 0.05);
+  const keys = new THREE.InstancedMesh(keyGeo, keyMat, cols * 5);
+  const fnKeys = new THREE.InstancedMesh(fnGeo, keyMat, cols);
   const m4 = new THREE.Matrix4();
+  const z0 = -LD / 2 + 2.2;
+  for (let c = 0; c < cols; c++) { m4.makeTranslation((c - (cols - 1) / 2) * pitch, 1.2, z0); fnKeys.setMatrixAt(c, m4); }
   let n = 0;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    if (r === rows - 1 && c > 2 && c < 10) continue; // välilyönnin kohta
-    m4.makeTranslation((c - (cols - 1) / 2) * pitch, 1.15, -LD / 2 + 3.2 + r * pitch);
+  for (let r = 0; r < 5; r++) for (let c = 0; c < cols; c++) {
+    if (r === 4 && c > 3 && c < 10) continue; // välilyönnin kohta
+    m4.makeTranslation((c - (cols - 1) / 2) * pitch, 1.2, z0 + 1.45 + r * pitch);
     keys.setMatrixAt(n++, m4);
   }
-  const space = new THREE.Mesh(slab(7 * pitch - 0.4, 1.75, 0.3, 0.2, 0.06), keyMat);
-  space.position.set(0, 1.15, -LD / 2 + 3.2 + (rows - 1) * pitch);
-  laptop.add(space);
   keys.count = n;
-  laptop.add(keys);
-  // Kosketuslevy
-  const pad = new THREE.Mesh(slab(11, 6, 0.8, 0.05, 0.05), mat(0xa9adb3, 1, 0.22));
-  pad.position.set(0, 1.12, LD / 2 - 4.3);
+  const space = new THREE.Mesh(slab(6 * pitch - 0.26, ks, 0.25, 0.16, 0.05), keyMat);
+  space.position.set(0, 1.2, z0 + 1.45 + 4 * pitch);
+  laptop.add(keys, fnKeys, space);
+  // Kaiutinritilät näppäimistön molemmin puolin
+  const dotGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.05, 6);
+  const dots = new THREE.InstancedMesh(dotGeo, mat(0x070708, 0.2, 0.9), 2 * 5 * 34);
+  n = 0;
+  for (const side of [-1, 1]) for (let i = 0; i < 5; i++) for (let j = 0; j < 34; j++) {
+    m4.makeTranslation(side * (14.65 + (i - 2) * 0.32), 1.11, -LD / 2 + 1.6 + j * 0.33 + (i % 2) * 0.16);
+    dots.setMatrixAt(n++, m4);
+  }
+  laptop.add(dots);
+  // Leveä kosketuslevy
+  const pad = new THREE.Mesh(slab(15.5, 8.4, 0.7, 0.03, 0.04), mat(0xc4c7cc, 0.4, 0.22));
+  pad.position.set(0, 1.11, LD / 2 - 5.2);
   laptop.add(pad);
+  // Musta saranapalkki takareunassa
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, LW - 7, 20), mat(0x1a1a1c, 0.6, 0.4));
+  barrel.rotation.z = Math.PI / 2;
+  barrel.position.set(0, 1.4, -LD / 2 + 0.55);
+  laptop.add(barrel);
 
   // Kansi ja näyttö. Saranan kohta on rungon takareuna.
   const hinge = new THREE.Group();
@@ -351,17 +373,21 @@ function start(renderer) {
   screenTex.colorSpace = THREE.SRGBColorSpace;
   screenTex.anisotropy = 8;
   const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(LW - 2.6, LD - 3.6),
+    new THREE.PlaneGeometry(LW - 1.5, LD - 2.4),
     new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false })
   );
   // Näyttö kannen sisäpinnalle eli alapuolelle, kun kansi on kiinni
   screen.rotation.x = Math.PI / 2;
-  screen.position.set(0, -0.23, (LD - 1) / 2 + 0.3);
-  const bezel = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.6, LD - 1.6), new THREE.MeshBasicMaterial({ color: 0x050506 }));
+  screen.position.set(0, -0.23, (LD - 1) / 2 + 0.25);
+  const bezel = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.4, LD - 1.4), new THREE.MeshBasicMaterial({ color: 0x050506 }));
   bezel.rotation.x = Math.PI / 2;
   bezel.position.set(0, -0.22, (LD - 1) / 2);
-  hinge.add(bezel, screen);
-  for (const o of [base, lid, pad, space]) meshes.push({ mesh: o, edges: (() => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), lineMat); e.visible = false; o.add(e); return e; })() });
+  // Kameralovi näytön yläreunassa
+  const notch = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.75), new THREE.MeshBasicMaterial({ color: 0x050506 }));
+  notch.rotation.x = Math.PI / 2;
+  notch.position.set(0, -0.24, (LD - 1) / 2 + 0.25 + (LD - 2.4) / 2 - 0.37);
+  hinge.add(bezel, screen, notch);
+  for (const o of [base, lid, pad, space, well]) meshes.push({ mesh: o, edges: (() => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), lineMat); e.visible = false; o.add(e); return e; })() });
 
   /* ---------- 4. Kamerakäsikirjoitus: yksi vihje jokaista osiota kohti ---------- */
   // frame = kuinka monta yksikköä koneesta mahtuu näkyviin (koon mukaan, ei etäisyyden), polar/azim asteina,
