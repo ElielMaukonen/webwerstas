@@ -11,6 +11,7 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
+<a class="skip" href="#alku">Siirry sisältöön</a>
 
 <!-- 3D-kone piirretään tähän. Se on kiinteästi taustalla, ja sisältö vierii sen päällä. -->
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -53,8 +54,8 @@
 
   <section id="kalentio" class="sec right-space" data-cue="2">
     <div class="col">
-      <h2>Kalentio</h2>
-      <p class="lead">Paras näyte työstämme on oma tuotteemme: suomalainen ajanvarausjärjestelmä kampaamoille, korjaamoille, hierojille ja muille yrityksille, joiden asiakkaat varaavat ajan. Rakennamme ja ylläpidämme sitä itse.</p>
+      <h2>Oma tuotteemme: Kalentio</h2>
+      <p class="lead">Paras näyte työstämme: suomalainen ajanvarausjärjestelmä kampaamoille, korjaamoille, hierojille ja muille yrityksille, joiden asiakkaat varaavat ajan. Rakennamme ja ylläpidämme sitä itse.</p>
       <ul class="features">
         <li>Asiakas varaa ajan omalta varaussivultasi puhelimella milloin tahansa.</li>
         <li>Näet päivän, viikon tai kuukauden varaukset yhdellä silmäyksellä.</li>
@@ -105,6 +106,7 @@
 
 <div class="dock">
   <div class="dock-tools" id="dock-tools" hidden>
+    <span class="dock-note">Pidä painiketta pohjassa, niin kone kiihtyy. Piirustus näyttää sen rakenteen.</span>
   <button id="power" class="hold" title="Kone kiihtyy, kun pidät painiketta pohjassa" type="button" aria-describedby="power-help">
           <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring"/></svg>
           <span class="hold-label">Pidä pohjassa</span>
@@ -112,7 +114,7 @@
   <span id="power-help" class="sr">Pidä painiketta pohjassa, niin taustan kone kiihtyy.</span>
   <button id="blueprint" class="toggle" type="button" aria-pressed="false" title="Näytä kone teknisenä piirustuksena">Näytä piirustus</button>
   </div>
-  <button id="play" class="toggle" type="button" aria-expanded="false" aria-controls="dock-tools">Leiki koneella</button>
+  <button id="play" class="toggle" type="button" aria-expanded="false" aria-controls="dock-tools">Kokeile 3D-konetta</button>
 </div>
 
 </body>

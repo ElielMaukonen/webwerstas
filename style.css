@@ -77,7 +77,7 @@ p{line-height:1.6}
 /* Yhteys */
 .contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 32px;margin:40px 0 0;font-size:18px}
 .contact dt{font-size:14px;color:var(--muted);padding-top:4px}
-.copy{margin-left:10px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:500 13px var(--sans);cursor:pointer}
+.copy{margin-left:10px;padding:6px 14px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:500 13px var(--sans);cursor:pointer}
 .copy:hover{color:var(--ink)}
 .copied{margin-left:8px;font-size:13px;color:var(--accent)}
 .contact dd{margin:0;overflow-wrap:anywhere;min-width:0}
@@ -89,6 +89,9 @@ p{line-height:1.6}
 .dock{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:6;display:flex;align-items:center;gap:10px}
 .dock-tools{display:flex;align-items:center;gap:10px}
 .dock-tools[hidden]{display:none}
+.dock-note{max-width:220px;font-size:13px;line-height:1.4;color:var(--muted);text-align:right}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 16px;border-radius:8px;background:var(--ink);color:#000;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 .dock .hold{min-height:44px;padding:2px 16px 2px 2px;font-size:13px;background:#000000cc}
 .dock .hold svg{width:38px;height:38px}
 .toggle{min-height:44px;padding:0 20px;border-radius:999px;
@@ -117,10 +120,6 @@ p{line-height:1.6}
 .split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1)}
 .split.in .w>span{transform:none}
 
-/* Magneettiset napit ja kallistuvat kortit (app.js) */
-.magnetic{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
-.tilt{transform-style:preserve-3d;will-change:transform}
-.steps li.tilt.in{transition:transform .25s ease-out,border-color .3s,opacity .9s}
 
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:#ede6d655}
@@ -138,7 +137,10 @@ p,li{text-wrap:pretty}
 
 /* Puhelin: teksti kulkee koneen päällä, joten taustaa tummennetaan tekstin alla */
 @media (max-width:800px){
-  .sec,.left-space,.right-space,.bottom{justify-content:flex-start;align-items:flex-start;padding-top:36vh;padding-bottom:72px;min-height:100vh}
+  #alku{padding-top:36vh}
+  .kshot{display:block}
+  .copy{min-height:44px}
+  .sec,.left-space,.right-space,.bottom{justify-content:flex-start;align-items:flex-start;padding-top:24vh;padding-bottom:72px;min-height:100vh}
   .col{background:linear-gradient(#00000000,#000000d9 18%);padding:40px 20px 0;margin:0 -20px;width:calc(100% + 40px);max-width:none}
   h1{font-size:36px}
   .lead{font-size:16px;margin-top:20px}
@@ -149,10 +151,10 @@ p,li{text-wrap:pretty}
   .steps li{padding:0 0 26px}
   .steps li::before{left:-27px;top:5px}
   .top{flex-wrap:nowrap;gap:16px}
-  .top nav{flex-wrap:nowrap;gap:16px;font-size:14px}
+  .top nav{flex-wrap:nowrap;gap:11px;font-size:13px}
   .top nav a{white-space:nowrap}
-  .top nav a[href="#tyotapa"]{display:none}
-  .logo{white-space:nowrap;font-size:18px}
+  .logo{white-space:nowrap;font-size:16px}
+  .top{padding-left:16px;padding-right:16px}
   .dock{display:none}
   #alku .col::before,#palvelut .col::before,#tyotapa .col::before{display:none}
 }

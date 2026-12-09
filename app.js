@@ -26,7 +26,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const open = tools.hidden;
     tools.hidden = !open;
     play.setAttribute('aria-expanded', String(open));
-    play.textContent = open ? 'Sulje' : 'Leiki koneella';
+    play.textContent = open ? 'Sulje' : 'Kokeile 3D-konetta';
   });
   // Sähköpostiosoitteen kopiointi, jos koneella ei ole sähköpostiohjelmaa
   for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
@@ -76,26 +76,6 @@ function updateProgress() {
 }
 addEventListener('scroll', updateProgress, { passive: true });
 updateProgress();
-
-// Magneettiset napit ja kallistuvat kortit: vain hiirellä, ei jos käyttäjä on vähentänyt liikettä
-if (matchMedia('(pointer: fine)').matches && !reduceMotion) {
-  for (const b of document.querySelectorAll('.magnetic')) {
-    b.addEventListener('pointermove', (e) => {
-      const r = b.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
-      b.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  }
-  for (const c of document.querySelectorAll('.tilt')) {
-    c.addEventListener('pointermove', (e) => {
-      const r = c.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      c.style.transform = `perspective(700px) rotateX(${-y * 8}deg) rotateY(${x * 10}deg) translateZ(0)`;
-    });
-    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-  }
-}
 
 addEventListener('scroll', updateReveals, { passive: true });
 addEventListener('resize', updateReveals);
@@ -546,13 +526,14 @@ function start(renderer) {
   powerBtn.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // Piirustustila: pinnat pois, pelkät reunaviivat näkyviin
+  const hiddenMat = new THREE.MeshBasicMaterial({ visible: false }); // piirustustilan yhteinen näkymätön materiaali
   const bpBtn = document.getElementById('blueprint');
   bpBtn.addEventListener('click', () => {
     const on = bpBtn.getAttribute('aria-pressed') !== 'true';
     bpBtn.setAttribute('aria-pressed', String(on));
     for (const { mesh, edges } of meshes) {
       edges.visible = on;
-      mesh.material = on ? new THREE.MeshBasicMaterial({ visible: false }) : mesh.userData.mats;
+      mesh.material = on ? hiddenMat : mesh.userData.mats;
     }
   });
   for (const m of meshes) m.mesh.userData.mats = m.mesh.material;
