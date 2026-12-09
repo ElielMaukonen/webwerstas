@@ -41,7 +41,7 @@ main{position:relative;z-index:2}
 .hint{margin:40px 0 0}
 h1,h2{margin:0;font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1}
 h3{font-stretch:112%}
-h1{font-size:clamp(34px,min(4.3vw,6.6vh),62px)}
+h1{font-size:clamp(34px,min(3.9vw,6vh),56px)}
 h2{font-size:clamp(32px,4.2vw,58px)}
 h3{margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-.02em}
 .lead{margin:28px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#cfc8b9;max-width:520px}
@@ -130,7 +130,7 @@ p,li{text-wrap:pretty}
 #hinnat .col,#palvelut .col,#alku .col,#tyotapa .col,#kalentio .col,#yhteys .col{position:relative;isolation:isolate}
 #hinnat .col::before,#palvelut .col::before,#alku .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#000000e6 55%,#00000000);pointer-events:none}
 .sec{overflow-x:clip}
-.kshot{display:none;width:100%;max-width:520px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
+.kshot{display:block;width:100%;max-width:300px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
 .no-webgl .kshot{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -142,7 +142,10 @@ p,li{text-wrap:pretty}
   .copy{min-height:44px}
   .sec,.left-space,.right-space,.bottom{justify-content:flex-start;align-items:flex-start;padding-top:24vh;padding-bottom:72px;min-height:100vh}
   .col{background:linear-gradient(#00000000,#000000d9 18%);padding:40px 20px 0;margin:0 -20px;width:calc(100% + 40px);max-width:none}
-  h1{font-size:36px}
+  h1{font-size:clamp(28px,8.4vw,36px);overflow-wrap:break-word}
+  .col.wide{width:calc(100% + 40px)}
+  .top{background:#000000e6}
+  .kshot{max-width:none}
   .lead{font-size:16px;margin-top:20px}
   .actions{margin-top:28px}
   .hint{display:none}
@@ -176,3 +179,5 @@ p,li{text-wrap:pretty}
 .prices .time{color:var(--steel);font-size:14px;margin:0}
 #hinnat .note{margin-top:24px;color:var(--muted);font-size:15px;max-width:70ch}
 @media (max-width:800px){#hinnat{padding-top:24vh}}
+.prices .addon{margin:-8px 0 12px;color:var(--accent);font-size:15px;font-weight:600}
+#hinnat .actions{margin-top:24px}
