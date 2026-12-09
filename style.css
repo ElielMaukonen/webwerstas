@@ -216,3 +216,4 @@ p,li{text-wrap:pretty}
 @media (hover:none),(pointer:coarse){.dock{display:none}}
 .ref .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 10px;padding:0}
 .ref .tags li{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.creed{margin:40px 0 0;max-width:62ch;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--ink);padding-left:16px;border-left:2px solid var(--accent)}
