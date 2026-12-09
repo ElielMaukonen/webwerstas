@@ -127,8 +127,8 @@ p{line-height:1.6}
 .features li{position:relative;padding-left:22px;line-height:1.55}
 .features li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--accent)}
 p,li{text-wrap:pretty}
-#hinnat .col,#palvelut .col,#alku .col,#tyotapa .col,#kalentio .col,#yhteys .col{position:relative;isolation:isolate}
-#hinnat .col::before,#palvelut .col::before,#alku .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#000000e6 55%,#00000000);pointer-events:none}
+#tyot .col,#hinnat .col,#palvelut .col,#alku .col,#tyotapa .col,#kalentio .col,#yhteys .col{position:relative;isolation:isolate}
+#tyot .col::before,#hinnat .col::before,#palvelut .col::before,#alku .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#000000e6 55%,#00000000);pointer-events:none}
 .sec{overflow-x:clip}
 .kshot{display:none;width:100%;max-width:300px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
 .no-webgl .kshot{display:block}
@@ -163,7 +163,7 @@ p,li{text-wrap:pretty}
   .logo{white-space:nowrap;font-size:16px}
   .top{padding-left:16px;padding-right:16px}
   .dock{display:none}
-  #hinnat .col::before,#alku .col::before,#palvelut .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{display:none}
+  #tyot .col::before,#hinnat .col::before,#alku .col::before,#palvelut .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{display:none}
   #alku{min-height:86vh}
 }
 @media (prefers-reduced-motion:reduce){
@@ -190,4 +190,21 @@ p,li{text-wrap:pretty}
 .logo{display:inline-block;padding:8px 0}
 @media (max-width:800px){.kfig figcaption{display:block}}
 .no-webgl .kfig figcaption{display:block}
-@media (max-width:360px){.top nav{font-size:13px;padding-right:6px}}
+@media (max-width:420px){.top nav{font-size:12.5px;gap:0;overflow-x:auto;scrollbar-width:none}}
+@media (max-width:360px){.top nav{font-size:11.5px;padding-right:2px}}
+/* Työt */
+.refs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.refs a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:#000000b3;padding:12px 12px 18px;height:100%;transition:border-color .2s}
+.refs a:hover,.refs a:focus-visible{border-color:var(--accent)}
+.refs img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:4px}
+.refs h3{margin:16px 4px 6px}
+.refs p{margin:0 4px 10px;color:var(--muted);font-size:15px}
+.refs .url{margin:0 4px;color:var(--accent);font-size:14px;font-weight:600}
+@media (max-width:800px){#tyot{padding-top:24vh}}
+.subpage #tyot{padding-top:140px;min-height:auto}
+.subpage #tyot h1{font-size:clamp(40px,6vw,72px)}
+.subpage #tyot .lead{color:var(--muted);max-width:60ch}
+.quote{margin:0 4px 14px;padding-left:14px;border-left:2px solid var(--accent)}
+.quote p{color:var(--ink);font-style:italic}
+.quote footer{font-size:13px;color:var(--steel)}
+@media (max-width:800px){.subpage #tyot{padding-top:120px}}
