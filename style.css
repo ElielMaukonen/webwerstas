@@ -212,3 +212,5 @@ p,li{text-wrap:pretty}
 .quote footer{font-size:13px;color:var(--steel)}
 @media (max-width:800px){.subpage #tyot{padding-top:110px;padding-bottom:40px}.subpage .col{padding-top:0;background:none}}
 .foot a,.contact dd a{display:inline-block;padding-block:10px}
+@media (min-width:801px){#alku .col{max-width:680px}#alku h1{font-size:clamp(34px,min(3.6vw,6vh),52px)}}
+@media (hover:none),(pointer:coarse){.dock{display:none}}
