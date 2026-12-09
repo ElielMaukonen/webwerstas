@@ -19,6 +19,24 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
 }
 
+/* Leiki koneella -painike avaa kiihdytyksen ja piirustustilan */
+{
+  const play = document.getElementById('play'), tools = document.getElementById('dock-tools');
+  play?.addEventListener('click', () => {
+    const open = tools.hidden;
+    tools.hidden = !open;
+    play.setAttribute('aria-expanded', String(open));
+    play.textContent = open ? 'Sulje' : 'Leiki koneella';
+  });
+  // Sähköpostiosoitteen kopiointi, jos koneella ei ole sähköpostiohjelmaa
+  for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
+    const out = b.nextElementSibling;
+    try { await navigator.clipboard.writeText(b.dataset.copy); out.textContent = 'Kopioitu'; }
+    catch { out.textContent = 'Kopioi osoite käsin'; }
+    setTimeout(() => { out.textContent = ''; }, 2500);
+  });
+}
+
 /* ---------- 1. Tekstin paljastus vierityksen mukaan ---------- */
 // Otsikko pilkotaan sanoiksi, jotka nousevat porrastetusti. Ruudunlukija lukee alkuperäisen tekstin.
 for (const h of document.querySelectorAll('.split')) {
@@ -302,8 +320,8 @@ function start(renderer) {
   }
   // Liitännät kyljissä: vasemmalla MagSafe, 2 × Thunderbolt ja kuulokeliitäntä, oikealla SDXC, Thunderbolt ja HDMI
   const port = (side, z, w, h = 0.32) => {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, w), blk);
-    p.position.set(side * (LW / 2 + 0.17), 0.42, z);
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.04, h * 0.7, w * 0.85), mat(0x0a0a0b, 0.2, 0.8));
+    p.position.set(side * (LW / 2 + 0.16), 0.45, z);
     laptop.add(p);
   };
   port(-1, -6.6, 1.7); port(-1, -3.6, 0.95); port(-1, -2.0, 0.95);
@@ -312,8 +330,9 @@ function start(renderer) {
   port(1, -5.4, 2.4, 0.22); port(1, -1.6, 0.95); port(1, 0.8, 1.55, 0.4);
 
   // Näppäimistön syvennys
-  const well = new THREE.Mesh(slab(27.4, 11.9, 0.5, 0.02, 0.02), mat(0x040405, 0.1, 0.9));
-  well.position.set(0, TOP - 0.03, -LD / 2 + 7.1);
+  // Syvennys rajataan tarkasti näppäimistön ympärille (näppäimet z −9,25 … 0,63)
+  const well = new THREE.Mesh(slab(27.4, 10.6, 0.5, 0.02, 0.02), mat(0x040405, 0.1, 0.9));
+  well.position.set(0, TOP - 0.03, -4.31);
   laptop.add(well);
   // Näppäimistö oikeassa asettelussa: funktiorivi Touch ID:llä, viisi riviä, käänteinen T-nuolinäppäimistö
   const U = 1.78, GAP = 0.24, KH = 0.17;
@@ -374,9 +393,15 @@ function start(renderer) {
   dots.count = n;
   laptop.add(dots);
   // Force Touch -kosketuslevy: lasipinta, joka on lähes rungon värinen
-  const pad = new THREE.Mesh(slab(15.4, 9.4, 0.55, 0.02, 0.03), mat(0xd0d3d7, 0.55, 0.3));
-  pad.position.set(0, TOP - 0.02, LD / 2 - 5.85);
-  laptop.add(pad);
+  // Kosketuslevy näppäimistön ja etureunan väliin: rungon sävyinen lasi ja sen ympärillä ohut sauma
+  const PADW = 15.2, PADD = 8.0, PADZ = 6.0;
+  const seam = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(PADW + 0.12, PADD + 0.12, 0.62), 10), mat(0x3a3b3e, 0.6, 0.5));
+  seam.rotation.x = -Math.PI / 2;
+  seam.position.set(0, TOP + 0.002, PADZ);
+  const pad = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(PADW, PADD, 0.56), 10), mat(0xbfc2c7, 0.45, 0.3));
+  pad.rotation.x = -Math.PI / 2;
+  pad.position.set(0, TOP + 0.004, PADZ);
+  laptop.add(seam, pad);
   // Musta saranapalkki takareunassa
   const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, LW - 6.5, 24), mat(0x121214, 0.5, 0.35));
   barrel.rotation.z = Math.PI / 2;
