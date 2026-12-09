@@ -25,7 +25,7 @@
     <a href="#palvelut">Palvelut</a>
     <a href="#kalentio">Kalentio</a>
     <a href="#tyotapa">Työtapa</a>
-    <a href="#yhteys">Yhteys</a>
+    <a href="#yhteys" class="nav-cta">Yhteys</a>
   </nav>
 </header>
 
@@ -37,11 +37,13 @@
       <p class="lead reveal">Web Werstas on helsinkiläinen it-yritys, joka rakentaa verkkosivuja ja ohjelmistotuotteita. Teemme sekä asiakkaille räätälöityjä ratkaisuja että omia palveluita, joita yritykset käyttävät päivittäin.</p>
       <div class="actions reveal">
         <a class="btn magnetic" href="#yhteys">Kerro projektistasi</a>
+      </div>
+      <div class="play reveal">
         <button id="power" class="hold" type="button" aria-describedby="power-help">
           <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring"/></svg>
           <span class="hold-label">Pidä pohjassa</span>
         </button>
-        <span id="power-help" class="sr">Pidä painiketta pohjassa, niin taustan kone kiihtyy.</span>
+        <span id="power-help" class="play-note">Kone kiihtyy, kun pidät painiketta pohjassa.</span>
       </div>
       <p class="hint reveal"><span class="dash"></span>Vieritä alas – kone purkautuu osiin</p>
     </div>
@@ -61,8 +63,14 @@
   <section id="kalentio" class="sec right-space" data-cue="2">
     <div class="col">
       <h2 class="reveal">Kalentio</h2>
-      <p class="lead reveal">Suomalainen ajanvarausjärjestelmä yrityksille. Kalentio on rakennettu ja ylläpidetty Web Werstaalla, joten tiedät aina, kuka palvelun takana on.</p>
-      <div class="actions reveal"><a class="btn magnetic" href="https://kalentio.fi">Avaa kalentio.fi</a></div>
+      <p class="lead reveal">Oma tuotteemme: suomalainen ajanvarausjärjestelmä kampaamoille, korjaamoille, hierojille ja muille yrityksille, joiden asiakkaat varaavat ajan. Rakennamme ja ylläpidämme sitä itse.</p>
+      <ul class="features reveal">
+        <li>Asiakas varaa ajan omalta varaussivultasi puhelimella milloin tahansa.</li>
+        <li>Näet päivän, viikon tai kuukauden varaukset yhdellä silmäyksellä.</li>
+        <li>Asiakasrekisteri, kassa ja raportit samassa palvelussa, myös iOS- ja Android-sovelluksena.</li>
+      </ul>
+      <img class="kshot" src="assets/kalentio-hallinta.jpg" alt="Kalention hallintanäkymä: viikon varaukset ja päivän ensimmäinen varaus" loading="lazy" width="1536" height="960">
+      <div class="actions reveal"><a class="btn magnetic" href="https://kalentio.fi" target="_blank" rel="noopener">Avaa kalentio.fi <span aria-hidden="true">&nbsp;↗</span><span class="sr"> (avautuu uuteen välilehteen)</span></a></div>
     </div>
   </section>
 
@@ -81,14 +89,19 @@
   <section id="yhteys" class="sec left-space" data-cue="4">
     <div class="col">
       <h2 class="reveal">Kerro, mitä aiot <em>rakentaa.</em></h2>
-      <p class="lead reveal">Lähetä muutama rivi tai soita, niin kerromme, miten voimme auttaa.</p>
+      <p class="lead reveal">Lähetä muutama rivi tai soita, niin kerromme, miten voimme auttaa. Viestiin riittää:</p>
+      <ul class="features reveal">
+        <li>mitä yrityksesi tekee ja mitä haluat rakentaa</li>
+        <li>onko sinulla jo sivut tai järjestelmä, jota korvata</li>
+        <li>toivottu aikataulu</li>
+      </ul>
       <dl class="contact reveal">
         <dt>Puhelin</dt><dd><a href="tel:+358401534304">040 153 4304</a></dd>
         <dt>Sähköposti</dt><dd><a href="mailto:info@webwerstas.fi">info@webwerstas.fi</a></dd>
         <dt>Sijainti</dt><dd>Helsinki</dd>
         <dt>Y-tunnus</dt><dd>3367143-3</dd>
       </dl>
-      <div class="actions reveal"><a class="btn magnetic" href="tel:+358401534304">Soita 040 153 4304</a></div>
+      <div class="actions reveal"><a class="btn magnetic" href="mailto:info@webwerstas.fi?subject=Projekti%3A%20&amp;body=Yritys%3A%20%0AMit%C3%A4%20haluan%20rakentaa%3A%20%0ANykyiset%20sivut%20tai%20j%C3%A4rjestelm%C3%A4%3A%20%0AAikataulu%3A%20">Lähetä viesti</a><a class="btn ghost" href="tel:+358401534304">Soita 040 153 4304</a></div>
     </div>
   </section>
 
@@ -96,7 +109,7 @@
 
 <footer class="foot">
   <span>© Web Werstas Oy</span>
-  <span class="note">Taustan kone piirretään koodilla selaimessasi. Ei videoita, ei kuvia.</span>
+  <span class="note">Taustan kone piirretään koodilla selaimessasi. Läppärin näytöllä on oikea kuvakaappaus Kalentiosta.</span>
 </footer>
 
 <button id="blueprint" class="toggle" type="button" aria-pressed="false">Piirustus</button>

@@ -499,7 +499,7 @@ function start(renderer) {
       list.sort((a, b) => a.s.y - b.s.y);
       let lastY = -Infinity;
       for (const l of list) {
-        const y = Math.max(l.s.y, lastY + 38, 84); // ei yläpalkin alle
+        const y = Math.max(l.s.y, lastY + 38, 112); // ei yläpalkin alle
         lastY = y;
         // sarake pysyy näytön sisällä, vaikka kone olisi reunassa
         const lw = l.el.offsetWidth + 24;

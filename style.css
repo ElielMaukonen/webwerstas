@@ -90,7 +90,7 @@ p{line-height:1.6}
   border:1px solid var(--line);background:#0a0a0acc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);
   font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .toggle[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
-.no-webgl .toggle,.no-webgl .hold{display:none}
+.no-webgl .toggle,.no-webgl .play{display:none}
 
 /* Tekstin paljastus vierittäessä (app.js lisää .in-luokan) */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -117,6 +117,21 @@ p{line-height:1.6}
 .tilt{transform-style:preserve-3d;will-change:transform}
 .steps li.tilt.in{transition:transform .25s ease-out,border-color .3s,opacity .9s}
 
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.play .hold{min-height:40px;padding:2px 16px 2px 2px;font-size:13px}
+.play .hold svg{width:34px;height:34px}
+.play-note{font-size:13px;color:var(--muted)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:#ede6d655}
+.features{list-style:none;margin:22px 0 0;padding:0;max-width:520px;display:grid;gap:10px;color:#cfc8b9}
+.features li{position:relative;padding-left:22px;line-height:1.55}
+.features li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--accent)}
+p,li{text-wrap:pretty}
+#palvelut .col{position:relative;isolation:isolate}
+#palvelut .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#0a0a0ae6 55%,#0a0a0a00);pointer-events:none}
+.sec{overflow-x:clip}
+.kshot{display:none;width:100%;max-width:520px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
+.no-webgl .kshot{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
@@ -130,7 +145,10 @@ p{line-height:1.6}
   .hint{display:none}
   h2{font-size:34px}
   .steps .num{font-size:26px}
-  .top nav{display:none}
+  .top nav a:not(.nav-cta){display:none}
+  .top nav .nav-cta{color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  .toggle{display:none}
+  .play-note{flex-basis:100%}
   #alku .col{margin-top:26vh}
   .sec{min-height:110vh}
 }
