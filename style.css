@@ -130,7 +130,7 @@ p,li{text-wrap:pretty}
 #hinnat .col,#palvelut .col,#alku .col,#tyotapa .col,#kalentio .col,#yhteys .col{position:relative;isolation:isolate}
 #hinnat .col::before,#palvelut .col::before,#alku .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#000000e6 55%,#00000000);pointer-events:none}
 .sec{overflow-x:clip}
-.kshot{display:block;width:100%;max-width:300px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
+.kshot{display:none;width:100%;max-width:300px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
 .no-webgl .kshot{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -153,14 +153,17 @@ p,li{text-wrap:pretty}
   .steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--steel);padding-left:22px;gap:0}
   .steps li{padding:0 0 26px}
   .steps li::before{left:-27px;top:5px}
-  .top{flex-wrap:nowrap;gap:16px}
+  .top{gap:2px 16px}
   .top nav{flex-wrap:nowrap;gap:9px;font-size:12px}
+  .top{flex-wrap:wrap;row-gap:2px;padding-top:12px;padding-bottom:6px}
+  .top nav{width:100%;justify-content:space-between;font-size:14px;gap:4px}
+  .top nav a{padding:12px 2px}
   .top .logo{font-size:15px}
   .top nav a{white-space:nowrap}
   .logo{white-space:nowrap;font-size:16px}
   .top{padding-left:16px;padding-right:16px}
   .dock{display:none}
-  #alku .col::before,#palvelut .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{display:none}
+  #hinnat .col::before,#alku .col::before,#palvelut .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{display:none}
   #alku{min-height:86vh}
 }
 @media (prefers-reduced-motion:reduce){

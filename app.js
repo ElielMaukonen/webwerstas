@@ -629,9 +629,9 @@ function start(renderer) {
     for (const k in tc) cur[k] = lerp(cur[k], tc[k], ease);
     pointerSmooth.lerp(pointer, 1 - Math.exp(-dt * 4));
 
-    const timeScale = (reduceMotion ? 0.3 : 1) * cur.spin * (1 + power * 7);
+    const timeScale = (reduceMotion ? 0.6 : 1) * cur.spin * (1 + power * 7);
     time += dt * timeScale;
-    rotA += dt * 0.32 * timeScale;
+    rotA += dt * 0.55 * timeScale;
     const rotB = meshRot(rotA, 30, 18, theta1);
     const rotC = meshRot(rotB, 18, 12, theta2);
     gears[0].mesh.rotation.y = rotA;
@@ -657,7 +657,7 @@ function start(renderer) {
     laptop.visible = lScale > 0.01;
     laptop.scale.setScalar(Math.max(0.001, lScale));
     laptop.position.y = (reduceMotion ? 0 : Math.sin(time * 0.8) * 0.4) - 4;
-    laptop.rotation.y = -0.35 + pointerSmooth.x * 0.12;
+    laptop.rotation.y = -0.35 + pointerSmooth.x * 0.12 + Math.sin(time * 0.5) * 0.14;
     const open = smooth(Math.min(1, Math.max(0, (L - 0.45) / 0.55)));
     hinge.rotation.x = -open * THREE.MathUtils.degToRad(108);
     if (laptop.visible && Math.abs(power - (screen.userData.p ?? -1)) > 0.02) {
