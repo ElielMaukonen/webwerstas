@@ -25,7 +25,7 @@
     <a href="#palvelut">Palvelut</a>
     <a href="#kalentio">Kalentio</a>
     <a href="#tyotapa">Työtapa</a>
-    <a href="#yhteys" class="nav-cta">Yhteys</a>
+    <a href="#yhteys">Yhteys</a>
   </nav>
 </header>
 
@@ -38,13 +38,6 @@
       <div class="actions reveal">
         <a class="btn magnetic" href="#yhteys">Kerro projektistasi</a>
       </div>
-      <div class="play reveal">
-        <button id="power" class="hold" type="button" aria-describedby="power-help">
-          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring"/></svg>
-          <span class="hold-label">Pidä pohjassa</span>
-        </button>
-        <span id="power-help" class="play-note">Kone kiihtyy, kun pidät painiketta pohjassa.</span>
-      </div>
       <p class="hint reveal"><span class="dash"></span>Vieritä alas – kone purkautuu osiin</p>
     </div>
   </section>
@@ -53,9 +46,9 @@
     <div class="col">
       <h2 class="reveal">Palvelut, <em>tehtynä huolella.</em></h2>
       <ol class="services">
-        <li class="reveal"><span class="num">01</span><div><h3>Verkkosivut</h3><p>Yrityksen kotisivut, jotka latautuvat nopeasti, toimivat puhelimella ja joita on helppo päivittää itse.</p></div></li>
-        <li class="reveal"><span class="num">02</span><div><h3>Sovellukset</h3><p>Verkkosovellukset ja sisäiset työkalut, jotka korvaavat taulukot, sähköpostiketjut ja käsityön.</p></div></li>
-        <li class="reveal"><span class="num">03</span><div><h3>Ohjelmisto palveluna</h3><p>Omat SaaS-tuotteemme: valmis ohjelmisto kuukausimaksulla ilman omaa kehitystyötä tai palvelimia.</p></div></li>
+        <li class="reveal"><span class="num">01</span><div><h3>Verkkosivut</h3><p>Yrityksen kotisivut, jotka latautuvat nopeasti, toimivat puhelimella ja joita on helppo päivittää itse. Sopii myös pienyritykselle: muutaman sivun kotisivut, joihin voi liittää ajanvarauksen.</p></div></li>
+        <li class="reveal"><span class="num">02</span><div><h3>Sovellukset</h3><p>Verkkosovellukset ja sisäiset työkalut, jotka korvaavat taulukot, sähköpostiketjut ja käsityön, esimerkiksi tilaus-, varaus- tai huoltojärjestelmä teidän työtapaanne.</p></div></li>
+        <li class="reveal"><span class="num">03</span><div><h3>Ohjelmisto palveluna</h3><p>Omat SaaS-tuotteemme: valmis ohjelmisto kuukausimaksulla ilman omaa kehitystyötä tai palvelimia. Ensimmäinen niistä on Kalentio.</p></div></li>
       </ol>
     </div>
   </section>
@@ -63,7 +56,7 @@
   <section id="kalentio" class="sec right-space" data-cue="2">
     <div class="col">
       <h2 class="reveal">Kalentio</h2>
-      <p class="lead reveal">Oma tuotteemme: suomalainen ajanvarausjärjestelmä kampaamoille, korjaamoille, hierojille ja muille yrityksille, joiden asiakkaat varaavat ajan. Rakennamme ja ylläpidämme sitä itse.</p>
+      <p class="lead reveal">Paras näyte työstämme on oma tuotteemme: suomalainen ajanvarausjärjestelmä kampaamoille, korjaamoille, hierojille ja muille yrityksille, joiden asiakkaat varaavat ajan. Rakennamme ja ylläpidämme sitä itse.</p>
       <ul class="features reveal">
         <li>Asiakas varaa ajan omalta varaussivultasi puhelimella milloin tahansa.</li>
         <li>Näet päivän, viikon tai kuukauden varaukset yhdellä silmäyksellä.</li>
@@ -112,7 +105,14 @@
   <span class="note">Taustan kone piirretään koodilla selaimessasi. Läppärin näytöllä on oikea kuvakaappaus Kalentiosta.</span>
 </footer>
 
-<button id="blueprint" class="toggle" type="button" aria-pressed="false">Piirustus</button>
+<div class="dock">
+  <button id="power" class="hold" title="Kone kiihtyy, kun pidät painiketta pohjassa" type="button" aria-describedby="power-help">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring"/></svg>
+          <span class="hold-label">Pidä pohjassa</span>
+        </button>
+  <span id="power-help" class="sr">Pidä painiketta pohjassa, niin taustan kone kiihtyy.</span>
+  <button id="blueprint" class="toggle" type="button" aria-pressed="false" title="Näytä kone teknisenä piirustuksena">Piirustus</button>
+</div>
 
 </body>
 </html>
