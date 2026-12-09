@@ -14,9 +14,7 @@ a{color:inherit}
 /* 3D-taso ja filmirae */
 #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
 .grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 .no-webgl body{background:radial-gradient(60% 50% at 75% 40%,#3a1a0a 0%,#0a0a0a 70%)}
 
 /* Yläpalkki */
@@ -26,7 +24,9 @@ a{color:inherit}
 .logo span{color:var(--accent)}
 .top nav{display:flex;flex-wrap:wrap;gap:6px 26px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .top nav a{text-decoration:none;color:var(--muted);padding:8px 0}
-.top nav a:hover{color:var(--ink)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.top nav a[aria-current]{box-shadow:inset 0 -1px var(--accent)}
+.low-power .grain{display:none}
 
 /* Osiot */
 main{position:relative;z-index:2}
@@ -157,7 +157,6 @@ p,li{text-wrap:pretty}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .grain{animation:none}
   .js .reveal{transition:none}
   .split .w>span{transform:none;transition:none}
 }
