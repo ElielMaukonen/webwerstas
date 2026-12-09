@@ -1,0 +1,7 @@
+/* Web Werstas Oy – sivun perustyylit. Useimmat tyylit ovat suoraan index.html:ssä (style-attribuutit). */
+body{margin:0;background:#F4F1EA}
+a{color:inherit;text-decoration:none}
+.nav a:hover{color:#A63A0B}
+.btn:hover{background:#7F2B07}
+.card:hover{border-color:#14181C}
+html{scroll-behavior:smooth}
