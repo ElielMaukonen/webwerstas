@@ -359,7 +359,7 @@ function start(renderer) {
     { frame: 62, polar: 58, azim: 25,  shift: 0.2,   explode: 0,    spin: 1 },  // alku
     { frame: 44, polar: 38, azim: -35, shift: -0.22, explode: 0,    spin: 0.6 },// palvelut (lähikuva)
     { frame: 58, polar: 64, azim: 24,  shift: 0.2,   explode: 0,    spin: 0.4, laptop: 1 },// kalentio (läppäri)
-    { frame: 96, polar: 70, azim: 160, shift: 0,     explode: 1,    spin: 0.7, up: 0.24 }, // työtapa (osina)
+    { frame: 118, polar: 66, azim: 160, shift: 0,     explode: 1,    spin: 0.7, up: 0.2 }, // työtapa (osina)
     { frame: 58, polar: 52, azim: 300, shift: -0.2,  explode: 0,    spin: 1 },  // yhteys (taas koossa)
   ];
   const sections = [...document.querySelectorAll('[data-cue]')];
@@ -462,7 +462,7 @@ function start(renderer) {
       list.sort((a, b) => a.s.y - b.s.y);
       let lastY = -Infinity;
       for (const l of list) {
-        const y = Math.max(l.s.y, lastY + 38);
+        const y = Math.max(l.s.y, lastY + 38, 84); // ei yläpalkin alle
         lastY = y;
         // sarake pysyy näytön sisällä, vaikka kone olisi reunassa
         const lw = l.el.offsetWidth + 24;
