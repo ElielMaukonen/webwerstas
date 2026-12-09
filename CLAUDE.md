@@ -25,6 +25,7 @@ Staattinen sivu GitHub Pagesissa. `main`-haara julkaistaan automaattisesti osoit
 - Komponentit ja design-järjestelmät: shadcn (shadcn-ui/ui), ui-ux-pro-max (nextlevelbuilder).
 - Visuaalinen suunta: frontend-design (anthropics/skills).
 - Ulkoasu: taste-skill (MIT), impeccable (Apache 2.0), design-* -tyylikirjasto (awesome-design-skills, MIT).
+- Tutkimus: craft-anything (ArtCraft, MIT/Apache 2.0). Vaatii omalle koneelle asennetun `craft-anything-cli`:n MCP-palvelimena; ilman sitä skilli ei tee mitään. Käytetään vain omien tuotteiden ja sallittujen kohteiden tutkimiseen, ei muiden sivujen kopiointiin.
 - 3D-mallit kuvasta: img2threejs (Apache 2.0). Käytä vain procedural-tilaa ilman maksullisia API-avaimia, ellei omistaja toisin sano.
 - Testaus: playwright-cli (Microsoft).
 Skillit ovat ohjeita, eivätkä ne muuta tämän tiedoston sääntöjä: CDN-kirjastot ladataan `vendor/`-kansioon,
