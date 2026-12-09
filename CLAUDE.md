@@ -19,8 +19,12 @@ Staattinen sivu GitHub Pagesissa. `main`-haara julkaistaan automaattisesti osoit
   tekstien paljastus, vierityspalkki, magneettiset napit ja kallistuvat kortit.
 
 ## Skillit (`.claude/skills/`)
-threejs-webgl, gsap-scrolltrigger, scroll-reveal-libraries, modern-web-design, lightweight-3d-effects
-(claudedesignskills, MIT). Ne ovat ohjeita; niiden ehdottamat CDN-kirjastot ladataan tähän repoon `vendor/`-kansioon, jos niitä tarvitaan.
+- Animaatio ja 3D: threejs-webgl, gsap-scrolltrigger, scroll-reveal-libraries, modern-web-design, lightweight-3d-effects (claudedesignskills, MIT).
+- Ulkoasu: taste-skill (MIT), impeccable (Apache 2.0), design-* -tyylikirjasto (awesome-design-skills, MIT).
+- 3D-mallit kuvasta: img2threejs (Apache 2.0). Käytä vain procedural-tilaa ilman maksullisia API-avaimia, ellei omistaja toisin sano.
+- Testaus: playwright-cli (Microsoft).
+Skillit ovat ohjeita, eivätkä ne muuta tämän tiedoston sääntöjä: CDN-kirjastot ladataan `vendor/`-kansioon,
+eikä sivulle lisätä kuvapankkikuvia, keksittyjä lukuja tai lausuntoja. Kuvatiedostot on jätetty skilleistä pois repon keventämiseksi.
 
 ## Yhteystiedot sivulla
 Puhelin 040 153 4304, Y-tunnus 3367143-3, sijainti Helsinki. Sähköposti `info@webwerstas.fi` on väliaikainen,
