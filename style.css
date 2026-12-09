@@ -9,7 +9,7 @@
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
+html{background:var(--bg)}
 body{margin:0;color:var(--ink);font-family:var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 
@@ -89,7 +89,7 @@ p{line-height:1.6}
 .dock{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:6;display:flex;align-items:center;gap:10px}
 .dock-tools{display:flex;align-items:center;gap:10px}
 .dock-tools[hidden]{display:none}
-.dock-note{max-width:220px;font-size:13px;line-height:1.4;color:var(--muted);text-align:right}
+.dock-note{max-width:160px;font-size:13px;line-height:1.4;color:var(--muted);text-align:right}
 .skip{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 16px;border-radius:8px;background:var(--ink);color:#000;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 .dock .hold{min-height:44px;padding:2px 16px 2px 2px;font-size:13px;background:#000000cc}
@@ -127,8 +127,8 @@ p{line-height:1.6}
 .features li{position:relative;padding-left:22px;line-height:1.55}
 .features li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--accent)}
 p,li{text-wrap:pretty}
-#palvelut .col,#alku .col,#tyotapa .col{position:relative;isolation:isolate}
-#palvelut .col::before,#alku .col::before,#tyotapa .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#000000e6 55%,#00000000);pointer-events:none}
+#palvelut .col,#alku .col,#tyotapa .col,#kalentio .col,#yhteys .col{position:relative;isolation:isolate}
+#palvelut .col::before,#alku .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#000000e6 55%,#00000000);pointer-events:none}
 .sec{overflow-x:clip}
 .kshot{display:none;width:100%;max-width:520px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
 .no-webgl .kshot{display:block}
@@ -156,7 +156,8 @@ p,li{text-wrap:pretty}
   .logo{white-space:nowrap;font-size:16px}
   .top{padding-left:16px;padding-right:16px}
   .dock{display:none}
-  #alku .col::before,#palvelut .col::before,#tyotapa .col::before{display:none}
+  #alku .col::before,#palvelut .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{display:none}
+  #alku{min-height:86vh}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

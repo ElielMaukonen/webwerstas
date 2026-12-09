@@ -205,7 +205,8 @@ function start(renderer) {
     pivot.position.set(centers[i].x, d.y, -centers[i].y);
     const mesh = addMesh(pivot, geometry, d.mats);
     addPart(pivot, [centers[i].x * 0.25, 9 + i * 5, -centers[i].y * 0.25], 0.55 + i * 0.12);
-    labelTargets.push({ obj: pivot, text: (i === 1 ? 'Kupariratas' : 'Ratas') + ', ' + d.teeth + ' hammasta' });
+    // Purkunäkymän osat nimetään työvaiheiden mukaan (Työtapa-osio)
+    if (i < 2) labelTargets.push({ obj: pivot, text: i === 0 ? '2. Suunnitelma' : '3. Rakennus' });
     return { mesh, teeth: d.teeth };
   });
 
@@ -227,7 +228,7 @@ function start(renderer) {
     plate.position.y = -1.8;
     addMesh(plate, g, dark);
     addPart(plate, [0, -10, 0], 0.1);
-    labelTargets.push({ obj: plate, text: 'Pohjalevy' });
+    labelTargets.push({ obj: plate, text: '1. Keskustelu' });
 
     // Kulmapultit
     const boltGeo = new THREE.CylinderGeometry(1.3, 1.3, 1, 6);
@@ -247,12 +248,11 @@ function start(renderer) {
     axle.position.set(c.x, 2, -c.y);
     addMesh(axle, axleGeo, steel);
     addPart(axle, [0, 16 + i * 2, 0], 0.75);
-    if (i === 0) labelTargets.push({ obj: axle, text: 'Akseli' });
     const nut = new THREE.Group();
     nut.position.set(c.x, 4.6, -c.y);
     addMesh(nut, nutGeo, i === 1 ? steel : copper);
     addPart(nut, [0, 26 + i * 2, 0], 1.0);
-    if (i === 2) labelTargets.push({ obj: nut, text: 'Mutteri' });
+    if (i === 2) labelTargets.push({ obj: nut, text: '4. Julkaisu ja ylläpito' });
   });
 
   /* ---------- 3b. Kannettava tietokone (Kalentio-kohta) ---------- */
@@ -480,7 +480,7 @@ function start(renderer) {
   const cues = [
     { frame: 62, polar: 58, azim: 25,  shift: 0.2,   explode: 0,    spin: 1 },  // alku
     { frame: 44, polar: 38, azim: -35, shift: -0.22, explode: 0,    spin: 0.6 },// palvelut (lähikuva)
-    { frame: 58, polar: 64, azim: 24,  shift: 0.2,   explode: 0,    spin: 0.4, laptop: 1 },// kalentio (läppäri)
+    { frame: 54, polar: 74, azim: 4,   shift: 0.19,  explode: 0,    spin: 0.4, laptop: 1 },// kalentio (läppäri)
     { frame: 134, polar: 66, azim: 160, shift: 0,     explode: 1,    spin: 0.7, up: 0.15 }, // työtapa (osina)
     { frame: 58, polar: 52, azim: 300, shift: -0.2,  explode: 0,    spin: 1 },  // yhteys (taas koossa)
   ];
@@ -616,7 +616,11 @@ function start(renderer) {
     // Teho: nousee pohjassa pidettäessä, laskee hitaasti
     power = Math.min(1, Math.max(0, power + (holding ? dt * 0.7 : -dt * 0.45)));
     ring.style.strokeDashoffset = String(119.4 * (1 - power));
-    powerBtn.classList.toggle('full', power > 0.98);
+    const isFull = power > 0.98;
+    if (isFull !== powerBtn.classList.contains('full')) {
+      powerBtn.classList.toggle('full', isFull);
+      powerBtn.querySelector('.hold-label').textContent = isFull ? 'Täysillä' : 'Pidä pohjassa';
+    }
     copperFace.emissive.setRGB(0.9, 0.3, 0.08).multiplyScalar(power * power * 0.35);
 
     // Kamera kohti nykyistä vihjettä
