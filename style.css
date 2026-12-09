@@ -26,7 +26,6 @@ a{color:inherit}
 .top nav a{text-decoration:none;color:var(--muted);padding:8px 0}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
 .top nav a[aria-current]{box-shadow:inset 0 -1px var(--accent)}
-.low-power 
 /* Osiot */
 main{position:relative;z-index:2}
 .sec{min-height:100vh;display:flex;align-items:center;padding:130px clamp(20px,5vw,64px) 90px}
