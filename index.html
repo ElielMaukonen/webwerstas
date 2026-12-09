@@ -4,119 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web Werstas Oy – nettisivut, sovellukset ja ohjelmistot</title>
-<meta name="description" content="Web Werstas Oy on suomalainen it-yritys, joka rakentaa verkkosivuja, sovelluksia ja ohjelmistoja palveluna.">
+<meta name="description" content="Web Werstas Oy on helsinkiläinen it-yritys, joka rakentaa verkkosivuja, sovelluksia ja ohjelmistoja palveluna.">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
 </head>
 <body>
-<div style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#14181C;background:#F4F1EA;width:100%;overflow-x:hidden">
 
-<header class="nav" style="max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-sizing:border-box">
-<a href="#alku" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.01em">Web Werstas <span style="color:#A63A0B">Oy</span></a>
-<nav style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:500">
-<a href="#palvelut">Palvelut</a>
-<a href="#kalentio">Kalentio</a>
-<a href="#tyotapa">Työtapa</a>
-<a href="#yhteys">Yhteystiedot</a>
-</nav>
+<!-- 3D-kone piirretään tähän. Se on kiinteästi taustalla, ja sisältö vierii sen päällä. -->
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="#alku" class="logo">Web Werstas<span>.</span></a>
+  <nav>
+    <a href="#palvelut">Palvelut</a>
+    <a href="#kalentio">Kalentio</a>
+    <a href="#tyotapa">Työtapa</a>
+    <a href="#yhteys">Yhteys</a>
+  </nav>
 </header>
 
-<section id="alku" style="max-width:1200px;margin:0 auto;padding:72px 32px 96px;box-sizing:border-box">
-<p style="margin:0 0 20px;font-size:15px;font-weight:600;color:#A63A0B">Suomalainen it-yritys</p>
-<h1 style="margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:72px;line-height:1.02;letter-spacing:-0.03em;max-width:900px">Nettisivuja, sovelluksia ja ohjelmistoja, jotka toimivat oikeassa arjessa.</h1>
-<p style="margin:32px 0 0;font-size:20px;line-height:1.55;max-width:660px;color:#3A4047">Web Werstas rakentaa verkkosivuja ja ohjelmistotuotteita. Teemme sekä asiakkaille räätälöityjä ratkaisuja että omia palveluita, joita yritykset käyttävät päivittäin.</p>
-<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:16px">
-<a class="btn" href="#yhteys" style="display:inline-block;background:#A63A0B;color:#FFFFFF;font-weight:600;font-size:16px;padding:16px 28px;border-radius:6px;min-height:20px">Kerro projektistasi</a>
-<a href="#kalentio" style="display:inline-block;border:1.5px solid #14181C;font-weight:600;font-size:16px;padding:14.5px 28px;border-radius:6px">Tutustu Kalentioon</a>
-</div>
-</section>
+<main>
 
-<section id="palvelut" style="background:#14181C;color:#F4F1EA">
-<div style="max-width:1200px;margin:0 auto;padding:88px 32px;box-sizing:border-box">
-<h2 style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:44px;letter-spacing:-0.02em">Mitä teemme</h2>
-<p style="margin:0 0 48px;font-size:18px;line-height:1.55;color:#C9C5BB;max-width:620px">Kolme asiaa, jotka osaamme: sivut, sovellukset ja ohjelmistot palveluna.</p>
-<div style="display:flex;flex-wrap:wrap;gap:24px">
-<article style="flex:1 1 300px;min-width:0;border-top:2px solid #E0702F;padding-top:24px">
-<p style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;font-weight:600;color:#E0702F">01</p>
-<h3 style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:28px">Verkkosivut</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#C9C5BB">Yrityksen kotisivut, jotka latautuvat nopeasti, toimivat puhelimella ja joita on helppo päivittää itse.</p>
-</article>
-<article style="flex:1 1 300px;min-width:0;border-top:2px solid #E0702F;padding-top:24px">
-<p style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;font-weight:600;color:#E0702F">02</p>
-<h3 style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:28px">Sovellukset</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#C9C5BB">Verkkosovellukset ja sisäiset työkalut, jotka korvaavat taulukot, sähköpostiketjut ja käsityön.</p>
-</article>
-<article style="flex:1 1 300px;min-width:0;border-top:2px solid #E0702F;padding-top:24px">
-<p style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;font-weight:600;color:#E0702F">03</p>
-<h3 style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:28px">Ohjelmisto palveluna</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#C9C5BB">Omat SaaS-tuotteemme: valmis ohjelmisto kuukausimaksulla ilman omaa kehitystyötä tai palvelimia.</p>
-</article>
-</div>
-</div>
-</section>
+  <section id="alku" class="sec right-space" data-cue="0">
+    <div class="col">
+      <p class="eyebrow reveal"><span class="dash"></span>Web Werstas Oy · Helsinki</p>
+      <h1 class="reveal">Nettisivuja, sovelluksia ja ohjelmistoja, <em>jotka toimivat.</em></h1>
+      <p class="lead reveal">Web Werstas rakentaa verkkosivuja ja ohjelmistotuotteita. Teemme sekä asiakkaille räätälöityjä ratkaisuja että omia palveluita, joita yritykset käyttävät päivittäin.</p>
+      <div class="actions reveal">
+        <a class="btn" href="#yhteys">Kerro projektistasi</a>
+        <button id="power" class="hold" type="button" aria-describedby="power-help">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring"/></svg>
+          <span class="hold-label">Pidä pohjassa</span>
+        </button>
+        <span id="power-help" class="sr">Pidä painiketta pohjassa, niin taustan kone kiihtyy.</span>
+      </div>
+      <p class="hint reveal"><span class="dash"></span>Vieritä alas – kone purkautuu osiin</p>
+    </div>
+  </section>
 
-<section id="kalentio" style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 420px;min-width:0">
-<p style="margin:0 0 16px;font-size:15px;font-weight:600;color:#A63A0B">Oma tuotteemme</p>
-<h2 style="margin:0 0 20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:44px;letter-spacing:-0.02em;line-height:1.1">Kalentio</h2>
-<p style="margin:0 0 28px;font-size:18px;line-height:1.6;color:#3A4047">Suomalainen ajanvarausjärjestelmä yrityksille. Kalentio on rakennettu ja ylläpidetty Web Werstaalla, joten tiedät aina, kuka palvelun takana on.</p>
-<a class="btn" href="https://kalentio.fi" style="display:inline-block;background:#A63A0B;color:#FFFFFF;font-weight:600;font-size:16px;padding:16px 28px;border-radius:6px">Avaa kalentio.fi</a>
-</div>
-<div style="flex:1 1 420px;min-width:0;aspect-ratio:4 / 3;background:#E6E0D3;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:40px;letter-spacing:-0.02em;color:#14181C">kalentio.fi</div>
-</div>
-</section>
+  <section id="palvelut" class="sec left-space" data-cue="1">
+    <div class="col">
+      <p class="eyebrow reveal"><span class="dash"></span>Mitä teemme</p>
+      <h2 class="reveal">Kolme asiaa, <em>tehtynä huolella.</em></h2>
+      <ol class="services">
+        <li class="reveal"><span class="num">01</span><div><h3>Verkkosivut</h3><p>Yrityksen kotisivut, jotka latautuvat nopeasti, toimivat puhelimella ja joita on helppo päivittää itse.</p></div></li>
+        <li class="reveal"><span class="num">02</span><div><h3>Sovellukset</h3><p>Verkkosovellukset ja sisäiset työkalut, jotka korvaavat taulukot, sähköpostiketjut ja käsityön.</p></div></li>
+        <li class="reveal"><span class="num">03</span><div><h3>Ohjelmisto palveluna</h3><p>Omat SaaS-tuotteemme: valmis ohjelmisto kuukausimaksulla ilman omaa kehitystyötä tai palvelimia.</p></div></li>
+      </ol>
+    </div>
+  </section>
 
-<section id="tyotapa" style="background:#E6E0D3">
-<div style="max-width:1200px;margin:0 auto;padding:88px 32px;box-sizing:border-box">
-<h2 style="margin:0 0 48px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:44px;letter-spacing:-0.02em">Näin työ etenee</h2>
-<div style="display:flex;flex-wrap:wrap;gap:24px">
-<div class="card" style="flex:1 1 240px;min-width:0;background:#F4F1EA;border:1.5px solid #CFC8B8;border-radius:8px;padding:28px;box-sizing:border-box">
-<p style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:32px;color:#A63A0B">1</p>
-<h3 style="margin:0 0 8px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:21px">Keskustelu</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#3A4047">Selvitämme, mitä tarvitset ja mitä et.</p>
-</div>
-<div class="card" style="flex:1 1 240px;min-width:0;background:#F4F1EA;border:1.5px solid #CFC8B8;border-radius:8px;padding:28px;box-sizing:border-box">
-<p style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:32px;color:#A63A0B">2</p>
-<h3 style="margin:0 0 8px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:21px">Suunnitelma</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#3A4047">Saat selkeän ehdotuksen sisällöstä, aikataulusta ja hinnasta.</p>
-</div>
-<div class="card" style="flex:1 1 240px;min-width:0;background:#F4F1EA;border:1.5px solid #CFC8B8;border-radius:8px;padding:28px;box-sizing:border-box">
-<p style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:32px;color:#A63A0B">3</p>
-<h3 style="margin:0 0 8px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:21px">Rakennus</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#3A4047">Näet etenemisen koko ajan ja voit kommentoida.</p>
-</div>
-<div class="card" style="flex:1 1 240px;min-width:0;background:#F4F1EA;border:1.5px solid #CFC8B8;border-radius:8px;padding:28px;box-sizing:border-box">
-<p style="margin:0 0 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:32px;color:#A63A0B">4</p>
-<h3 style="margin:0 0 8px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:21px">Julkaisu ja ylläpito</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#3A4047">Julkaisemme ratkaisun ja pidämme sen toimivana.</p>
-</div>
-</div>
-</div>
-</section>
+  <section id="kalentio" class="sec right-space" data-cue="2">
+    <div class="col">
+      <p class="eyebrow reveal"><span class="dash"></span>Oma tuotteemme</p>
+      <h2 class="reveal">Kalentio</h2>
+      <p class="lead reveal">Suomalainen ajanvarausjärjestelmä yrityksille. Kalentio on rakennettu ja ylläpidetty Web Werstaalla, joten tiedät aina, kuka palvelun takana on.</p>
+      <div class="actions reveal"><a class="btn" href="https://kalentio.fi">Avaa kalentio.fi</a></div>
+    </div>
+  </section>
 
-<section id="yhteys" style="max-width:1200px;margin:0 auto;padding:96px 32px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:48px">
-<div style="flex:1 1 420px;min-width:0">
-<h2 style="margin:0 0 20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;font-size:44px;letter-spacing:-0.02em;line-height:1.1">Kerro, mitä aiot rakentaa.</h2>
-<p style="margin:0;font-size:18px;line-height:1.6;color:#3A4047;max-width:520px">Lähetä muutama rivi, niin vastaamme ja kerromme, miten voimme auttaa.</p>
-</div>
-<div style="flex:1 1 360px;min-width:0;font-size:17px;line-height:1.7">
-<p style="margin:0 0 4px;font-weight:600">Web Werstas Oy</p>
-<p style="margin:0">Sähköposti: info@webwerstas.fi</p>
-<p style="margin:0">Puhelin: <a href="tel:+358401534304" style="text-decoration:underline">040 153 4304</a></p>
-<p style="margin:0">Y-tunnus: 3367143-3</p>
-<p style="margin:0">Sijainti: Helsinki</p>
-</div>
-</div>
-</section>
+  <section id="tyotapa" class="sec bottom" data-cue="3">
+    <div class="col wide">
+      <p class="eyebrow reveal"><span class="dash"></span>Näin työ etenee</p>
+      <h2 class="reveal">Osa kerrallaan, <em>oikeassa järjestyksessä.</em></h2>
+      <ol class="steps">
+        <li class="reveal"><span class="num">1</span><h3>Keskustelu</h3><p>Selvitämme, mitä tarvitset ja mitä et.</p></li>
+        <li class="reveal"><span class="num">2</span><h3>Suunnitelma</h3><p>Saat selkeän ehdotuksen sisällöstä, aikataulusta ja hinnasta.</p></li>
+        <li class="reveal"><span class="num">3</span><h3>Rakennus</h3><p>Näet etenemisen koko ajan ja voit kommentoida.</p></li>
+        <li class="reveal"><span class="num">4</span><h3>Julkaisu ja ylläpito</h3><p>Julkaisemme ratkaisun ja pidämme sen toimivana.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<footer style="background:#14181C;color:#C9C5BB">
-<div style="max-width:1200px;margin:0 auto;padding:28px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px">
-<span>© Web Werstas Oy</span>
-<a href="#alku" style="color:#F4F1EA">Takaisin ylös</a>
-</div>
+  <section id="yhteys" class="sec left-space" data-cue="4">
+    <div class="col">
+      <p class="eyebrow reveal"><span class="dash"></span>Yhteys</p>
+      <h2 class="reveal">Kerro, mitä aiot <em>rakentaa.</em></h2>
+      <p class="lead reveal">Lähetä muutama rivi tai soita, niin kerromme, miten voimme auttaa.</p>
+      <dl class="contact reveal">
+        <dt>Puhelin</dt><dd><a href="tel:+358401534304">040 153 4304</a></dd>
+        <dt>Sähköposti</dt><dd><a href="mailto:info@webwerstas.fi">info@webwerstas.fi</a></dd>
+        <dt>Sijainti</dt><dd>Helsinki</dd>
+        <dt>Y-tunnus</dt><dd>3367143-3</dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>© Web Werstas Oy</span>
+  <span class="note">Taustan kone piirretään koodilla selaimessasi. Ei videoita, ei kuvia.</span>
 </footer>
 
-</div>
+<button id="blueprint" class="toggle" type="button" aria-pressed="false">Piirustus</button>
+
 </body>
 </html>
