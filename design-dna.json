@@ -1,0 +1,446 @@
+{
+  "meta": {
+    "name": "Web Werstas – konepaja",
+    "description": "Web Werstas Oy:n sivuston design-DNA: musta konepaja, jossa yksi rohkea elementti (koodilla piirretty 3D-kone) ja kaikki muu hiljaista.",
+    "source_references": [
+      "https://webwerstas.fi (index.html, style.css, app.js)",
+      "Kuvakaappaukset 1440×900 ja 390×844, mitattu scripts/measure-colors.mjs:llä (hero-osio)"
+    ],
+    "created_at": "2026-12-09"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "monochromatic + yksi lämmin metalliaksentti (kupari) ja kylmä tukiväri (teräs)",
+      "primary": {
+        "hex": "#000000",
+        "role": "Pohja: puhdas musta, jolla 3D-kone erottuu kuin studiossa"
+      },
+      "secondary": {
+        "hex": "#8e959c",
+        "role": "Teräs: aikajanan viiva, osien nimilappujen viivat, vaiheiden numerot"
+      },
+      "accent": {
+        "hex": "#c56e37",
+        "role": "Kupari: pääpainikkeet, aktiivinen valikkolinkki, aikajanan pisteet, luettelomerkit (CSS-token #c87038)"
+      },
+      "neutral": {
+        "scale": [
+          "#efe9dc",
+          "#bfb9ad",
+          "#a7a194",
+          "#7c7771",
+          "#1d1210",
+          "#000000"
+        ],
+        "usage": "#efe9dc paperinsävyinen leipä- ja otsikkoteksti mustalla; #a7a194 himmeä teksti; viivat rgba(239,233,220,.14)"
+      },
+      "semantic": {
+        "success": "#c87038 (Kopioitu-ilmoitus käyttää aksenttia)",
+        "warning": "ei käytössä – ei lomakkeita",
+        "error": "ei käytössä – virheet ohjataan tekstillä",
+        "info": "#a7a194"
+      },
+      "surface": {
+        "background": "#010000",
+        "card": "ei kortteja – sisältö suoraan mustalla, erottimina 1 px viivat",
+        "elevated": "#000000cc + blur(8px) (alakulman painikkeet)"
+      },
+      "contrast_strategy": "high contrast: lämmin paperinvalkoinen mustalla; tekstin alla radiaalinen musta hehku, kun 3D-kone on takana",
+      "measurement": {
+        "k": 8,
+        "sampling": {
+          "method": "deterministic_stratified",
+          "max_pixels": 160000,
+          "sampled_pixels": 160000
+        }
+      },
+      "measured_palette": [
+        {
+          "hex": "#010000",
+          "coverage": 0.8541,
+          "role": "background"
+        },
+        {
+          "hex": "#1d1210",
+          "coverage": 0.0638,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#eee8db",
+          "coverage": 0.0269,
+          "role": "text"
+        },
+        {
+          "hex": "#460201",
+          "coverage": 0.0187,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#4d362b",
+          "coverage": 0.0155,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#c56e37",
+          "coverage": 0.0071,
+          "role": "accent"
+        },
+        {
+          "hex": "#7c7771",
+          "coverage": 0.0071,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#bfb9ad",
+          "coverage": 0.0067,
+          "role": "unassigned"
+        }
+      ]
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "clamp(34px, min(4.3vw, 6.6vh), 62px)",
+          "weight": "800",
+          "line_height": "1.0",
+          "tracking": "-0.02em (font-stretch 125 %)"
+        },
+        "heading_1": {
+          "size": "clamp(32px, 4.2vw, 58px)",
+          "weight": "800",
+          "line_height": "1.0",
+          "tracking": "-0.02em (font-stretch 125 %)"
+        },
+        "heading_2": {
+          "size": "34px (mobiili)",
+          "weight": "800",
+          "line_height": "1.0",
+          "tracking": "-0.02em"
+        },
+        "heading_3": {
+          "size": "22px",
+          "weight": "700",
+          "line_height": "1.2",
+          "tracking": "-0.02em (font-stretch 112 %)"
+        },
+        "body": {
+          "size": "clamp(17px, 1.4vw, 20px) lead / 16px",
+          "weight": "400",
+          "line_height": "1.6",
+          "tracking": "0"
+        },
+        "body_small": {
+          "size": "15px",
+          "weight": "400",
+          "line_height": "1.55",
+          "tracking": "0"
+        },
+        "caption": {
+          "size": "13–14px",
+          "weight": "500",
+          "line_height": "1.4",
+          "tracking": "0"
+        },
+        "overline": {
+          "size": "12px (osien nimilaput)",
+          "weight": "600",
+          "line_height": "1.2",
+          "tracking": "0, font-stretch 112 %, ei isoja kirjaimia"
+        }
+      },
+      "font_families": {
+        "heading": "Archivo (variable, wdth 125)",
+        "body": "Archivo (wdth 100)",
+        "mono": "ei käytössä"
+      },
+      "font_style_notes": "Yksi kirjasinperhe. Otsikot leveänä ja raskaana kuin koneen nimikilpi, leipäteksti neutraali groteski. Ei korostussanoja, ei isoja kirjaimia, itse hostattu woff2."
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "scale": [
+        "8px",
+        "12px",
+        "16px",
+        "22px",
+        "28px",
+        "40px",
+        "48px",
+        "72px",
+        "130px"
+      ],
+      "content_density": "spacious",
+      "section_rhythm": "Jokainen osio vähintään 100vh, jotta kamera ehtii vaihtaa kuvakulmaa; sisäinen väli 22–48px"
+    },
+    "layout": {
+      "grid_system": "Vapaa: yksi tekstisarake vuorotellen vasemmalla ja oikealla, 3D-kone vastakkaisella puolella",
+      "max_content_width": "520px tekstisarake, Työtapa koko leveys",
+      "columns": "1 (Työtapa auto-fit minmax(200px,1fr))",
+      "gutter": "clamp(20px, 5vw, 64px)",
+      "breakpoints": [
+        "800px"
+      ],
+      "alignment_tendency": "asymmetric, vasen tasaus"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "8px",
+        "medium": "10px",
+        "large": "999px",
+        "pill": "999px"
+      },
+      "border_usage": "subtle 1px vain erottimissa ja toissijaisissa napeissa",
+      "divider_style": "1px rgba(239,233,220,.14) vaakaviivat; teräsviiva aikajanana"
+    },
+    "elevation": {
+      "shadow_style": "none – syvyys tulee 3D-valaistuksesta",
+      "levels": {
+        "low": "none",
+        "medium": "0 8px 24px -10px #000000cc (painike hover)",
+        "high": "none"
+      },
+      "depth_cues": "3D-kohtaus, tekstin alla musta radiaalihehku, blur alakulman painikkeissa"
+    },
+    "iconography": {
+      "style": "ei ikoneita – vain typografia ja viivat",
+      "stroke_weight": "1px viivat, 2–2.5px painikkeen rengas",
+      "size_scale": "9px aikajanan pisteet",
+      "preferred_set": "ei mitään"
+    },
+    "motion": {
+      "easing": "cubic-bezier(.2,.75,.15,1); kameran smoothstep + vaimennus",
+      "duration_scale": {
+        "micro": "200ms",
+        "normal": "350ms",
+        "macro": "1000ms (otsikon sanat)"
+      },
+      "entrance_pattern": "Vain hero-otsikko: sanat nousevat porrastetusti 70ms välein",
+      "exit_pattern": "ei poistumisanimaatioita",
+      "philosophy": "cinematic mutta pidättyvä: yksi orkestroitu hetki, muu liike kameralla"
+    },
+    "components": {
+      "button_style": "Pilleri 52px: kupari täyttö + musta teksti (pää), läpinäkyvä 1px reunalla (toissijainen)",
+      "input_style": "ei lomakkeita – mailto valmiilla pohjalla",
+      "card_style": "ei kortteja",
+      "navigation_pattern": "Kiinteä yläpalkki, logo + 4 ankkurilinkkiä, aktiivinen osio kuparialaviivalla",
+      "modal_style": "ei modaaleja",
+      "list_style": "Viivaerottimet (palvelut), kuparinen 10px viiva luettelomerkkinä, aikajana pisteillä",
+      "component_notes": "Alakulman 'Kokeile 3D-konetta' -painike avaa kiihdytyksen ja piirustustilan; piilossa puhelimella."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": [
+        "rauhallinen",
+        "tarkka",
+        "tekninen",
+        "luotettava"
+      ],
+      "visual_metaphor": "Werstas eli konepaja: kone kootaan ja puretaan osa kerrallaan",
+      "era_influence": "teollinen muotoilu, koneen nimikilvet, tekniset piirustukset",
+      "genre": "studio / ohjelmistotalo, tumma tuotesivu",
+      "personality_traits": [
+        "huolellinen",
+        "suora",
+        "rakentaja"
+      ],
+      "adjectives": [
+        "metallinen",
+        "hiljainen",
+        "rehellinen",
+        "konkreettinen"
+      ]
+    },
+    "visual_language": {
+      "complexity": "moderate",
+      "ornamentation": "none – koristeena vain 3D-kone",
+      "whitespace_usage": "Musta tyhjä tila on näyttämö koneelle",
+      "visual_weight_distribution": "Kone toisella puolella, teksti toisella; vaihtaa puolta osioittain",
+      "focal_strategy": "single hero element",
+      "contrast_level": "high",
+      "texture_usage": "Metallin heijastukset 3D:ssä, ei 2D-tekstuureja"
+    },
+    "composition": {
+      "hierarchy_method": "typographic hierarchy + scale contrast",
+      "balance_type": "asymmetric",
+      "flow_direction": "pystysuora vieritys, kamera kiertää konetta",
+      "grouping_strategy": "Yksi osio = yksi ajatus = yksi kuvakulma",
+      "negative_space_role": "Kehystää koneen ja antaa tekstille rauhan"
+    },
+    "imagery": {
+      "photo_treatment": "ei valokuvia",
+      "illustration_style": "Koodilla piirretty fotorealistinen 3D (rattaat, levy, akselit, läppäri)",
+      "graphic_elements": "Osien nimilaput teräsviivoilla, kuparipisteet",
+      "pattern_usage": "none",
+      "image_shape": "Ainoa bittikartta: Kalention kuvakaappaus, 10px pyöristys, 1px reuna"
+    },
+    "interaction_feel": {
+      "feedback_style": "Hillitty: värimuutos, rengas täyttyy pidettäessä",
+      "hover_behavior": "Reunan tai värin vaalennus, varjo pääpainikkeessa",
+      "transition_personality": "smooth glide",
+      "loading_style": "Varakalenteri piirretään, kunnes kuvakaappaus latautuu",
+      "microinteraction_density": "low"
+    },
+    "brand_voice_in_ui": {
+      "tone": "suora, asiallinen, suomeksi puhekielen rajalla",
+      "formality": "semi-formal (sinuttelu)",
+      "cta_style": "direct imperative ('Kerro projektistasi', 'Lähetä viesti', 'Soita')",
+      "empty_state_approach": "Kerrotaan mitä viestiin riittää",
+      "error_tone": "Ohje, ei anteeksipyyntöä ('Kopioi osoite käsin')"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "heavy-immersive",
+      "performance_tier": "heavy",
+      "fallback_strategy": "Mukautuva tarkkuus; alle 24 fps kevyt tila; ilman WebGL:ää gradientti + staattinen kuvakaappaus; prefers-reduced-motion pysäyttää pyörimisen",
+      "primary_technology": "WebGL/Three.js (r170, vendor/)"
+    },
+    "background_effects": {
+      "type": "none",
+      "description": "Puhdas musta; 3D-kohtaus toimii taustana",
+      "technology": "CSS",
+      "params": {
+        "color_palette": [
+          "#000000"
+        ],
+        "speed": "0",
+        "density": "0",
+        "opacity": "1",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "Ei hiukkasia",
+      "technology": "none",
+      "params": {
+        "count": "0",
+        "shape": "none",
+        "size_range": "none",
+        "movement_pattern": "none",
+        "color_behavior": "none",
+        "interaction": "none",
+        "spawn_area": "none"
+      }
+    },
+    "3d_elements": {
+      "enabled": true,
+      "type": "hero-model + product-viewer",
+      "description": "Kiinteä canvas koko sivun takana: kolme hampaatonta kupari/teräsratasta pohjalevyllä, akselit ja mutterit; Kalentio-osiossa 14\" MacBook Pron kaltainen läppäri, jonka näytöllä Kalention kuvakaappaus",
+      "technology": "Three.js r170",
+      "params": {
+        "renderer": "WebGLRenderer, ACES tone mapping 1.35, mukautuva pixelRatio",
+        "lighting": "PMREM-studio emissiivisistä paneeleista, environmentIntensity 1.5, ympäristö kääntyy kursorin mukaan",
+        "camera": "Vierityksen ohjaama vihjelista (frame, polar, azim, shift, explode, up) smoothstep-sekoituksella ja vaimennuksella; setViewOffset siirtää konetta sivuun",
+        "materials": "MeshPhysicalMaterial-parit (pinta + kiillotettu reuna), lasinen näyttö clearcoatilla, additiivinen heijastuskerros",
+        "geometry": "ExtrudeGeometry-rattaat oikealla hammasvälityksellä, pyöristetyt laatat, InstancedMesh kaiutinritilöille, oikea näppäinasettelu",
+        "post_processing": [
+          "ei"
+        ],
+        "interaction_model": "Vieritys ohjaa kameraa; kursori kallistaa; pidä pohjassa kiihdyttää; piirustustila näyttää reunaviivat"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Vakiomateriaalit, ei omia shadereita",
+      "technology": "none",
+      "params": {
+        "uniforms": "none",
+        "vertex_manipulation": "none",
+        "fragment_output": "none",
+        "noise_type": "none",
+        "distortion": "none"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "0",
+        "depth_range": "0",
+        "speed_curve": "none"
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "Osioiden keskikohdat",
+        "animation_type": "3D-kameran kuvakulma, purkunäkymä (explode) Työtapa-osiossa",
+        "scrub_behavior": "Täysin vieritykseen sidottu, vaimennettu"
+      },
+      "scroll_morphing": {
+        "enabled": true,
+        "description": "Rattaat purkautuvat osiin ja kokoutuvat takaisin; läppäri skaalautuu sisään Kalentio-osiossa ja kansi aukeaa"
+      }
+    },
+    "text_effects": {
+      "type": "split-letter-animate (sanoittain)",
+      "description": "Hero-otsikon sanat nousevat maskin alta kerran sivun latautuessa",
+      "technology": "CSS transition + JS pilkonta",
+      "params": {
+        "split_strategy": "by-word",
+        "animation_per_unit": "translateY(105%) → 0",
+        "stagger": "70ms",
+        "effect_style": "maskattu nousu"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Ei omaa kursoria; kursori vain kallistaa 3D-kohtausta",
+      "params": {
+        "shape": "none",
+        "size": "none",
+        "blend_mode": "none",
+        "trail": "none",
+        "interaction_zone": "none"
+      }
+    },
+    "image_effects": {
+      "type": "none",
+      "description": "Kuvakaappaus näytetään sellaisenaan (3D-näytöllä tai puhelimella kuvana)",
+      "technology": "none",
+      "params": {
+        "filter_pipeline": "none",
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": true,
+      "style": "frosted-layers (vain alakulman painikkeet)",
+      "params": {
+        "blur_radius": "8px",
+        "transparency": "80 % musta",
+        "border_treatment": "1px rgba(239,233,220,.14)",
+        "shadow_type": "none",
+        "light_source_angle": "none"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": true,
+      "type": "pattern-fill",
+      "description": "Läppärin näytön CanvasTexture: Kalention kuvakaappaus + kuparihehku, varalla koodilla piirretty kalenteri",
+      "technology": "Canvas 2D → Three.js CanvasTexture",
+      "params": {
+        "draw_method": "drawImage / fillRect",
+        "animation_loop": "Päivittyy vain kun virta muuttuu",
+        "color_scheme": "Kalention oma (violetti #3b1f4a, vaalea)",
+        "responsiveness": "1536×960 kiinteä",
+        "interaction": "Pidä pohjassa lisää kuparisävyä"
+      }
+    },
+    "svg_animations": {
+      "enabled": true,
+      "type": "path-draw",
+      "description": "Pidä pohjassa -painikkeen rengas täyttyy; osien nimilappujen viivat piirretään SVG-polylineinä joka kuvassa",
+      "params": {
+        "animation_method": "stroke-dashoffset JS:llä",
+        "path_morphing": "none",
+        "stroke_animation": "Renkaan täyttö",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "Kaikki erityisefektit ovat yhdessä kiinteässä WebGL-canvasissa sisällön takana. Teksti on main-elementissä z-index 2 ja tarvitsee alleen radiaalisen mustan hehkun, kun kone on takana. Osien nimet ovat DOM-elementtejä, jotka projisoidaan 3D:stä kahteen sarakkeeseen. Suorituskyky: mukautuva tarkkuus ja kevyt tila; ei ulkoisia resursseja (three.js ja Archivo vendor/- ja fonts/-kansioissa)."
+  }
+}
