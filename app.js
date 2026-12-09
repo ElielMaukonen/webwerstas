@@ -245,14 +245,121 @@ function start(renderer) {
     if (i === 2) labelTargets.push({ obj: nut, text: 'Mutteri' });
   });
 
+  /* ---------- 3b. Kannettava tietokone (Kalentio-kohta) ---------- */
+  // Mitat noin 32 × 22 yksikköä. Kansi aukeaa saranan ympäri vierityksen mukaan.
+  function roundedRect(w, h, r) {
+    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y);
+    s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    return s;
+  }
+  const slab = (w, h, r, depth, bevel = 0.18) => {
+    const g = new THREE.ExtrudeGeometry(roundedRect(w, h, r), {
+      depth, curveSegments: 10, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3,
+    });
+    g.rotateX(-Math.PI / 2);
+    return g;
+  };
+  const LW = 32, LD = 22;
+  const alu = [mat(0xb4b8be, 1, 0.38), mat(0xe2e5e8, 1, 0.08)];
+  const keyMat = mat(0x141416, 0.3, 0.6);
+  const laptop = new THREE.Group();
+  laptop.visible = false;
+  scene.add(laptop);
+
+  // Runko
+  const base = new THREE.Mesh(slab(LW, LD, 1.6, 1.1), alu);
+  laptop.add(base);
+  // Näppäimistö: 13 × 5 näppäintä yhtenä InstancedMeshinä
+  const keyGeo = slab(1.75, 1.75, 0.3, 0.2, 0.06);
+  const cols = 13, rows = 5, pitch = 2.15;
+  const keys = new THREE.InstancedMesh(keyGeo, keyMat, cols * rows + 1);
+  const m4 = new THREE.Matrix4();
+  let n = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (r === rows - 1 && c > 2 && c < 10) continue; // välilyönnin kohta
+    m4.makeTranslation((c - (cols - 1) / 2) * pitch, 1.15, -LD / 2 + 3.2 + r * pitch);
+    keys.setMatrixAt(n++, m4);
+  }
+  const space = new THREE.Mesh(slab(7 * pitch - 0.4, 1.75, 0.3, 0.2, 0.06), keyMat);
+  space.position.set(0, 1.15, -LD / 2 + 3.2 + (rows - 1) * pitch);
+  laptop.add(space);
+  keys.count = n;
+  laptop.add(keys);
+  // Kosketuslevy
+  const pad = new THREE.Mesh(slab(11, 6, 0.8, 0.05, 0.05), mat(0xa9adb3, 1, 0.22));
+  pad.position.set(0, 1.12, LD / 2 - 4.3);
+  laptop.add(pad);
+
+  // Kansi ja näyttö. Saranan kohta on rungon takareuna.
+  const hinge = new THREE.Group();
+  hinge.position.set(0, 1.55, -LD / 2 + 0.5);
+  laptop.add(hinge);
+  const lid = new THREE.Mesh(slab(LW, LD - 1, 1.6, 0.6), alu);
+  lid.position.z = (LD - 1) / 2;   // kansi kääntyy saranasta
+  hinge.add(lid);
+
+  // Näytön kuva piirretään koodilla: kalenterinäkymä, joka muistuttaa ajanvarausta
+  const screenCanvas = document.createElement('canvas');
+  screenCanvas.width = 1024; screenCanvas.height = 640;
+  const g2 = screenCanvas.getContext('2d');
+  function drawScreen(glow) {
+    const W = 1024, H = 640;
+    g2.fillStyle = '#0d0d0f'; g2.fillRect(0, 0, W, H);
+    g2.fillStyle = '#16161a'; g2.fillRect(0, 0, W, 56); g2.fillRect(0, 56, 190, H);
+    g2.fillStyle = '#e0702f'; g2.beginPath(); g2.arc(34, 28, 9, 0, Math.PI * 2); g2.fill();
+    g2.fillStyle = '#ede6d6'; g2.font = '600 22px system-ui, sans-serif'; g2.fillText('Kalentio', 54, 36);
+    g2.fillStyle = '#9c978c'; g2.font = '16px system-ui, sans-serif';
+    ['Kalenteri', 'Varaukset', 'Palvelut', 'Asetukset'].forEach((t, i) => {
+      if (i === 0) { g2.fillStyle = '#e0702f22'; g2.fillRect(12, 80, 166, 40); g2.fillStyle = '#ede6d6'; } else g2.fillStyle = '#9c978c';
+      g2.fillText(t, 30, 106 + i * 52);
+    });
+    const days = ['Ma', 'Ti', 'Ke', 'To', 'Pe', 'La', 'Su'];
+    const gx = 214, gy = 96, cw = (W - gx - 24) / 7, rh = 58;
+    g2.font = '600 15px system-ui, sans-serif';
+    days.forEach((d, i) => { g2.fillStyle = '#9c978c'; g2.fillText(d, gx + i * cw + 10, gy - 14); });
+    g2.strokeStyle = '#ffffff12'; g2.lineWidth = 1;
+    for (let i = 0; i <= 7; i++) { g2.beginPath(); g2.moveTo(gx + i * cw, gy); g2.lineTo(gx + i * cw, H - 24); g2.stroke(); }
+    for (let j = 0; j <= 9; j++) { g2.beginPath(); g2.moveTo(gx, gy + j * rh); g2.lineTo(W - 24, gy + j * rh); g2.stroke(); }
+    const blocks = [[0, 1, 2], [1, 3, 1], [2, 0, 2], [2, 5, 1], [3, 2, 3], [4, 1, 1], [4, 6, 2], [5, 2, 2], [0, 6, 1], [3, 7, 1]];
+    blocks.forEach(([d, r, len], i) => {
+      const a = i % 3 === 0 ? '#e0702f' : '#ede6d6';
+      g2.fillStyle = a + (i % 3 === 0 ? 'ee' : '22');
+      g2.fillRect(gx + d * cw + 5, gy + r * rh + 5, cw - 10, len * rh - 10);
+      g2.fillStyle = i % 3 === 0 ? '#120a05' : '#ede6d6';
+      g2.font = '600 13px system-ui, sans-serif';
+      g2.fillText('Varaus', gx + d * cw + 14, gy + r * rh + 26);
+    });
+    if (glow > 0) { g2.fillStyle = `rgba(224,112,47,${glow * 0.12})`; g2.fillRect(0, 0, W, H); }
+  }
+  drawScreen(0);
+  const screenTex = new THREE.CanvasTexture(screenCanvas);
+  screenTex.colorSpace = THREE.SRGBColorSpace;
+  screenTex.anisotropy = 8;
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(LW - 2.6, LD - 3.6),
+    new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false })
+  );
+  // Näyttö kannen sisäpinnalle eli alapuolelle, kun kansi on kiinni
+  screen.rotation.x = Math.PI / 2;
+  screen.position.set(0, -0.23, (LD - 1) / 2 + 0.3);
+  const bezel = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.6, LD - 1.6), new THREE.MeshBasicMaterial({ color: 0x050506 }));
+  bezel.rotation.x = Math.PI / 2;
+  bezel.position.set(0, -0.22, (LD - 1) / 2);
+  hinge.add(bezel, screen);
+  for (const o of [base, lid, pad, space]) meshes.push({ mesh: o, edges: (() => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), lineMat); e.visible = false; o.add(e); return e; })() });
+
   /* ---------- 4. Kamerakäsikirjoitus: yksi vihje jokaista osiota kohti ---------- */
   // frame = kuinka monta yksikköä koneesta mahtuu näkyviin (koon mukaan, ei etäisyyden), polar/azim asteina,
   // shift = koneen siirto sivuun (osuus näytön leveydestä), explode = 0 koossa … 1 osina.
   const cues = [
     { frame: 62, polar: 58, azim: 25,  shift: 0.2,   explode: 0,    spin: 1 },  // alku
     { frame: 44, polar: 38, azim: -35, shift: -0.22, explode: 0,    spin: 0.6 },// palvelut (lähikuva)
-    { frame: 96, polar: 68, azim: 70,  shift: 0.2,   explode: 1,    spin: 0.4 },// kalentio (osina)
-    { frame: 96, polar: 70, azim: 160, shift: 0,     explode: 0.55, spin: 0.7, up: 0.24 }, // työtapa
+    { frame: 58, polar: 64, azim: 24,  shift: 0.2,   explode: 0,    spin: 0.4, laptop: 1 },// kalentio (läppäri)
+    { frame: 96, polar: 70, azim: 160, shift: 0,     explode: 1,    spin: 0.7, up: 0.24 }, // työtapa (osina)
     { frame: 58, polar: 52, azim: 300, shift: -0.2,  explode: 0,    spin: 1 },  // yhteys (taas koossa)
   ];
   const sections = [...document.querySelectorAll('[data-cue]')];
@@ -271,10 +378,10 @@ function start(renderer) {
     const span = (mids[i + 1] ?? mids[i] + 1) - mids[i];
     const t = smooth(Math.min(1, Math.max(0, (center - mids[i]) / span)));
     const out = {};
-    for (const k of ['frame', 'polar', 'azim', 'shift', 'explode', 'spin', 'up']) out[k] = lerp(a[k] ?? 0, b[k] ?? 0, t);
+    for (const k of ['frame', 'polar', 'azim', 'shift', 'explode', 'spin', 'up', 'laptop']) out[k] = lerp(a[k] ?? 0, b[k] ?? 0, t);
     return out;
   }
-  const cur = { ...cues[0], up: 0 };
+  const cur = { ...cues[0], up: 0, laptop: 0 };
 
   /* ---------- Vuorovaikutus ---------- */
   const pointer = new THREE.Vector2(), pointerSmooth = new THREE.Vector2();
@@ -412,6 +519,22 @@ function start(renderer) {
       p.obj.position.copy(p.base).addScaledVector(p.lift, t);
     }
     machine.position.y = reduceMotion ? 0 : Math.sin(time * 0.8) * 0.4;
+
+    // Vaihto rataskoneesta läppäriin: kone kutistuu pois, läppäri kasvaa esiin ja kansi aukeaa
+    const L = cur.laptop;
+    const mScale = Math.max(0.001, 1 - smooth(Math.min(1, L * 1.6)));
+    machine.scale.setScalar(mScale);
+    machine.visible = mScale > 0.01;
+    const lScale = smooth(Math.min(1, Math.max(0, (L - 0.25) / 0.5)));
+    laptop.visible = lScale > 0.01;
+    laptop.scale.setScalar(Math.max(0.001, lScale));
+    laptop.position.y = (reduceMotion ? 0 : Math.sin(time * 0.8) * 0.4) - 4;
+    laptop.rotation.y = -0.35 + pointerSmooth.x * 0.12;
+    const open = smooth(Math.min(1, Math.max(0, (L - 0.45) / 0.55)));
+    hinge.rotation.x = -open * THREE.MathUtils.degToRad(108);
+    if (laptop.visible && Math.abs(power - (screen.userData.p ?? -1)) > 0.02) {
+      screen.userData.p = power; drawScreen(power); screenTex.needsUpdate = true;
+    }
     machine.rotation.x = pointerSmooth.y * 0.08;
     machine.rotation.z = -pointerSmooth.x * 0.05;
 

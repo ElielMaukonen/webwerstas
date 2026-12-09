@@ -15,7 +15,7 @@ Staattinen sivu GitHub Pagesissa. `main`-haara julkaistaan automaattisesti osoit
 ## Rakenne
 - `index.html` – tekstit ja osiot (`data-cue` kytkee osion kameran vihjeeseen).
 - `style.css` – ulkoasu; värit muuttujina tiedoston alussa.
-- `app.js` – 3D-rataskone, kamerakäsikirjoitus (`cues`), purkunäkymä ja osien nimet, "Pidä pohjassa", "Piirustus",
+- `app.js` – 3D-rataskone ja kannettava tietokone (Kalentio-kohta), kamerakäsikirjoitus (`cues`), purkunäkymä ja osien nimet, "Pidä pohjassa", "Piirustus",
   tekstien paljastus, vierityspalkki, magneettiset napit ja kallistuvat kortit.
 
 ## Skillit (`.claude/skills/`)
