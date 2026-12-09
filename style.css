@@ -127,8 +127,8 @@ p{line-height:1.6}
 .features li{position:relative;padding-left:22px;line-height:1.55}
 .features li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--accent)}
 p,li{text-wrap:pretty}
-#palvelut .col,#alku .col,#tyotapa .col,#kalentio .col,#yhteys .col{position:relative;isolation:isolate}
-#palvelut .col::before,#alku .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#000000e6 55%,#00000000);pointer-events:none}
+#hinnat .col,#palvelut .col,#alku .col,#tyotapa .col,#kalentio .col,#yhteys .col{position:relative;isolation:isolate}
+#hinnat .col::before,#palvelut .col::before,#alku .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#000000e6 55%,#00000000);pointer-events:none}
 .sec{overflow-x:clip}
 .kshot{display:none;width:100%;max-width:520px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
 .no-webgl .kshot{display:block}
@@ -151,7 +151,8 @@ p,li{text-wrap:pretty}
   .steps li{padding:0 0 26px}
   .steps li::before{left:-27px;top:5px}
   .top{flex-wrap:nowrap;gap:16px}
-  .top nav{flex-wrap:nowrap;gap:11px;font-size:13px}
+  .top nav{flex-wrap:nowrap;gap:9px;font-size:12px}
+  .top .logo{font-size:15px}
   .top nav a{white-space:nowrap}
   .logo{white-space:nowrap;font-size:16px}
   .top{padding-left:16px;padding-right:16px}
@@ -164,3 +165,14 @@ p,li{text-wrap:pretty}
   .js .reveal{transition:none}
   .split .w>span{transform:none;transition:none}
 }
+
+/* Hinnat */
+#hinnat .lead{color:var(--muted);max-width:60ch}
+.prices{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.prices li{border:1px solid var(--line);border-top:2px solid var(--accent);padding:22px;background:#000000b3}
+.prices h3{margin:0 0 6px}
+.prices .price{font-size:20px;font-weight:700;color:var(--ink);margin:0 0 12px}
+.prices p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.prices .time{color:var(--steel);font-size:14px;margin:0}
+#hinnat .note{margin-top:24px;color:var(--muted);font-size:15px;max-width:70ch}
+@media (max-width:800px){#hinnat{padding-top:24vh}}
