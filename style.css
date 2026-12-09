@@ -211,3 +211,4 @@ p,li{text-wrap:pretty}
 .quote p{color:var(--ink);font-style:italic}
 .quote footer{font-size:13px;color:var(--steel)}
 @media (max-width:800px){.subpage #tyot{padding-top:110px;padding-bottom:40px}.subpage .col{padding-top:0;background:none}}
+.foot a,.contact dd a{display:inline-block;padding-block:10px}
