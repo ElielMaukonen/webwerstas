@@ -8,6 +8,29 @@ document.documentElement.classList.add('js');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 1. Tekstin paljastus vierityksen mukaan ---------- */
+// Otsikko pilkotaan sanoiksi, jotka nousevat porrastetusti. Ruudunlukija lukee alkuperäisen tekstin.
+for (const h of document.querySelectorAll('.split')) {
+  h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' '));
+  let n = 0;
+  const wrap = (node) => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+          const inner = document.createElement('span'); inner.textContent = part;
+          inner.style.transitionDelay = (n++ * 0.07) + 's';
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        child.replaceWith(frag);
+      } else wrap(child);
+    }
+  };
+  wrap(h);
+  h.classList.add('reveal');
+}
 const reveals = [...document.querySelectorAll('.reveal')];
 function updateReveals() {
   const limit = innerHeight * 0.9;
@@ -15,6 +38,35 @@ function updateReveals() {
     if (!el.classList.contains('in') && el.getBoundingClientRect().top < limit) el.classList.add('in');
   }
 }
+// Vierityspalkki
+const bar = document.querySelector('.progress span');
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+}
+addEventListener('scroll', updateProgress, { passive: true });
+updateProgress();
+
+// Magneettiset napit ja kallistuvat kortit: vain hiirellä, ei jos käyttäjä on vähentänyt liikettä
+if (matchMedia('(pointer: fine)').matches && !reduceMotion) {
+  for (const b of document.querySelectorAll('.magnetic')) {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
+      b.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  }
+  for (const c of document.querySelectorAll('.tilt')) {
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.transform = `perspective(700px) rotateX(${-y * 8}deg) rotateY(${x * 10}deg) translateZ(0)`;
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  }
+}
+
 addEventListener('scroll', updateReveals, { passive: true });
 addEventListener('resize', updateReveals);
 updateReveals();
@@ -74,6 +126,7 @@ function start(renderer) {
   const machine = new THREE.Group();
   scene.add(machine);
   const parts = [];      // { obj, base, lift, order } purkunäkymää varten
+  const labelTargets = []; // { obj, text } osien nimet purkunäkymässä
   const meshes = [];     // piirustustilaa varten
 
   function addMesh(parent, geometry, materials) {
@@ -142,6 +195,7 @@ function start(renderer) {
     pivot.position.set(centers[i].x, d.y, -centers[i].y);
     const mesh = addMesh(pivot, geometry, d.mats);
     addPart(pivot, [centers[i].x * 0.25, 9 + i * 5, -centers[i].y * 0.25], 0.55 + i * 0.12);
+    labelTargets.push({ obj: pivot, text: (i === 1 ? 'Kupariratas' : 'Ratas') + ' · ' + d.teeth + ' hammasta' });
     return { mesh, teeth: d.teeth };
   });
 
@@ -163,6 +217,7 @@ function start(renderer) {
     plate.position.y = -1.8;
     addMesh(plate, g, dark);
     addPart(plate, [0, -10, 0], 0.1);
+    labelTargets.push({ obj: plate, text: 'Pohjalevy' });
 
     // Kulmapultit
     const boltGeo = new THREE.CylinderGeometry(1.3, 1.3, 1, 6);
@@ -182,10 +237,12 @@ function start(renderer) {
     axle.position.set(c.x, 2, -c.y);
     addMesh(axle, axleGeo, steel);
     addPart(axle, [0, 16 + i * 2, 0], 0.75);
+    if (i === 0) labelTargets.push({ obj: axle, text: 'Akseli' });
     const nut = new THREE.Group();
     nut.position.set(c.x, 4.6, -c.y);
     addMesh(nut, nutGeo, i === 1 ? steel : copper);
     addPart(nut, [0, 26 + i * 2, 0], 1.0);
+    if (i === 2) labelTargets.push({ obj: nut, text: 'Mutteri' });
   });
 
   /* ---------- 4. Kamerakäsikirjoitus: yksi vihje jokaista osiota kohti ---------- */
@@ -266,6 +323,51 @@ function start(renderer) {
   // Kaikki varjostimet käännetään ennen ensimmäistä kuvaa, ettei vieritys nyi.
   if (renderer.compileAsync) renderer.compileAsync(scene, camera).catch(() => {});
 
+  /* ---------- Osien nimet: kaksi siistiä saraketta ja ohjausviivat ---------- */
+  const labelLayer = document.getElementById('labels');
+  const labelSvg = labelLayer.querySelector('svg');
+  const labelEls = labelTargets.map((l) => {
+    const el = document.createElement('span');
+    el.className = 'label';
+    el.textContent = l.text;
+    labelLayer.appendChild(el);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    labelSvg.appendChild(line);
+    return { ...l, el, line, p: new THREE.Vector3() };
+  });
+  const centerV = new THREE.Vector3();
+  function drawLabels(phone) {
+    const show = phone ? 0 : Math.min(1, Math.max(0, (cur.explode - 0.55) / 0.35));
+    labelLayer.style.opacity = String(show);
+    if (show <= 0) return;
+    const w = innerWidth, h = innerHeight;
+    const toScreen = (v) => ({ x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h });
+    machine.getWorldPosition(centerV).project(camera);
+    const c = toScreen(centerV);
+    const cols = { left: [], right: [] };
+    for (const l of labelEls) {
+      l.obj.getWorldPosition(l.p).project(camera);
+      l.s = toScreen(l.p);
+      (l.s.x < c.x ? cols.left : cols.right).push(l);
+    }
+    const colW = Math.min(300, w * 0.22);
+    for (const [side, list] of Object.entries(cols)) {
+      list.sort((a, b) => a.s.y - b.s.y);
+      let lastY = -Infinity;
+      for (const l of list) {
+        const y = Math.max(l.s.y, lastY + 38);
+        lastY = y;
+        // sarake pysyy näytön sisällä, vaikka kone olisi reunassa
+        const lw = l.el.offsetWidth + 24;
+        const x = side === 'left' ? Math.max(c.x - colW, lw) : Math.min(c.x + colW, w - lw);
+        l.el.style.transform = `translate(${side === 'left' ? 'calc(' + x + 'px - 100%)' : x + 'px'}, ${y - 10}px)`;
+        l.el.dataset.side = side;
+        const elbow = side === 'left' ? x + 12 : x - 12;
+        l.line.setAttribute('points', `${l.s.x},${l.s.y} ${elbow},${y} ${side === 'left' ? x + 4 : x - 4},${y}`);
+      }
+    }
+  }
+
   /* ---------- 5. Silmukka: yksi kello ohjaa kaikkea ---------- */
   const clock = new THREE.Clock();
   let time = 0, rotA = 0, frames = 0, fpsTimer = 0;
@@ -334,6 +436,7 @@ function start(renderer) {
     scene.environmentRotation.set(pointerSmooth.y * 0.45, -pointerSmooth.x * 0.8 + time * 0.05, 0);
 
     renderer.render(scene, camera);
+    drawLabels(phone);
 
     // Mukautuva laatu: jos kuvia tulee alle 40/s, pienennetään tarkkuutta
     frames++; fpsTimer += dt;

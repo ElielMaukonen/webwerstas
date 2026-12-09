@@ -96,6 +96,27 @@ p{line-height:1.6}
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
 
+/* Vierityspalkki ylhäällä */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:7;pointer-events:none}
+.progress span{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+
+/* Purkunäkymän osien nimet (app.js sijoittaa ne) */
+#labels{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0}
+#labels svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#labels polyline{fill:none;stroke:#e0702f;stroke-width:1;opacity:.7}
+.label{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:#0a0a0acc}
+
+/* Otsikon sanat nousevat yksi kerrallaan */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1)}
+.split.in .w>span{transform:none}
+
+/* Magneettiset napit ja kallistuvat kortit (app.js) */
+.magnetic{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.steps li.tilt.in{transition:transform .25s ease-out,border-color .3s,opacity .9s}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
@@ -111,4 +132,5 @@ p{line-height:1.6}
   html{scroll-behavior:auto}
   .grain{animation:none}
   .js .reveal{transition:none}
+  .split .w>span{transform:none;transition:none}
 }

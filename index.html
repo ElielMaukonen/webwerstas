@@ -14,6 +14,8 @@
 <!-- 3D-kone piirretään tähän. Se on kiinteästi taustalla, ja sisältö vierii sen päällä. -->
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"><svg></svg></div>
+<div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="top">
   <a href="#alku" class="logo">Web Werstas<span>.</span></a>
@@ -30,10 +32,10 @@
   <section id="alku" class="sec right-space" data-cue="0">
     <div class="col">
       <p class="eyebrow reveal"><span class="dash"></span>Web Werstas Oy · Helsinki</p>
-      <h1 class="reveal">Nettisivuja, sovelluksia ja ohjelmistoja, <em>jotka toimivat.</em></h1>
+      <h1 class="split">Nettisivuja, sovelluksia ja ohjelmistoja, <em>jotka toimivat.</em></h1>
       <p class="lead reveal">Web Werstas rakentaa verkkosivuja ja ohjelmistotuotteita. Teemme sekä asiakkaille räätälöityjä ratkaisuja että omia palveluita, joita yritykset käyttävät päivittäin.</p>
       <div class="actions reveal">
-        <a class="btn" href="#yhteys">Kerro projektistasi</a>
+        <a class="btn magnetic" href="#yhteys">Kerro projektistasi</a>
         <button id="power" class="hold" type="button" aria-describedby="power-help">
           <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring"/></svg>
           <span class="hold-label">Pidä pohjassa</span>
@@ -61,7 +63,7 @@
       <p class="eyebrow reveal"><span class="dash"></span>Oma tuotteemme</p>
       <h2 class="reveal">Kalentio</h2>
       <p class="lead reveal">Suomalainen ajanvarausjärjestelmä yrityksille. Kalentio on rakennettu ja ylläpidetty Web Werstaalla, joten tiedät aina, kuka palvelun takana on.</p>
-      <div class="actions reveal"><a class="btn" href="https://kalentio.fi">Avaa kalentio.fi</a></div>
+      <div class="actions reveal"><a class="btn magnetic" href="https://kalentio.fi">Avaa kalentio.fi</a></div>
     </div>
   </section>
 
@@ -70,10 +72,10 @@
       <p class="eyebrow reveal"><span class="dash"></span>Näin työ etenee</p>
       <h2 class="reveal">Osa kerrallaan, <em>oikeassa järjestyksessä.</em></h2>
       <ol class="steps">
-        <li class="reveal"><span class="num">1</span><h3>Keskustelu</h3><p>Selvitämme, mitä tarvitset ja mitä et.</p></li>
-        <li class="reveal"><span class="num">2</span><h3>Suunnitelma</h3><p>Saat selkeän ehdotuksen sisällöstä, aikataulusta ja hinnasta.</p></li>
-        <li class="reveal"><span class="num">3</span><h3>Rakennus</h3><p>Näet etenemisen koko ajan ja voit kommentoida.</p></li>
-        <li class="reveal"><span class="num">4</span><h3>Julkaisu ja ylläpito</h3><p>Julkaisemme ratkaisun ja pidämme sen toimivana.</p></li>
+        <li class="reveal tilt"><span class="num">1</span><h3>Keskustelu</h3><p>Selvitämme, mitä tarvitset ja mitä et.</p></li>
+        <li class="reveal tilt"><span class="num">2</span><h3>Suunnitelma</h3><p>Saat selkeän ehdotuksen sisällöstä, aikataulusta ja hinnasta.</p></li>
+        <li class="reveal tilt"><span class="num">3</span><h3>Rakennus</h3><p>Näet etenemisen koko ajan ja voit kommentoida.</p></li>
+        <li class="reveal tilt"><span class="num">4</span><h3>Julkaisu ja ylläpito</h3><p>Julkaisemme ratkaisun ja pidämme sen toimivana.</p></li>
       </ol>
     </div>
   </section>
