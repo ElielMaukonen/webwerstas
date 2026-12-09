@@ -19,7 +19,11 @@ Staattinen sivu GitHub Pagesissa. `main`-haara julkaistaan automaattisesti osoit
   tekstien paljastus, vierityspalkki, magneettiset napit ja kallistuvat kortit.
 
 ## Skillit (`.claude/skills/`)
-- Animaatio ja 3D: threejs-webgl, gsap-scrolltrigger, scroll-reveal-libraries, modern-web-design, lightweight-3d-effects (claudedesignskills, MIT).
+- Animaatio ja 3D: threejs-webgl, scroll-reveal-libraries, modern-web-design, lightweight-3d-effects (claudedesignskills, MIT).
+- GSAP: gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-performance, gsap-utils, gsap-react, gsap-frameworks (greensock/gsap-skills, virallinen).
+- Liike ja vuorovaikutus: apple-design (emilkowalski/skills).
+- Komponentit ja design-järjestelmät: shadcn (shadcn-ui/ui), ui-ux-pro-max (nextlevelbuilder).
+- Visuaalinen suunta: frontend-design (anthropics/skills).
 - Ulkoasu: taste-skill (MIT), impeccable (Apache 2.0), design-* -tyylikirjasto (awesome-design-skills, MIT).
 - 3D-mallit kuvasta: img2threejs (Apache 2.0). Käytä vain procedural-tilaa ilman maksullisia API-avaimia, ellei omistaja toisin sano.
 - Testaus: playwright-cli (Microsoft).
