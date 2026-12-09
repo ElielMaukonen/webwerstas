@@ -396,7 +396,7 @@ function start(renderer) {
     { frame: 62, polar: 58, azim: 25,  shift: 0.2,   explode: 0,    spin: 1 },  // alku
     { frame: 44, polar: 38, azim: -35, shift: -0.22, explode: 0,    spin: 0.6 },// palvelut (lähikuva)
     { frame: 58, polar: 64, azim: 24,  shift: 0.2,   explode: 0,    spin: 0.4, laptop: 1 },// kalentio (läppäri)
-    { frame: 118, polar: 66, azim: 160, shift: 0,     explode: 1,    spin: 0.7, up: 0.2 }, // työtapa (osina)
+    { frame: 134, polar: 66, azim: 160, shift: 0,     explode: 1,    spin: 0.7, up: 0.15 }, // työtapa (osina)
     { frame: 58, polar: 52, azim: 300, shift: -0.2,  explode: 0,    spin: 1 },  // yhteys (taas koossa)
   ];
   const sections = [...document.querySelectorAll('[data-cue]')];
@@ -580,6 +580,7 @@ function start(renderer) {
     let dist = cur.frame / 2 / Math.tan(vfov / 2);
     const phone = camera.aspect < 1;
     if (phone) dist /= Math.max(camera.aspect, 0.5) * 1.05;
+    if (phone) dist *= 1 + cur.explode * 0.3; // osiin purettu kone tarvitsee puhelimella enemmän tilaa
     const polar = THREE.MathUtils.degToRad(cur.polar + pointerSmooth.y * 6);
     const azim = THREE.MathUtils.degToRad(cur.azim + pointerSmooth.x * 14 + (reduceMotion ? 0 : time * 2));
     target.set(0, 0, 0);
@@ -589,7 +590,7 @@ function start(renderer) {
     const shift = phone ? 0 : cur.shift;
     const w = innerWidth, h = innerHeight;
     // puhelimella kone nostetaan yläosaan ja teksti jää sen alle
-    const up = phone ? 0.26 : cur.up;
+    const up = phone ? 0.26 + cur.explode * 0.07 : cur.up;
     camera.setViewOffset(w, h, -shift * w, up * h, w, h);
 
     // Kursori kääntää studiota: heijastukset liikkuvat metallin pinnalla
