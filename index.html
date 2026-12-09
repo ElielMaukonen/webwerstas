@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web Werstas Oy – nettisivut, sovellukset ja ohjelmistot</title>
 <meta name="description" content="Web Werstas Oy on helsinkiläinen it-yritys, joka rakentaa verkkosivuja, sovelluksia ja ohjelmistoja palveluna.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -13,7 +14,6 @@
 
 <!-- 3D-kone piirretään tähän. Se on kiinteästi taustalla, ja sisältö vierii sen päällä. -->
 <canvas id="scene" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
 <div id="labels" aria-hidden="true"><svg></svg></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -31,68 +31,68 @@
 
   <section id="alku" class="sec right-space" data-cue="0">
     <div class="col">
-      <h1 class="split">Nettisivuja, sovelluksia ja ohjelmistoja, <em>jotka toimivat.</em></h1>
-      <p class="lead reveal">Web Werstas on helsinkiläinen it-yritys, joka rakentaa verkkosivuja ja ohjelmistotuotteita. Teemme sekä asiakkaille räätälöityjä ratkaisuja että omia palveluita, joita yritykset käyttävät päivittäin.</p>
-      <div class="actions reveal">
-        <a class="btn magnetic" href="#yhteys">Kerro projektistasi</a>
+      <h1 class="split">Nettisivuja, sovelluksia ja ohjelmistoja, jotka toimivat.</h1>
+      <p class="lead">Web Werstas on helsinkiläinen it-yritys, joka rakentaa verkkosivuja ja ohjelmistotuotteita. Teemme sekä asiakkaille räätälöityjä ratkaisuja että omia palveluita, joita yritykset käyttävät päivittäin.</p>
+      <div class="actions">
+        <a class="btn" href="#yhteys">Kerro projektistasi</a>
       </div>
-      <p class="hint reveal"><span class="dash"></span>Vieritä alas – kone purkautuu osiin</p>
+      <p class="hint">Vieritä alas, niin kone purkautuu osiin.</p>
     </div>
   </section>
 
   <section id="palvelut" class="sec left-space" data-cue="1">
     <div class="col">
-      <h2 class="reveal">Palvelut, tehtynä huolella.</h2>
+      <h2>Palvelut, tehtynä huolella.</h2>
       <ol class="services">
-        <li class="reveal"><span class="num">01</span><div><h3>Verkkosivut</h3><p>Yrityksen kotisivut, jotka latautuvat nopeasti, toimivat puhelimella ja joita on helppo päivittää itse. Sopii myös pienyritykselle: muutaman sivun kotisivut, joihin voi liittää ajanvarauksen.</p></div></li>
-        <li class="reveal"><span class="num">02</span><div><h3>Sovellukset</h3><p>Verkkosovellukset ja sisäiset työkalut, jotka korvaavat taulukot, sähköpostiketjut ja käsityön, esimerkiksi tilaus-, varaus- tai huoltojärjestelmä teidän työtapaanne.</p></div></li>
-        <li class="reveal"><span class="num">03</span><div><h3>Valmiit palvelut</h3><p>Omat ohjelmistomme: valmis palvelu kuukausimaksulla ilman omaa kehitystyötä tai palvelimia. Ensimmäinen niistä on Kalentio.</p></div></li>
+        <li><div><h3>Verkkosivut</h3><p>Yrityksen kotisivut, jotka latautuvat nopeasti, toimivat puhelimella ja joita on helppo päivittää itse. Sopii myös pienyritykselle: muutaman sivun kotisivut, joihin voi liittää ajanvarauksen.</p></div></li>
+        <li><div><h3>Sovellukset</h3><p>Verkkosovellukset ja sisäiset työkalut, jotka korvaavat taulukot, sähköpostiketjut ja käsityön, esimerkiksi tilaus-, varaus- tai huoltojärjestelmä teidän työtapaanne.</p></div></li>
+        <li><div><h3>Valmiit palvelut</h3><p>Omat ohjelmistomme: valmis palvelu kuukausimaksulla ilman omaa kehitystyötä tai palvelimia. Ensimmäinen niistä on Kalentio.</p></div></li>
       </ol>
     </div>
   </section>
 
   <section id="kalentio" class="sec right-space" data-cue="2">
     <div class="col">
-      <h2 class="reveal">Kalentio</h2>
-      <p class="lead reveal">Paras näyte työstämme on oma tuotteemme: suomalainen ajanvarausjärjestelmä kampaamoille, korjaamoille, hierojille ja muille yrityksille, joiden asiakkaat varaavat ajan. Rakennamme ja ylläpidämme sitä itse.</p>
-      <ul class="features reveal">
+      <h2>Kalentio</h2>
+      <p class="lead">Paras näyte työstämme on oma tuotteemme: suomalainen ajanvarausjärjestelmä kampaamoille, korjaamoille, hierojille ja muille yrityksille, joiden asiakkaat varaavat ajan. Rakennamme ja ylläpidämme sitä itse.</p>
+      <ul class="features">
         <li>Asiakas varaa ajan omalta varaussivultasi puhelimella milloin tahansa.</li>
         <li>Näet päivän, viikon tai kuukauden varaukset yhdellä silmäyksellä.</li>
         <li>Asiakasrekisteri, kassa ja raportit samassa palvelussa, myös iOS- ja Android-sovelluksena.</li>
       </ul>
       <img class="kshot" src="assets/kalentio-hallinta.jpg" alt="Kalention hallintanäkymä: viikon varaukset ja päivän ensimmäinen varaus" loading="lazy" width="1536" height="960">
-      <div class="actions reveal"><a class="btn magnetic" href="https://kalentio.fi" target="_blank" rel="noopener">Avaa kalentio.fi <span aria-hidden="true">&nbsp;↗</span><span class="sr"> (avautuu uuteen välilehteen)</span></a></div>
+      <div class="actions"><a class="btn" href="https://kalentio.fi" target="_blank" rel="noopener">Avaa kalentio.fi <span class="sr"> (avautuu uuteen välilehteen)</span></a></div>
     </div>
   </section>
 
   <section id="tyotapa" class="sec bottom" data-cue="3">
     <div class="col wide">
-      <h2 class="reveal">Työtapa: osa kerrallaan, oikeassa järjestyksessä.</h2>
+      <h2>Työtapa: osa kerrallaan, oikeassa järjestyksessä.</h2>
       <ol class="steps">
-        <li class="reveal tilt"><span class="num">1</span><h3>Keskustelu</h3><p>Selvitämme, mitä tarvitset ja mitä et.</p></li>
-        <li class="reveal tilt"><span class="num">2</span><h3>Suunnitelma</h3><p>Saat selkeän ehdotuksen sisällöstä, aikataulusta ja hinnasta.</p></li>
-        <li class="reveal tilt"><span class="num">3</span><h3>Rakennus</h3><p>Näet etenemisen koko ajan ja voit kommentoida.</p></li>
-        <li class="reveal tilt"><span class="num">4</span><h3>Julkaisu ja ylläpito</h3><p>Julkaisemme ratkaisun ja pidämme sen toimivana.</p></li>
+        <li><span class="num">1</span><h3>Keskustelu</h3><p>Selvitämme, mitä tarvitset ja mitä et.</p></li>
+        <li><span class="num">2</span><h3>Suunnitelma</h3><p>Saat selkeän ehdotuksen sisällöstä, aikataulusta ja hinnasta.</p></li>
+        <li><span class="num">3</span><h3>Rakennus</h3><p>Näet etenemisen koko ajan ja voit kommentoida.</p></li>
+        <li><span class="num">4</span><h3>Julkaisu ja ylläpito</h3><p>Julkaisemme ratkaisun ja pidämme sen toimivana.</p></li>
       </ol>
     </div>
   </section>
 
   <section id="yhteys" class="sec left-space" data-cue="4">
     <div class="col">
-      <h2 class="reveal">Kerro, mitä aiot <em>rakentaa.</em></h2>
-      <p class="lead reveal">Lähetä muutama rivi tai soita, niin kerromme, miten voimme auttaa. Viestiin riittää:</p>
-      <ul class="features reveal">
+      <h2>Kerro, mitä aiot rakentaa.</h2>
+      <p class="lead">Lähetä muutama rivi tai soita, niin kerromme, miten voimme auttaa. Viestiin riittää:</p>
+      <ul class="features">
         <li>mitä yrityksesi tekee ja mitä haluat rakentaa</li>
         <li>onko sinulla jo sivut tai järjestelmä, jota korvata</li>
         <li>toivottu aikataulu</li>
       </ul>
-      <dl class="contact reveal">
+      <dl class="contact">
         <dt>Puhelin</dt><dd><a href="tel:+358401534304">040 153 4304</a></dd>
         <dt>Sähköposti</dt><dd><a href="mailto:info@webwerstas.fi">info@webwerstas.fi</a> <button type="button" class="copy" data-copy="info@webwerstas.fi">Kopioi</button><span class="copied" role="status"></span></dd>
         <dt>Sijainti</dt><dd>Helsinki</dd>
         <dt>Y-tunnus</dt><dd>3367143-3</dd>
       </dl>
-      <div class="actions reveal"><a class="btn magnetic" href="mailto:info@webwerstas.fi?subject=Projekti%3A%20&amp;body=Yritys%3A%20%0AMit%C3%A4%20haluan%20rakentaa%3A%20%0ANykyiset%20sivut%20tai%20j%C3%A4rjestelm%C3%A4%3A%20%0AAikataulu%3A%20">Lähetä viesti</a><a class="btn ghost" href="tel:+358401534304">Soita 040 153 4304</a></div>
+      <div class="actions"><a class="btn" href="mailto:info@webwerstas.fi?subject=Projekti%3A%20&amp;body=Yritys%3A%20%0AMit%C3%A4%20haluan%20rakentaa%3A%20%0ANykyiset%20sivut%20tai%20j%C3%A4rjestelm%C3%A4%3A%20%0AAikataulu%3A%20">Lähetä viesti</a><a class="btn ghost" href="tel:+358401534304">Soita 040 153 4304</a></div>
     </div>
   </section>
 

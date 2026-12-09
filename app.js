@@ -115,7 +115,7 @@ function start(renderer) {
   const isPhone = matchMedia('(max-width: 800px)').matches;
   let pixelRatio = Math.min(devicePixelRatio || 1, isPhone ? 1.75 : 2);
   renderer.setPixelRatio(pixelRatio);
-  renderer.setClearColor(0x0a0a0a, 1);
+  renderer.setClearColor(0x000000, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.35;
 
@@ -225,7 +225,7 @@ function start(renderer) {
     pivot.position.set(centers[i].x, d.y, -centers[i].y);
     const mesh = addMesh(pivot, geometry, d.mats);
     addPart(pivot, [centers[i].x * 0.25, 9 + i * 5, -centers[i].y * 0.25], 0.55 + i * 0.12);
-    labelTargets.push({ obj: pivot, text: (i === 1 ? 'Kupariratas' : 'Ratas') + ' · ' + d.teeth + ' hammasta' });
+    labelTargets.push({ obj: pivot, text: (i === 1 ? 'Kupariratas' : 'Ratas') + ', ' + d.teeth + ' hammasta' });
     return { mesh, teeth: d.teeth };
   });
 
