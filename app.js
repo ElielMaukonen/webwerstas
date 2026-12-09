@@ -681,7 +681,7 @@ function start(renderer) {
     const shift = phone ? 0 : cur.shift;
     const w = innerWidth, h = innerHeight;
     // puhelimella kone nostetaan yläosaan ja teksti jää sen alle
-    const up = phone ? 0.26 + cur.explode * 0.07 : cur.up;
+    const up = phone ? 0.22 + cur.explode * 0.07 : cur.up;
     camera.setViewOffset(w, h, -shift * w, up * h, w, h);
 
     // Kursori kääntää studiota: heijastukset liikkuvat metallin pinnalla
