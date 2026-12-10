@@ -217,8 +217,16 @@ p,li{text-wrap:pretty}
 @media (hover:none),(pointer:coarse){.dock{display:none}}
 .ref .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 10px;padding:0}
 .ref .tags li{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
-.creed{margin:44px 0 0;max-width:46ch;font-size:clamp(20px,2vw,28px);font-weight:600;line-height:1.4;color:var(--ink)}
-.creed::before{content:"";display:block;width:48px;height:3px;background:var(--accent);margin-bottom:18px}
+/* Periaatteet: sivun tärkein lause, erotettu kuparikehyksellä ja isolla otsikkofontilla */
+.creed{position:relative;margin:56px 0 0;max-width:760px;padding:clamp(28px,4vw,48px);border:1px solid #e0702f55;background:linear-gradient(135deg,#1a0d05e6,#000000cc 60%)}
+.creed::before,.creed::after{content:"";position:absolute;width:22px;height:22px;border:solid var(--accent)}
+.creed::before{top:-1px;left:-1px;border-width:3px 0 0 3px}
+.creed::after{bottom:-1px;right:-1px;border-width:0 3px 3px 0}
+.creed blockquote{margin:0}
+.creed-label{margin:0 0 18px;color:var(--accent);font-size:14px;font-weight:700;letter-spacing:.04em}
+.creed-main{margin:0;font-size:clamp(30px,4.4vw,60px);font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1.05;color:var(--ink)}
+.creed-main em{font-style:normal;color:var(--accent)}
+.creed-sub{margin:22px 0 0;max-width:44ch;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--ink);opacity:.86}
 
 /* Työtavan ydinlause */
 .verbs{font-size:clamp(20px,2vw,28px);font-weight:600;margin:14px 0 0}
