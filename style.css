@@ -190,7 +190,7 @@ p,li{text-wrap:pretty}
 .logo{display:inline-block;padding:8px 0}
 @media (max-width:800px){.kfig figcaption{display:block}}
 .no-webgl .kfig figcaption{display:block}
-@media (max-width:420px){.top nav{font-size:12.5px;gap:0;overflow-x:auto;scrollbar-width:none}}
+@media (max-width:420px){.top nav{font-size:12.5px;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
 @media (max-width:360px){.top nav{font-size:11.5px;padding-right:2px}}
 /* Työmme */
 .refs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
@@ -253,7 +253,7 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .has-cursor,.has-cursor a,.has-cursor button{cursor:none}
 .has-cursor input,.has-cursor textarea{cursor:text}
 html{scroll-padding-top:110px}
-.top{background:#000000e0}
+.top{background:#000;border-bottom:1px solid #ffffff10}
 .foot{align-items:baseline}
 .mf-to{display:flex;gap:14px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
 .mf-to span{flex:0 0 120px;font-size:13px;color:var(--steel)}
@@ -272,7 +272,7 @@ html{scroll-padding-top:110px}
 .split.in .w>span{transform:none}
 /* Käsinkirjoitettu merkintä */
 @font-face{font-family:"Reenie Beanie";src:url("fonts/reeniebeanie.woff2") format("woff2");font-display:swap}
-.scribble{position:absolute;right:clamp(20px,9vw,160px);top:15vh;z-index:3;display:flex;align-items:flex-start;gap:4px;color:var(--accent);font-family:"Reenie Beanie",cursive;font-size:28px;line-height:.95;transform:rotate(-4deg);pointer-events:none}
+.scribble{position:absolute;right:clamp(20px,16vw,300px);top:21vh;transition:opacity .4s;z-index:3;display:flex;align-items:flex-start;gap:4px;color:var(--accent);font-family:"Reenie Beanie",cursive;font-size:28px;line-height:.95;transform:rotate(-4deg);pointer-events:none}
 .scribble svg{width:110px;height:56px;order:2;margin-top:18px}
 .scribble path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #alku{position:relative}
@@ -290,7 +290,7 @@ html{scroll-padding-top:110px}
 .refs.list .ref{display:grid;grid-template-columns:240px 1fr;column-gap:24px;align-items:start}
 .refs.list .ref img{grid-row:1/span 6}
 .refs.list .ref>*:not(img){grid-column:2}
-@media (max-width:700px){.refs.list .ref{grid-template-columns:110px 1fr;column-gap:14px}.refs.list .ref .quote{display:none}}
+
 /* Raahattava viesti-ikkuna */
 .mf-head{display:flex;justify-content:space-between;align-items:center}
 .mf-grip{flex:1}
@@ -301,7 +301,13 @@ html{scroll-padding-top:110px}
 .mailform.dragging{box-shadow:0 30px 60px #000c;transition:none}
 /* Kursorin jälki */
 .cursor-trail{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:99;opacity:0}
-.cursor-trail.on{opacity:.55}
+.cursor-trail.on{opacity:.35}
 #scene{opacity:0;transition:opacity .8s ease}#scene.ready{opacity:1}
 .no-webgl #scene{display:none}
 .notfound{min-height:100vh}.notfound .code{font-size:clamp(90px,16vw,200px);font-weight:800;font-stretch:125%;color:var(--accent);margin:0;line-height:1}.notfound .lead{color:var(--muted)}
+.doc .col{max-width:720px}.doc h2{font-size:24px;margin:40px 0 10px}.doc p,.doc li{color:var(--muted);line-height:1.65}.doc strong{color:var(--ink)}.doc .lead{color:var(--muted)}
+.doc{min-height:auto}
+.scribble.gone{opacity:0}
+.mailform input,.mailform textarea{scroll-margin-top:110px}
+@media (max-width:800px){.viewtoggle{display:none}}
+.refs.list .ref .quote{display:block}

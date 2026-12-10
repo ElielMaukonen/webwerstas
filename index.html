@@ -130,13 +130,15 @@
         <dt>Y-tunnus</dt><dd>3367143-3</dd>
       </dl>
       <form class="mailform" method="post">
-        <div class="mf-head"><span class="mf-grip" aria-hidden="true">Uusi viesti</span><button type="button" class="mf-min" aria-expanded="true" aria-label="Pienennä viesti-ikkuna">–</button></div>
+        <div class="mf-head"><span class="mf-grip" aria-hidden="true">Uusi viesti</span><button type="button" class="mf-min" aria-controls="mf-body" aria-expanded="true" aria-label="Pienennä viesti-ikkuna">–</button></div>
+        <div id="mf-body">
         <p class="mf-to"><span>Vastaanottaja</span>info@webwerstas.fi</p>
         <label><span>Aihe</span><input name="aihe" placeholder="Esim. nettisivut parturille" required></label>
         <label><span>Kuka olet</span><input name="nimi" placeholder="Nimi ja yritys" required autocomplete="name"></label>
         <label class="tall"><span>Mitä tarvitset</span><textarea name="viesti" rows="4" placeholder="Mitä haluat rakentaa, onko sinulla jo sivut ja toivottu aikataulu" required></textarea></label>
         <div class="actions"><button class="btn" type="submit">Avaa viesti sähköpostissa</button><a class="btn ghost" href="tel:+358401534304">Soita 040 153 4304</a></div>
         <p class="mf-note">Painike avaa viestin omassa sähköpostiohjelmassasi. Mitään ei tallenneta tälle sivulle. Jos sähköpostiohjelma ei aukea, kirjoita suoraan osoitteeseen info@webwerstas.fi.</p>
+        </div>
       </form>
     </div>
   </section>
@@ -144,7 +146,7 @@
 </main>
 
 <footer class="foot">
-  <span>© Web Werstas Oy · Y-tunnus 3367143-3</span>
+  <span>© Web Werstas Oy · Y-tunnus 3367143-3 · <a href="tietosuoja.html">Tietosuoja</a></span>
   <span class="clock">Helsinki 60.17° N · 24.94° E · <time data-clock>--.--</time></span>
   <span class="note">Taustan kone piirretään koodilla selaimessasi. Läppärin näytöllä on oikea kuvakaappaus Kalentiosta.</span>
 </footer>

@@ -40,7 +40,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- 1. Tekstin paljastus vierityksen mukaan ---------- */
 // Otsikko pilkotaan sanoiksi, jotka nousevat porrastetusti. Ruudunlukija lukee alkuperäisen tekstin.
 for (const h of document.querySelectorAll('.split')) {
-  h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' '));
+  h.setAttribute('aria-label', h.textContent.replace(/\u00ad/g, '').trim().replace(/\s+/g, ' '));
   let n = 0;
   const wrap = (node) => {
     for (const child of [...node.childNodes]) {

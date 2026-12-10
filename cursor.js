@@ -9,7 +9,7 @@
   document.addEventListener('DOMContentLoaded', () => document.body.appendChild(dot));
   document.documentElement.classList.add('has-cursor');
   // Kuparinen jälki pallon perässä
-  const trail = reduce ? [] : Array.from({ length: 6 }, () => { const t = document.createElement('div'); t.className = 'cursor-trail'; t.setAttribute('aria-hidden', 'true'); return { el: t, x: -100, y: -100 }; });
+  const trail = reduce ? [] : Array.from({ length: 3 }, () => { const t = document.createElement('div'); t.className = 'cursor-trail'; t.setAttribute('aria-hidden', 'true'); return { el: t, x: -100, y: -100 }; });
   document.addEventListener('DOMContentLoaded', () => trail.forEach((t) => document.body.appendChild(t.el)));
   let x = -100, y = -100, cx = x, cy = y;
   addEventListener('pointermove', (e) => {
