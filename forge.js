@@ -150,6 +150,13 @@
       }
       curId = best ? best.id : '';
       let p = mobile() ? (best && best.id === 'alku' ? 'mobile' : '') : (best && places[best.id]) || '';
+      // Puhelimella seppä näkyy myös Yhteystietojen yläpuolella valmiin sivun kanssa (paikallaan sivulla, ei kiinteänä)
+      const yh = document.getElementById('yhteys');
+      if (mobile() && yh) {
+        const r = yh.getBoundingClientRect();
+        if (r.top < innerHeight * 1.3 && r.bottom > 0) { p = 'mobile mend'; box.style.top = (r.top + scrollY - 50) + 'px'; }
+        else box.style.top = '';
+      }
       // Logorivi: seppä väistää, kun rivi kulkee sen kohdalta
       if (logos && p && !mobile()) {
         const r = logos.getBoundingClientRect();
@@ -157,6 +164,7 @@
       }
       if (p !== place) {
         place = p;
+        if (p.includes('mend')) { shown = 7; show(7); }
         box.className = (p ? 'on ' + p : '') + (best && best.id === 'alku' ? ' hero' : '') + (box.classList.contains('done') ? ' done' : '');
       }
     }
@@ -164,6 +172,7 @@
     // Kuinka valmis sivu on: vierityksen mukaan 0…7 osaa
     let loopStart = performance.now();
     const target = () => {
+      if (place.includes('mend')) return 7;
       if (mobile()) {
         // Puhelimella seppä näkyy vain alussa: sivu rakentuu ajan kanssa (n. 1,6 s per osa), on hetken valmiina ja alkaa alusta
         if (reduce) return 4;
