@@ -84,16 +84,23 @@ updateReveals();
 /* ---------- WebGL tai varasuunnitelma ---------- */
 const canvas = document.getElementById('scene');
 let renderer = null;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-} catch (e) {
-  document.documentElement.classList.add('no-webgl');
+// 3D käynnistetään vasta, kun sivun teksti on näkyvissä: sisältö tulee esiin nopeammin varsinkin puhelimella.
+function boot() {
+  const phone = matchMedia('(max-width: 800px)').matches;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !phone, powerPreference: 'high-performance' });
+  } catch (e) {
+    document.documentElement.classList.add('no-webgl');
+  }
+  if (renderer) { start(renderer); canvas.classList.add('ready'); }
 }
-if (renderer) start(renderer);
+const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+const later = () => idle(boot, { timeout: 1500 });
+if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 
 function start(renderer) {
   const isPhone = matchMedia('(max-width: 800px)').matches;
-  let pixelRatio = Math.min(devicePixelRatio || 1, isPhone ? 1.75 : 2);
+  let pixelRatio = Math.min(devicePixelRatio || 1, isPhone ? 1.5 : 2);
   renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0x000000, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
