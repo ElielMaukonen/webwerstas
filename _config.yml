@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll): nämä tiedostot pysyvät repossa, mutta niitä ei julkaista webwerstas.fi:hin.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - design-dna.json
+  - vendor/LUE.md
+  - vendor/three-entry.js
