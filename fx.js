@@ -204,3 +204,22 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     form.addEventListener('submit', () => boost(1));
   }
 }
+
+/* Vieritystarina: --p = kuinka pitkälle osion läpi on vieritetty (0…1). Vähennetyssä liikkeessä CSS näyttää lopputilan. */
+{
+  const story = document.querySelector('.story');
+  const pin = story?.querySelector('.st-pin');
+  if (story && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      const r = story.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      pin.style.setProperty('--p', p.toFixed(4));
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(set); };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    set();
+  }
+}

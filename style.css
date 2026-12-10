@@ -407,3 +407,29 @@ main{animation-delay:.45s}
 .prices .pick:hover,.prices .pick:focus-visible{border-bottom-color:var(--accent)}
 .prices .pick span{display:inline-block;transition:transform .2s}
 .prices .pick:hover span{transform:translateX(4px)}
+
+/* ---------- Vieritystarina ennen Työmme-osiota ----------
+   Osio on 320vh korkea ja sen sisältö pysyy paikallaan (sticky). fx.js asettaa --p = 0…1 vierityksen mukaan.
+   .08–.38 sanat liukuvat koneen viereen · .48–.62 kupari täyttää ruudun · .64–.8 kutistuu kortiksi · .7–.9 työt levittyvät */
+.story{position:relative;height:320vh}
+.st-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;--p:0}
+.st-words{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:clamp(140px,24vw,440px);opacity:calc(1 - clamp(0,calc((var(--p) - .46)/.06),1));pointer-events:none;
+  font-weight:900;font-stretch:125%;font-size:clamp(30px,5.6vw,104px);letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.st-w{--a:clamp(0,calc((var(--p) - .08)/.3),1);display:block;opacity:var(--a);
+  clip-path:inset(0 0 calc((1 - var(--a))*100%) 0)}
+.st-w.l{transform:translateX(calc((1 - var(--a))*-60vw))}
+.st-w.r{transform:translateX(calc((1 - var(--a))*60vw));color:var(--accent)}
+.st-panel{--fill:clamp(0,calc((var(--p) - .48)/.14),1);--shrink:clamp(0,calc((var(--p) - .64)/.16),1);
+  position:absolute;inset:0;background:var(--accent);color:#120a04;
+  clip-path:inset(calc((1 - var(--fill))*50% + var(--shrink)*9vh) calc((1 - var(--fill))*50% + var(--shrink)*7vw) round calc(var(--shrink)*28px));
+  display:grid;align-content:center;justify-items:center;gap:clamp(24px,5vh,56px);text-align:center;padding:0 10vw}
+.st-text{opacity:clamp(0,calc((var(--p) - .56)/.08),1);transform:translateY(calc(var(--shrink)*-4vh))}
+.st-title{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(30px,5vw,76px);letter-spacing:-.03em;line-height:1}
+.st-sub{margin:14px auto 0;max-width:40ch;font-size:clamp(16px,1.5vw,21px);font-weight:600}
+.st-fan{position:relative;width:min(560px,70vw);aspect-ratio:16/10;--f:clamp(0,calc((var(--p) - .7)/.2),1)}
+.st-card{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 24px 60px #0007;
+  opacity:var(--f);transform:translate(calc(var(--x)*var(--f)),calc(30px*(1 - var(--f)))) rotate(calc(var(--r)*var(--f))) scale(calc(.7 + .3*var(--f)))}
+.st-card.c0{--x:-46%;--r:-9deg}.st-card.c1{--x:-15%;--r:-3deg}.st-card.c2{--x:15%;--r:3deg}.st-card.c3{--x:46%;--r:9deg}
+@media (max-width:800px){.story{height:260vh}.st-words{flex-direction:column;gap:46vh}.st-w.l{transform:translateY(calc((1 - var(--a))*-40vh))}.st-w.r{transform:translateY(calc((1 - var(--a))*40vh))}
+  .st-fan{width:62vw}.st-card.c0{--x:-16%}.st-card.c1{--x:-5%}.st-card.c2{--x:5%}.st-card.c3{--x:16%}}
+@media (prefers-reduced-motion:reduce){.story{height:auto}.st-pin{position:relative;height:auto;min-height:100vh;--p:1 !important}}

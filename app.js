@@ -663,6 +663,7 @@ function start(renderer) {
     { frame: 62, polar: 58, azim: 25,  shift: 0.2,   explode: 0,    spin: 1 },  // alku
     { frame: 44, polar: 38, azim: -35, shift: -0.22, explode: 0,    spin: 0.6 },// palvelut (lähikuva)
     { frame: 54, polar: 74, azim: 4,   shift: 0.19,  explode: 0,    spin: 0.4, laptop: 1 },// kalentio (läppäri)
+    { frame: 46, polar: 62, azim: 40,  shift: 0,     explode: 0,    spin: 1.8 },// tarina (kone keskellä sanojen välissä)
     { frame: 120, polar: 28, azim: 100, shift: 0,     explode: 0.25, spin: 1.3 },// työmme (kone kauempana korttien takana)
     { frame: 270, polar: 66, azim: 160, shift: 0.3,   explode: 1,    spin: 0.7, up: 0.2 }, // työtapa (osina, otsikon yläpuolella)
     { frame: 170, polar: 60, azim: 230, shift: 0.24,  explode: 0.5,  spin: 0.8, up: 0.32 }, // hinnat
