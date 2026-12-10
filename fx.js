@@ -211,16 +211,22 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
   const story = document.querySelector('.story');
   const pin = story?.querySelector('.st-pin');
   if (story && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let raf = 0;
+    // --p liukuu vierityksen perässä (ei hypi hiiren rullan askelten mukana). Silmukka pysähtyy, kun arvo on perillä.
+    let raf = 0, cur = -1, target = 0;
+    const read = () => {
+      const r = story.getBoundingClientRect();
+      target = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    };
     const set = () => {
       raf = 0;
-      const r = story.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-      pin.style.setProperty('--p', p.toFixed(4));
+      cur = cur < 0 ? target : cur + (target - cur) * 0.16;
+      if (Math.abs(target - cur) < 0.0005) cur = target;
+      pin.style.setProperty('--p', cur.toFixed(4));
+      if (cur !== target) raf = requestAnimationFrame(set);
     };
-    const ask = () => { if (!raf) raf = requestAnimationFrame(set); };
+    const ask = () => { read(); if (!raf) raf = requestAnimationFrame(set); };
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask);
-    set();
+    read(); set();
   }
 }

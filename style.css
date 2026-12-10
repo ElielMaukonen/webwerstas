@@ -427,10 +427,14 @@ main{animation-delay:.45s}
 .st-text{opacity:clamp(0,calc((var(--p) - .56)/.08),1);transform:translateY(calc(var(--shrink)*-4vh))}
 .st-title{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(30px,5vw,76px);letter-spacing:-.03em;line-height:1}
 .st-sub{margin:14px auto 0;max-width:40ch;font-size:clamp(16px,1.5vw,21px);font-weight:600}
-.st-fan{position:relative;width:min(560px,70vw);aspect-ratio:16/10;--f:clamp(0,calc((var(--p) - .7)/.2),1)}
-.st-card{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 24px 60px #0007;
-  opacity:var(--f);transform:translate(calc(var(--x)*var(--f)),calc(30px*(1 - var(--f)))) rotate(calc(var(--r)*var(--f))) scale(calc(.7 + .3*var(--f)))}
-.st-card.c0{--x:-46%;--r:-9deg}.st-card.c1{--x:-15%;--r:-3deg}.st-card.c2{--x:15%;--r:3deg}.st-card.c3{--x:46%;--r:9deg}
+.st-fan{position:relative;width:min(560px,70vw);aspect-ratio:16/10}
+/* Jokaisella kortilla oma porrastettu edistyminen --l (0…1), pehmennetty smoothstepillä --e.
+   Kortit ovat peittäviä: vain ensimmäiset 7 % häivytetään, joten pino ei näytä läpikuultavalta sotkulta. */
+.st-card{--l:clamp(0,calc((var(--p) - .68 - var(--d))/.14),1);--e:calc(var(--l)*var(--l)*(3 - 2*var(--l)));
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 24px 60px #0007;
+  opacity:clamp(0,calc(var(--l)*14),1);will-change:transform;backface-visibility:hidden;
+  transform:translate3d(calc(var(--x)*var(--e)),calc(40px*(1 - var(--e))),0) rotate(calc(var(--r)*var(--e))) scale(calc(.86 + .14*var(--e)))}
+.st-card.c0{--x:-46%;--r:-9deg;--d:0}.st-card.c1{--x:-15%;--r:-3deg;--d:.035}.st-card.c2{--x:15%;--r:3deg;--d:.07}.st-card.c3{--x:46%;--r:9deg;--d:.105}
 @media (max-width:800px){.story{height:260vh}.st-words{flex-direction:column;gap:46vh}.st-w.l{transform:translateY(calc((1 - var(--a))*-40vh))}.st-w.r{transform:translateY(calc((1 - var(--a))*40vh))}
   .st-fan{width:62vw}.st-card.c0{--x:-16%}.st-card.c1{--x:-5%}.st-card.c2{--x:5%}.st-card.c3{--x:16%}}
 @media (prefers-reduced-motion:reduce){.story{height:auto}.st-pin{position:relative;height:auto;min-height:100vh;--p:1 !important}}
