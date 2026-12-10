@@ -42,7 +42,7 @@
     </g>
 
     <!-- Hehkuva pala, jota seppä takoo -->
-    <rect class="fg-hot" x="428" y="238" width="30" height="10" rx="2" fill="#fedf6a" stroke="#000" stroke-width="2.2"/>
+    <rect class="fg-hot" x="418" y="238" width="28" height="10" rx="2" fill="#fedf6a" stroke="#000" stroke-width="2.2"/>
 
     <!-- Näyttö alasimen päällä: sivu rakentuu tähän -->
     <g class="fg-monitor">
@@ -74,9 +74,13 @@
       <g class="fg-arm" transform="translate(538 238)">
         <path d="M0 0 Q-30 4 -58 0" ${ink} stroke-width="3"/>
         <circle cx="-60" cy="0" r="6.5" ${paper}/>
-        <path d="M-60 0 L-100 0" stroke="#000" stroke-width="5" stroke-linecap="round"/>
-        <path d="M-60 0 L-100 0" stroke="#c9a46b" stroke-width="2.6" stroke-linecap="round"/>
-        <rect x="-110" y="-16" width="22" height="18" rx="2" fill="#555" stroke="#000" stroke-width="2.4"/>
+        <!-- Vasara: puuvarsi ja teräksinen pää, jonka iskupinta on alaspäin ja kapea taka-osa ylöspäin -->
+        <path d="M-56 0 L-112 0" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-56 0 L-112 0" stroke="#c9a46b" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M-70 -1 l8 0 M-84 1 l10 0" stroke="#8a6a3c" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M-120 0 L-96 0 L-98 -5 L-98 -17 L-103 -29 L-113 -29 L-118 -17 L-118 -5 Z" fill="#6b6b70" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M-118 -5 L-98 -5 M-116 -17 L-100 -17" stroke="#000" stroke-width="1.4"/>
+        <path d="M-114 -12 L-114 -24" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
       </g>
       <!-- Pää: iso nenä, parta ja huivi -->
       <circle cx="566" cy="190" r="27" ${paper}/>
@@ -90,6 +94,11 @@
     </g>
   </g>
   <g class="fg-sparks"></g>
+  <g class="fg-note">
+    <text x="196" y="42" font-family="Reenie Beanie, cursive" font-size="34" transform="rotate(-4 196 42)">${EN ? 'hand-forged, no templates' : 'käsin taottu, ei valmispohjaa'}</text>
+    <path d="M${EN ? 470 : 500} 30 Q548 40 520 84 Q498 110 438 118" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M452 106 L436 118 L454 126" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
 <p class="fg-step" aria-hidden="true"></p>`;
 
@@ -144,7 +153,7 @@
       }
       if (p !== place) {
         place = p;
-        box.className = (p ? 'on ' + p : '') + (box.classList.contains('done') ? ' done' : '');
+        box.className = (p ? 'on ' + p : '') + (best && best.id === 'alku' ? ' hero' : '') + (box.classList.contains('done') ? ' done' : '');
       }
     }
 
@@ -190,7 +199,7 @@
         p.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)', opacity: 1 }],
           { duration: 320, easing: 'ease-out' });
       }
-      spark(439, 238);
+      spark(430, 238);
       monitor.animate([{ transform: 'translate(0,-3px)' }, { transform: 'translate(0,0)' }], { duration: 160 });
       hot.animate([{ transform: 'scaleY(.7)' }, { transform: 'scaleY(1)' }], { duration: 180 });
     }

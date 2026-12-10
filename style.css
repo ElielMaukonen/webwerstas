@@ -523,3 +523,5 @@ main{animation-delay:.45s}
   #alku{padding-top:calc(52vw + 150px)}
 }
 @media (prefers-reduced-motion:reduce){#forge{transition:opacity .3s}#forge .fg-cur{animation:none}}
+#forge .fg-note{opacity:0;transition:opacity .4s}#forge.hero .fg-note{opacity:1}
+@media (max-width:800px){#forge .fg-note{display:none}}
