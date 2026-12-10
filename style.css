@@ -257,7 +257,7 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .tl-t{font-size:clamp(24px,2.4vw,34px);font-weight:800;font-stretch:125%}
 .tile>span:last-child{font-size:28px}
 /* Kursori: valkoinen pallo, vain hiirellä */
-.cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .2s,height .2s,margin .2s,opacity .2s;opacity:0}
+.cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .2s,height .2s,margin .2s,opacity .2s;opacity:0;will-change:transform}
 .cursor.on{opacity:1}
 .cursor.big{width:54px;height:54px;margin:-27px 0 0 -27px}
 .has-cursor,.has-cursor a,.has-cursor button{cursor:none}
