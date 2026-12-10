@@ -705,7 +705,7 @@ function start(renderer) {
     { frame: 54, polar: 74, azim: 4,   shift: 0.19,  explode: 0,    spin: 0.4, laptop: 1 },// kalentio (läppäri)
     { frame: 46, polar: 62, azim: 40,  shift: 0,     explode: 0,    spin: 1.8 },// tarina (kone keskellä sanojen välissä)
     { frame: 120, polar: 28, azim: 100, shift: 0,     explode: 0.25, spin: 1.3 },// työmme (kone kauempana korttien takana)
-    { frame: 270, polar: 66, azim: 160, shift: 0.3,   explode: 1,    spin: 0.7, up: 0.2 }, // työtapa (osina, otsikon yläpuolella)
+    { frame: 200, polar: 66, azim: 160, shift: 0.27,  explode: 1,    spin: 0.7, up: -0.29 }, // työtapa (osina, vaiheiden alla oikealla)
     { frame: 170, polar: 60, azim: 230, shift: 0.24,  explode: 0.5,  spin: 0.8, up: 0.32 }, // hinnat
     { frame: 58, polar: 52, azim: 300, shift: -0.2,  explode: 0,    spin: 1 },  // yhteys (taas koossa)
   ];
