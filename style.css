@@ -226,7 +226,7 @@ p,li{text-wrap:pretty}
 .avail{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:600}
 .avail .dot{width:9px;height:9px;border-radius:50%;background:#4cc36a;box-shadow:0 0 0 4px #4cc36a33}
 /* Viestilomake */
-.mailform{margin-top:28px;border:1px solid var(--line);border-radius:12px;background:#000000cc;padding:0 18px 18px}
+.mailform{position:relative;z-index:4;margin-top:28px;border:1px solid var(--line);border-radius:12px;background:#0b0b0b;padding:0 18px 18px}
 .mf-head{margin:0 -18px 6px;padding:12px 18px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px;color:var(--muted)}
 .mailform label{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}
 .mailform label span{flex:0 0 120px;font-size:13px;color:var(--steel)}
@@ -258,3 +258,47 @@ html{scroll-padding-top:110px}
 .mf-to{display:flex;gap:14px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
 .mf-to span{flex:0 0 120px;font-size:13px;color:var(--steel)}
 @media (max-width:800px){.mf-to{flex-direction:column;gap:2px}.mf-to span{flex:none}}
+
+/* Sivunvaihto (View Transitions, ilman kirjastoja) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .35s ease both}
+::view-transition-new(root){animation:vt-in .45s ease both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-24px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* Otsikot kootaan sana kerrallaan */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*60ms)}
+.split.in .w>span{transform:none}
+/* Käsinkirjoitettu merkintä */
+@font-face{font-family:"Reenie Beanie";src:url("fonts/reeniebeanie.woff2") format("woff2");font-display:swap}
+.scribble{position:absolute;right:clamp(20px,9vw,160px);top:15vh;z-index:3;display:flex;align-items:flex-start;gap:4px;color:var(--accent);font-family:"Reenie Beanie",cursive;font-size:28px;line-height:.95;transform:rotate(-4deg);pointer-events:none}
+.scribble svg{width:110px;height:56px;order:2;margin-top:18px}
+.scribble path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#alku{position:relative}
+@media (max-width:1000px){.scribble{display:none}}
+/* Työkalut pillereinä */
+.stack{margin:28px 0 0;color:var(--muted);line-height:2}
+.pill{display:inline-block;color:var(--ink);border:1px solid var(--steel);border-radius:999px;padding:0 10px;line-height:1.7;font-size:14px;font-weight:600;margin:0 2px}
+/* Kello */
+.clock{font-variant-numeric:tabular-nums;color:var(--muted)}
+/* Ruudukko / lista */
+.viewtoggle{display:inline-flex;gap:4px;margin-top:24px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.viewtoggle button{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.viewtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.refs.list{grid-template-columns:1fr}
+.refs.list .ref{display:grid;grid-template-columns:240px 1fr;column-gap:24px;align-items:start}
+.refs.list .ref img{grid-row:1/span 6}
+.refs.list .ref>*:not(img){grid-column:2}
+@media (max-width:700px){.refs.list .ref{grid-template-columns:110px 1fr;column-gap:14px}.refs.list .ref .quote{display:none}}
+/* Raahattava viesti-ikkuna */
+.mf-head{display:flex;justify-content:space-between;align-items:center}
+.mf-grip{flex:1}
+.has-drag .mf-grip{cursor:grab}
+.mf-min{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;width:28px;height:24px;line-height:1;font:inherit;cursor:pointer}
+.mailform.min>:not(.mf-head){display:none}
+.mailform.min{padding-bottom:0}
+.mailform.dragging{box-shadow:0 30px 60px #000c;transition:none}
+/* Kursorin jälki */
+.cursor-trail{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:99;opacity:0}
+.cursor-trail.on{opacity:.55}

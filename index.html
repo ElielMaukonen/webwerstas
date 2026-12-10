@@ -11,6 +11,7 @@
 <script type="module" src="app.js"></script>
 <script src="cursor.js" defer></script>
 <script src="form.js" defer></script>
+<script src="fx.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#alku">Siirry sisältöön</a>
@@ -35,6 +36,7 @@
 <main>
 
   <section id="alku" class="sec right-space" data-cue="0">
+    <div class="scribble" aria-hidden="true"><svg viewBox="0 0 120 60"><path d="M4 8 C40 4 80 18 104 48" /><path d="M92 46 L105 50 L103 36" /></svg><span>piirretty koodilla,<br>ei kuva</span></div>
     <div class="col">
       <h1 class="split">Nettisivut, sovellukset ja oma ajanvaraus&shy;järjestelmä Helsingistä.</h1>
       <p class="lead">Web Werstas on helsinkiläinen it-yritys, joka rakentaa verkkosivuja ja ohjelmistotuotteita. Teemme sekä asiakkaille räätälöityjä ratkaisuja että omia palveluita, joita yritykset käyttävät päivittäin.</p>
@@ -53,6 +55,7 @@
         <li><div><h3>Sovellukset</h3><p>Verkkosovellukset ja sisäiset työkalut, jotka korvaavat taulukot, sähköpostiketjut ja käsityön, esimerkiksi tilaus-, varaus- tai huoltojärjestelmä teidän työtapaanne.</p></div></li>
         <li><div><h3>Valmiit palvelut</h3><p>Omat ohjelmistomme: valmis palvelu kuukausimaksulla ilman omaa kehitystyötä tai palvelimia. Ensimmäinen niistä on Kalentio.</p></div></li>
       </ol>
+      <p class="stack">Rakennamme esimerkiksi <span class="pill">Next.js</span>, <span class="pill">React</span>, <span class="pill">three.js</span> ja <span class="pill">PostgreSQL</span> -tekniikoilla.</p>
     </div>
   </section>
 
@@ -112,7 +115,7 @@
         <dt>Y-tunnus</dt><dd>3367143-3</dd>
       </dl>
       <form class="mailform" action="mailto:info@webwerstas.fi" method="post" enctype="text/plain">
-        <div class="mf-head" aria-hidden="true">Uusi viesti</div>
+        <div class="mf-head"><span class="mf-grip" aria-hidden="true">Uusi viesti</span><button type="button" class="mf-min" aria-expanded="true" aria-label="Pienennä viesti-ikkuna">–</button></div>
         <p class="mf-to"><span>Vastaanottaja</span>info@webwerstas.fi</p>
         <label><span>Aihe</span><input name="aihe" placeholder="Esim. nettisivut parturille" required></label>
         <label><span>Kuka olet</span><input name="nimi" placeholder="Nimi ja yritys" required autocomplete="name"></label>
@@ -127,6 +130,7 @@
 
 <footer class="foot">
   <span>© Web Werstas Oy · Y-tunnus 3367143-3</span>
+  <span class="clock">Helsinki 60.17° N · 24.94° E · <time data-clock>--.--</time></span>
   <span class="note">Taustan kone piirretään koodilla selaimessasi. Läppärin näytöllä on oikea kuvakaappaus Kalentiosta.</span>
 </footer>
 

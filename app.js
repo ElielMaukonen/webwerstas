@@ -207,8 +207,40 @@ function start(renderer) {
     addPart(pivot, [centers[i].x * 0.25, 9 + i * 5, -centers[i].y * 0.25], 0.55 + i * 0.12);
     // Purkunäkymän osat nimetään työvaiheiden mukaan (Työtapa-osio)
     if (i < 2) labelTargets.push({ obj: pivot, text: i === 0 ? '2. Suunnitelma' : '3. Rakennus' });
-    return { mesh, teeth: d.teeth };
+    return { mesh, teeth: d.teeth, pivot };
   });
+
+  // Kipinät: ratasparin kohtaamiskohdasta lentää kuparisia kipinöitä (vain tehokkaalla laitteella)
+  const SPARKS = 60;
+  const sparkGeo = new THREE.BufferGeometry();
+  const sparkPos = new Float32Array(SPARKS * 3);
+  const sparkVel = new Float32Array(SPARKS * 3);
+  const sparkLife = new Float32Array(SPARKS);
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+  const sparkMat = new THREE.PointsMaterial({ color: 0xffa060, size: 0.35, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+  const sparks = new THREE.Points(sparkGeo, sparkMat);
+  sparks.frustumCulled = false;
+  const contact = new THREE.Vector3(Math.cos(theta1) * rA, 3.1, -Math.sin(theta1) * rA);
+  gears[0].pivot.add(sparks);
+  let sparkAcc = 0;
+  function updateSparks(dt, rate) {
+    sparkAcc += dt * rate;
+    for (let i = 0; i < SPARKS; i++) {
+      if (sparkLife[i] <= 0 && sparkAcc >= 1) {
+        sparkAcc -= 1; sparkLife[i] = 0.5 + Math.random() * 0.5;
+        sparkPos.set([contact.x, contact.y, contact.z], i * 3);
+        sparkVel.set([(Math.random() - 0.5) * 6, 2 + Math.random() * 5, (Math.random() - 0.5) * 6], i * 3);
+      }
+      if (sparkLife[i] > 0) {
+        sparkLife[i] -= dt;
+        sparkVel[i * 3 + 1] -= 14 * dt;
+        for (let k = 0; k < 3; k++) sparkPos[i * 3 + k] += sparkVel[i * 3 + k] * dt;
+        if (sparkLife[i] <= 0) sparkPos.set([0, -999, 0], i * 3);
+      }
+    }
+    sparkGeo.attributes.position.needsUpdate = true;
+  }
+  for (let i = 0; i < SPARKS; i++) sparkPos.set([0, -999, 0], i * 3);
 
   // Pohjalevy: pyöristetty suorakulmio
   {
@@ -663,8 +695,12 @@ function start(renderer) {
     if (laptop.visible && Math.abs(power - (screen.userData.p ?? -1)) > 0.02) {
       screen.userData.p = power; drawScreen(power); screenTex.needsUpdate = true;
     }
-    machine.rotation.x = pointerSmooth.y * 0.08;
-    machine.rotation.z = -pointerSmooth.x * 0.05;
+    machine.rotation.x = pointerSmooth.y * 0.16;
+    machine.rotation.z = -pointerSmooth.x * 0.1;
+    machine.rotation.y = pointerSmooth.x * 0.25;
+    const lowPower = document.documentElement.classList.contains('low-power');
+    sparks.visible = !reduceMotion && !lowPower;
+    if (sparks.visible) updateSparks(dt, (2 + power * 40) * cur.spin * (1 - cur.explode));
 
     // Kamera: kehystetään koon mukaan, joten sama vihje toimii puhelimella ja näytöllä
     const vfov = THREE.MathUtils.degToRad(camera.fov);

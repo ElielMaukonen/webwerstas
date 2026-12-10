@@ -9,6 +9,7 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="cursor.js" defer></script>
+<script src="fx.js" defer></script>
 </head>
 <body class="subpage">
 <a class="skip" href="#tyot">Siirry sisältöön</a>
@@ -28,6 +29,7 @@
     <div class="col wide">
       <h1>Työmme</h1>
       <p class="lead">Tässä on nettisivuja ja verkkokauppoja, jotka olemme suunnitelleet ja rakentaneet. Jokainen kortti avaa sivuston uuteen välilehteen.</p>
+      <div class="viewtoggle" role="group" aria-label="Näkymä"><button type="button" data-view="grid" aria-pressed="true">Ruudukko</button><button type="button" data-view="list" aria-pressed="false">Lista</button></div>
       <ul class="refs">
         <li><article class="ref"><img src="assets/ref/maku.jpg" alt="" loading="lazy" width="960" height="600"><h2><a href="https://makuclothing.com" target="_blank" rel="noopener">Maku Clothing<span class="sr"> (avautuu uuteen välilehteen)</span></a></h2><ul class="tags" aria-label="Työn tyyppi"><li>Verkkokauppa</li></ul><p>Verkkokauppa suomalaisille farkuille: tuotteet, mallistot ja tilaus.</p><blockquote class="quote"><p>”Halusin, että farkut näkyvät isolla ja tilaaminen on helppoa. Sivu näyttää juuri Makulta.”</p><footer>Eliel Maukonen, Maku Clothing</footer></blockquote><span class="url" aria-hidden="true">makuclothing.com ↗</span></article></li>
         <li><article class="ref"><img src="assets/ref/poljinpaja.jpg" alt="" loading="lazy" width="960" height="600"><h2><a href="https://www.poljinpaja.fi" target="_blank" rel="noopener">Poljinpaja<span class="sr"> (avautuu uuteen välilehteen)</span></a></h2><ul class="tags" aria-label="Työn tyyppi"><li>Yrityssivut</li><li>Ajanvaraus</li></ul><p>Pyörähuollon sivut Herttoniemeen: palvelut, hinnasto ja huollon varaus.</p><blockquote class="quote"><p>”Hinnat ja huollon varaus ovat heti etusivulla, joten asiakkaan ei tarvitse soittaa kysyäkseen.”</p><footer>Eliel Maukonen, Poljinpaja</footer></blockquote><span class="url" aria-hidden="true">poljinpaja.fi ↗</span></article></li>
@@ -43,6 +45,7 @@
 </main>
 <footer class="foot">
   <span>© Web Werstas Oy · Y-tunnus 3367143-3</span>
+  <span class="clock">Helsinki 60.17° N · 24.94° E · <time data-clock>--.--</time></span>
   <span><a href="index.html">Etusivu</a> · <a href="tel:+358401534304">040 153 4304</a> · <a href="mailto:info@webwerstas.fi">info@webwerstas.fi</a></span>
   <span class="note">Kuvat ovat kuvakaappauksia sivustojen etusivuilta.</span>
 </footer>
