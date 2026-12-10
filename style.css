@@ -347,7 +347,7 @@ main{animation-delay:.45s}
 /* Työmme etusivulla: isot selainikkunat, jotka kääntyvät suoriksi vieritettäessä (fx.js) */
 .showcase-sec{min-height:auto}
 .showcase{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);perspective:1400px}
-.sc{--t:0;transform:translateY(calc(var(--t) * 70px)) rotateX(calc(var(--t) * 22deg)) scale(calc(1 - var(--t) * .08));transform-origin:50% 100%;opacity:calc(1 - var(--t) * .6);will-change:transform}
+.sc{--t:0;transform:translateY(calc(var(--t) * 70px)) rotateX(calc(var(--t) * 22deg)) scale(calc(1 - var(--t) * .08));transform-origin:50% 100%;will-change:transform}
 .sc:nth-child(even){margin-top:clamp(0px,8vw,120px)}
 .sc a{display:block;text-decoration:none;color:var(--ink);border-radius:12px;overflow:hidden;background:#0d0d0e;border:1px solid var(--line);
   box-shadow:0 40px 80px -30px #000,0 0 0 1px #00000080;transition:border-color .25s,box-shadow .25s}
