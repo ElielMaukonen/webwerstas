@@ -548,3 +548,17 @@ main{animation-delay:.45s}
   #yhteys.sec{padding-top:calc(62vw + 20px)}
 }
 @media (max-width:800px){.story{height:200vh}}
+/* Design-arvion korjaukset: kosketusalueet, hintakorttien napit samaan linjaan, puhelimen ensinäkymä */
+.prices li{display:flex;flex-direction:column}
+.prices li .pick{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 20px;display:inline-flex;align-items:center}
+.prices .addon{font-weight:400}
+.mailform input{min-height:40px}
+.mf-min{min-width:40px;min-height:40px}
+@media (max-width:800px){
+  #forge{width:62vw;top:84px;transform:translate(19vw,0)}
+  #forge.mobile{transform:translate(19vw,0)}
+  #alku{padding-top:calc(40vw + 100px);min-height:0}
+  .top nav{font-size:14px}
+}
+.prices .badge{align-self:flex-start}
+@media (max-width:800px){#alku{padding-top:calc(40vw + 84px)}#forge .fg-step{margin-top:-12px;font-size:20px}}
