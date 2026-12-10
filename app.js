@@ -331,9 +331,9 @@ function start(renderer) {
   const m4 = new THREE.Matrix4();
 
   // Runko
-  const base = new THREE.Mesh(slab(LW, LD, 1.4, 0.95), alu);
+  const base = new THREE.Mesh(slab(LW, LD, 1.4, 0.52, 0.12), alu);
   laptop.add(base);
-  const TOP = 1.13; // rungon yläpinnan korkeus
+  const TOP = 0.64; // rungon yläpinnan korkeus
   // Peukalokolo etureunassa kannen avaamista varten
   const scoop = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.12, 0.5), mat(0xa9acb1, 0.7, 0.45));
   scoop.position.set(0, TOP - 0.05, LD / 2 - 0.05);
@@ -342,18 +342,18 @@ function start(renderer) {
   const footGeo = new THREE.CylinderGeometry(0.75, 0.75, 0.16, 24);
   for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
     const f = new THREE.Mesh(footGeo, blk);
-    f.position.set(x * (LW / 2 - 2.6), -0.26, z * (LD / 2 - 2.6));
+    f.position.set(x * (LW / 2 - 2.6), -0.2, z * (LD / 2 - 2.6));
     laptop.add(f);
   }
   // Liitännät kyljissä: vasemmalla MagSafe, 2 × Thunderbolt ja kuulokeliitäntä, oikealla SDXC, Thunderbolt ja HDMI
-  const port = (side, z, w, h = 0.32) => {
+  const port = (side, z, w, h = 0.26) => {
     const p = new THREE.Mesh(new THREE.BoxGeometry(0.04, h * 0.7, w * 0.85), mat(0x0a0a0b, 0.2, 0.8));
-    p.position.set(side * (LW / 2 + 0.16), 0.45, z);
+    p.position.set(side * (LW / 2 + 0.1), 0.26, z);
     laptop.add(p);
   };
   port(-1, -6.6, 1.7); port(-1, -3.6, 0.95); port(-1, -2.0, 0.95);
   const jack = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.1, 16), blk);
-  jack.rotation.z = Math.PI / 2; jack.position.set(-(LW / 2 + 0.15), 0.47, 1.4); laptop.add(jack);
+  jack.rotation.z = Math.PI / 2; jack.position.set(-(LW / 2 + 0.09), 0.27, 1.4); laptop.add(jack);
   port(1, -5.4, 2.4, 0.22); port(1, -1.6, 0.95); port(1, 0.8, 1.55, 0.4);
 
   // Näppäimistön syvennys
@@ -430,16 +430,16 @@ function start(renderer) {
   pad.position.set(0, TOP + 0.004, PADZ);
   laptop.add(seam, pad);
   // Musta saranapalkki takareunassa
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, LW - 6.5, 24), mat(0x121214, 0.5, 0.35));
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, LW - 6.5, 24), mat(0x121214, 0.5, 0.35));
   barrel.rotation.z = Math.PI / 2;
-  barrel.position.set(0, 1.25, -LD / 2 + 0.5);
+  barrel.position.set(0, 0.7, -LD / 2 + 0.5);
   laptop.add(barrel);
 
   // Kansi ja näyttö. Saranan kohta on rungon takareuna.
   const hinge = new THREE.Group();
-  hinge.position.set(0, 1.4, -LD / 2 + 0.5);
+  hinge.position.set(0, 0.8, -LD / 2 + 0.5);
   laptop.add(hinge);
-  const lid = new THREE.Mesh(slab(LW, LD - 1, 1.4, 0.42), alu);
+  const lid = new THREE.Mesh(slab(LW, LD - 1, 1.4, 0.2, 0.08), alu);
   lid.position.z = (LD - 1) / 2;   // kansi kääntyy saranasta
   hinge.add(lid);
 
@@ -480,7 +480,7 @@ function start(renderer) {
     return t;
   }
   const LOGO = 11; // kankaan koko kannen yksiköissä (merkki noin 3,6 yksikköä)
-  const lidTop = 0.42 + 0.18 + 0.004; // kannen ulkopinta (paksuus + viiste) ja hiuksen verran ilmaa
+  const lidTop = 0.2 + 0.08 + 0.004; // kannen ulkopinta (paksuus + viiste) ja hiuksen verran ilmaa
   const engraveShadow = new THREE.Mesh(new THREE.PlaneGeometry(LOGO, LOGO),
     new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: engraving(true), transparent: true, opacity: 0.45, depthWrite: false }));
   const engraveMirror = new THREE.Mesh(new THREE.PlaneGeometry(LOGO, LOGO),
@@ -563,7 +563,7 @@ function start(renderer) {
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x040405, roughness: 0.12, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   const bezel = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(LW - 0.45, LIDD - 0.45, 1.2), 10), glassMat);
   bezel.rotation.x = Math.PI / 2;
-  bezel.position.set(0, -0.2, LIDD / 2);
+  bezel.position.set(0, -0.1, LIDD / 2);
   const SW = LW - 1.35, SH = SW / 1.6, chin = 1.0;
   const sz = 0.225 + chin + SH / 2;
   const screen = new THREE.Mesh(
@@ -571,25 +571,25 @@ function start(renderer) {
     new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false })
   );
   screen.rotation.x = Math.PI / 2;
-  screen.position.set(0, -0.21, sz);
+  screen.position.set(0, -0.11, sz);
   // Kuparinen hehku koneen kiihtyessä: oma ohut pinta, jonka läpinäkyvyyttä muutetaan.
   // (Ennen koko 2048 px näyttökuva piirrettiin ja ladattiin näytönohjaimelle uudelleen joka ruudulla.)
   const glowPlane = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH),
     new THREE.MeshBasicMaterial({ color: 0xfedf6a, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
   glowPlane.rotation.x = Math.PI / 2;
-  glowPlane.position.set(0, -0.2105, sz);
+  glowPlane.position.set(0, -0.1105, sz);
   // Heijastus näytön lasissa: lisätään vain kiilto kuvan päälle
   const gloss = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH),
     new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.06, metalness: 1, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 0.12 }));
   gloss.rotation.x = Math.PI / 2;
-  gloss.position.set(0, -0.215, sz);
+  gloss.position.set(0, -0.115, sz);
   // Kameralovi ja kamera
   const notch = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(3.3, 0.62, 0.22), 6), new THREE.MeshBasicMaterial({ color: 0x040405 }));
   notch.rotation.x = Math.PI / 2;
-  notch.position.set(0, -0.22, sz + SH / 2 - 0.2);
+  notch.position.set(0, -0.12, sz + SH / 2 - 0.2);
   const cam = new THREE.Mesh(new THREE.CircleGeometry(0.09, 20), new THREE.MeshBasicMaterial({ color: 0x1b2230 }));
   cam.rotation.x = Math.PI / 2;
-  cam.position.set(0, -0.225, sz + SH / 2 - 0.15);
+  cam.position.set(0, -0.125, sz + SH / 2 - 0.15);
   const toastTex = new THREE.CanvasTexture(toastCanvas);
   toastTex.colorSpace = THREE.SRGBColorSpace;
   toastTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -599,7 +599,7 @@ function start(renderer) {
   toastMesh.rotation.x = Math.PI / 2;
   // Oikea yläkulma: kankaan keskikohta (1668, 470) näytön pikseleinä
   const toastX = SW * (1668 - 1024) / 2048, toastZ = sz + SH * (640 - 470) / 1280;
-  toastMesh.position.set(toastX, -0.212, toastZ);
+  toastMesh.position.set(toastX, -0.112, toastZ);
   hinge.add(bezel, screen, glowPlane, gloss, notch, cam, toastMesh);
   // Puhelin läppärin vieressä: asiakkaan näkymä samasta varauksesta Kalention varaussivulla.
   // Näyttö syttyy samaan aikaan kuin läppärin ilmoitus "Uusi varaus".
@@ -644,22 +644,34 @@ function start(renderer) {
   const phoneTex = new THREE.CanvasTexture(phoneCanvas);
   phoneTex.colorSpace = THREE.SRGBColorSpace;
   phoneTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const PW = 7.2, PH = 15.2;
+  // iPhone Pro -tyylinen puhelin: 71,5 × 150 × 8,75 mm (1 yksikkö ≈ 1 cm), alumiinikehys,
+  // ohuet tasaiset kehykset, Dynamic Island ja painikkeet kyljissä.
+  const PW = 7.15, PH = 15.0, PD = 0.55, PB = 0.15;  // runko y: −PB … PD + PB
+  const PT = PD + PB;                                 // lasin pinta
+  const frame = mat(0xc9cbcf, 1, 0.22);               // hopeinen alumiinikehys
   const phone = new THREE.Group();
-  const phoneBody = new THREE.Mesh(slab(PW, PH, 0.78, 1.05), [mat(0x2b2b30, 0.85, 0.3), mat(0x9a9ca2, 1, 0.12)]);
+  const phoneBody = new THREE.Mesh(slab(PW, PH, 1.15, PD, PB), [mat(0x16161a, 0.2, 0.25), frame]);
   phone.add(phoneBody);
-  const phoneGlass = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(PW - 0.3, PH - 0.3, 0.9), 8),
-    new THREE.MeshBasicMaterial({ color: 0x050506 }));
-  phoneGlass.rotation.x = -Math.PI / 2; phoneGlass.position.y = 1.235;
-  const SPW = PW - 0.7, SPH = SPW * 1300 / 600;
-  const phoneScreen = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(SPW, SPH, 0.7), 8),
+  const phoneGlass = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(PW - 0.1, PH - 0.1, 1.1), 12),
+    new THREE.MeshPhysicalMaterial({ color: 0x050506, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 }));
+  phoneGlass.rotation.x = -Math.PI / 2; phoneGlass.position.y = PT + 0.003;
+  const SPW = PW - 0.42, SPH = SPW * 1300 / 600;      // noin 2 mm kehykset
+  const phoneScreen = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(SPW, SPH, 0.95), 12),
     new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false, transparent: true, opacity: 0 }));
   // ShapeGeometryn UV:t ovat muotoyksiköissä: skaalataan ne välille 0…1
   { const uv = phoneScreen.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / SPW + 0.5, uv.getY(i) / SPH + 0.5); }
-  phoneScreen.rotation.x = -Math.PI / 2; phoneScreen.position.y = 1.24;
-  const island = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(1.7, 0.42, 0.21), 6), new THREE.MeshBasicMaterial({ color: 0x000000 }));
-  island.rotation.x = -Math.PI / 2; island.position.set(0, 1.245, -PH / 2 + 0.75);
+  phoneScreen.rotation.x = -Math.PI / 2; phoneScreen.position.y = PT + 0.006;
+  const island = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(1.9, 0.56, 0.28), 10), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+  island.rotation.x = -Math.PI / 2; island.position.set(0, PT + 0.009, -SPH / 2 + 0.55);
   phone.add(phoneGlass, phoneScreen, island);
+  // Painikkeet: vasemmalla toimintopainike ja äänenvoimakkuus, oikealla virta ja Camera Control
+  const btn = (side, z, len) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.26, len), frame);
+    m.position.set(side * (PW / 2 + PB + 0.02), PD / 2, z);
+    phone.add(m);
+  };
+  btn(-1, -PH / 2 + 3.0, 0.45); btn(-1, -PH / 2 + 4.3, 0.9); btn(-1, -PH / 2 + 5.5, 0.9);
+  btn(1, -PH / 2 + 4.6, 1.4); btn(1, PH / 2 - 4.4, 0.75);
   // Läppärin oikealla puolella, vähintään ~1,5 yksikön rako runkoon.
   const placePhone = () => {
     // Puhelimella 3D on tekstin takana, joten sama puhelin näytetään siellä HTML:nä Kalentio-kuvan vieressä (.kphone)
