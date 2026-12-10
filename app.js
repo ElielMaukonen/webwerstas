@@ -1,4 +1,5 @@
 // Web Werstas Oy – taustan 3D-kone.
+const EN = document.documentElement.lang === 'en'; // englanninkielinen versio (/en/)
 // Kaikki osat piirretään koodilla (three.js). Ei videoita, ei 3D-malleja.
 // Rakenne: 1) tekstin paljastus, 2) studio-valaistus, 3) osat, 4) kamerakäsikirjoitus, 5) silmukka.
 
@@ -26,13 +27,13 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const open = tools.hidden;
     tools.hidden = !open;
     play.setAttribute('aria-expanded', String(open));
-    play.textContent = open ? 'Sulje' : 'Kokeile 3D-konetta';
+    play.textContent = open ? (EN ? 'Close' : 'Sulje') : (EN ? 'Try the 3D machine' : 'Kokeile 3D-konetta');
   });
   // Sähköpostiosoitteen kopiointi, jos koneella ei ole sähköpostiohjelmaa
   for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
     const out = b.nextElementSibling;
-    try { await navigator.clipboard.writeText(b.dataset.copy); out.textContent = 'Kopioitu'; }
-    catch { out.textContent = 'Kopioi osoite käsin'; }
+    try { await navigator.clipboard.writeText(b.dataset.copy); out.textContent = EN ? 'Copied' : 'Kopioitu'; }
+    catch { out.textContent = (EN ? 'Copy the address manually' : 'Kopioi osoite käsin'); }
     setTimeout(() => { out.textContent = ''; }, 2500);
   });
 }
@@ -213,7 +214,7 @@ function start(renderer) {
     const mesh = addMesh(pivot, geometry, d.mats);
     addPart(pivot, [centers[i].x * 0.25, 9 + i * 5, -centers[i].y * 0.25], 0.55 + i * 0.12);
     // Purkunäkymän osat nimetään työvaiheiden mukaan (Työtapa-osio)
-    if (i < 2) labelTargets.push({ obj: pivot, text: i === 0 ? '2. Suunnitelma' : '3. Rakennus' });
+    if (i < 2) labelTargets.push({ obj: pivot, text: i === 0 ? (EN ? '2. Plan' : '2. Suunnitelma') : (EN ? '3. Build' : '3. Rakennus') });
     return { mesh, teeth: d.teeth, pivot };
   });
 
@@ -267,7 +268,7 @@ function start(renderer) {
     plate.position.y = -1.8;
     addMesh(plate, g, dark);
     addPart(plate, [0, -10, 0], 0.1);
-    labelTargets.push({ obj: plate, text: '1. Keskustelu' });
+    labelTargets.push({ obj: plate, text: EN ? '1. Conversation' : '1. Keskustelu' });
 
     // Kulmapultit
     const boltGeo = new THREE.CylinderGeometry(1.3, 1.3, 1, 6);
@@ -291,7 +292,7 @@ function start(renderer) {
     nut.position.set(c.x, 4.6, -c.y);
     addMesh(nut, nutGeo, i === 1 ? steel : copper);
     addPart(nut, [0, 26 + i * 2, 0], 1.0);
-    if (i === 2) labelTargets.push({ obj: nut, text: '4. Julkaisu ja ylläpito' });
+    if (i === 2) labelTargets.push({ obj: nut, text: EN ? '4. Launch and care' : '4. Julkaisu ja ylläpito' });
   });
 
   /* ---------- 3b. Kannettava tietokone (Kalentio-kohta) ---------- */
@@ -442,7 +443,7 @@ function start(renderer) {
   // Oikea kuvakaappaus Kalention hallintanäkymästä (demotili); piirretty kalenteri on varalla, kunnes kuva latautuu
   const shot = new Image();
   shot.onload = () => { drawScreen(screen.userData.p || 0); screenTex.needsUpdate = true; };
-  shot.src = 'assets/kalentio-hallinta.jpg';
+  shot.src = new URL('assets/kalentio-hallinta.jpg', import.meta.url).href;
   function drawScreen(glow) {
     if (shot.complete && shot.naturalWidth) {
       g2.drawImage(shot, 0, 0, 1536, 960);
@@ -659,7 +660,7 @@ function start(renderer) {
     const isFull = power > 0.98;
     if (isFull !== powerBtn.classList.contains('full')) {
       powerBtn.classList.toggle('full', isFull);
-      powerBtn.querySelector('.hold-label').textContent = isFull ? 'Täysillä' : 'Pidä pohjassa';
+      powerBtn.querySelector('.hold-label').textContent = isFull ? (EN ? 'Full speed' : 'Täysillä') : (EN ? 'Hold down' : 'Pidä pohjassa');
     }
     copperFace.emissive.setRGB(0.9, 0.3, 0.08).multiplyScalar(power * power * 0.35);
 

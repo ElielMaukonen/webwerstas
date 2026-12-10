@@ -7,7 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const v = (n) => f.elements[n].value.trim();
     const subject = v('aihe');
-    const body = `Kuka olen: ${v('nimi')}\n\nMitä tarvitsen:\n${v('viesti')}\n`;
+    const body = document.documentElement.lang === 'en'
+      ? `Who I am: ${v('nimi')}\n\nWhat I need:\n${v('viesti')}\n`
+      : `Kuka olen: ${v('nimi')}\n\nMitä tarvitsen:\n${v('viesti')}\n`;
     location.href = `mailto:info@webwerstas.fi?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 });

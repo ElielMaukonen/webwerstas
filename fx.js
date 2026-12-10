@@ -1,5 +1,6 @@
 // Pienet efektit: otsikoiden kokoaminen, kello, ruudukko/lista ja raahattava viesti-ikkuna.
 (() => {
+  const EN = document.documentElement.lang === 'en'; // englanninkielinen versio (/en/)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ready = (fn) => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
   ready(() => {
@@ -22,7 +23,7 @@
     // 2) Kello Helsingin ajassa
     const clocks = document.querySelectorAll('[data-clock]');
     const fmt = new Intl.DateTimeFormat('fi-FI', { timeZone: 'Europe/Helsinki', hour: '2-digit', minute: '2-digit' });
-    const tick = () => { const d = new Date(); clocks.forEach((c) => { c.textContent = 'klo ' + fmt.format(d); c.setAttribute('datetime', d.toISOString()); }); };
+    const tick = () => { const d = new Date(); clocks.forEach((c) => { c.textContent = EN ? fmt.format(d).replace('.', ':') : 'klo ' + fmt.format(d); c.setAttribute('datetime', d.toISOString()); }); };
     if (clocks.length) { tick(); setInterval(tick, 30000); }
     // Käsinkirjoitettu merkintä koskee vain aloitusnäkymää
     const scr = document.querySelector('.scribble');
@@ -41,12 +42,12 @@
         const small = form.classList.toggle('min');
         min.setAttribute('aria-expanded', String(!small));
         min.textContent = small ? '+' : '–';
-        min.setAttribute('aria-label', small ? 'Avaa viesti-ikkuna' : 'Pienennä viesti-ikkuna');
+        min.setAttribute('aria-label', small ? (EN ? 'Open message window' : 'Avaa viesti-ikkuna') : (EN ? 'Minimise message window' : 'Pienennä viesti-ikkuna'));
       });
       if (matchMedia('(hover:hover) and (pointer:fine) and (min-width:801px)').matches) {
         document.documentElement.classList.add('has-drag');
         const grip = form.querySelector('.mf-grip');
-        grip.title = 'Raahaa siirtääksesi, tuplaklikkaa palauttaaksesi';
+        grip.title = EN ? 'Drag to move, double-click to reset' : 'Raahaa siirtääksesi, tuplaklikkaa palauttaaksesi';
         let sx = 0, sy = 0, ox = 0, oy = 0, dx = 0, dy = 0, r0 = null, raf = 0;
         let vx = 0, vy = 0, lt = 0, lx = 0, ly = 0;
         const set = () => { form.style.transform = `translate(${dx}px, ${dy}px)`; };
