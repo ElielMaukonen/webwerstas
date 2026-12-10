@@ -526,3 +526,8 @@ main{animation-delay:.45s}
 @media (prefers-reduced-motion:reduce){#forge{transition:opacity .3s}#forge .fg-cur{animation:none}}
 #forge .fg-note{opacity:0;transition:opacity .4s}#forge.hero .fg-note{opacity:1}
 @media (max-width:800px){#forge .fg-note{display:none}}
+/* Puhelimella ei ole enää 3D-kuvaa osioiden takana, joten niille varattu tyhjä tila pois */
+@media (max-width:800px){
+  .sec,.left-space,.right-space,.bottom{padding-top:72px;min-height:0}
+  #alku{padding-top:calc(52vw + 150px);min-height:86vh}
+}

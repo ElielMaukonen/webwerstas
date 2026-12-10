@@ -136,7 +136,10 @@
     const places = { alku: 'right', palvelut: 'left', tyotapa: 'right low', yhteys: 'left' };
     const sections = [...document.querySelectorAll('main section[id], body > section[id], section[id]')];
     const logos = document.querySelector('.logos');
-    let place = '';
+    let place = '', curId = '';
+    // Montako osaa näytöllä on valmiina missäkin kohdassa sivua: joka kerta, kun seppä tulee taas
+    // näkyviin, työ on edennyt, ja vasta Yhteystiedoissa sivu on valmis.
+    const stageAt = { alku: 1, palvelut: 3, kalentio: 4, tarina: 4, tyot: 5, tyotapa: 6, hinnat: 6, yhteys: 7 };
     function where() {
       const mid = innerHeight / 2;
       let best = null, bestD = Infinity;
@@ -145,6 +148,7 @@
         const d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0;
         if (d < bestD) { bestD = d; best = s; }
       }
+      curId = best ? best.id : '';
       let p = mobile() ? (best && best.id === 'alku' ? 'mobile' : '') : (best && places[best.id]) || '';
       // Logorivi: seppä väistää, kun rivi kulkee sen kohdalta
       if (logos && p && !mobile()) {
@@ -167,9 +171,7 @@
         if (t > 17) { loopStart = performance.now(); return 0; }
         return Math.min(7, Math.floor(t / 1.6));
       }
-      const max = document.documentElement.scrollHeight - innerHeight;
-      const p = max > 0 ? scrollY / max : 0;
-      return Math.min(7, Math.floor(p * 8.2));
+      return stageAt[curId] ?? 0;
     };
 
     // Teho: "Pidä pohjassa" -painike ja ww:boost-tapahtuma (hintakortit, lomake) nopeuttavat sepän tahtia
