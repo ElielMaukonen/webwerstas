@@ -484,10 +484,11 @@ main{animation-delay:.45s}
 .marquee-track img[src$="tint.png"]{--k:1.32}
 .marquee-track img[src$="hpyorahuolto.png"]{--k:1.08}
 @keyframes marquee{to{transform:translate3d(-100%,0,0)}}
+/* Liikkeen vähentäjille karuselli liikkuu hyvin hitaasti (omistajan päätös). Hiiren alla tai
+   kosketuksesta se pysähtyy, jotta logot voi katsoa rauhassa. */
 @media (prefers-reduced-motion:reduce){
-  .marquee{-webkit-mask-image:none;mask-image:none;justify-content:center}
-  .marquee-track{animation:none;flex-wrap:wrap;justify-content:center;row-gap:28px}
-  .marquee-track[aria-hidden]{display:none}
+  .marquee-track{animation-duration:140s}
+  .marquee:hover .marquee-track,.marquee:active .marquee-track{animation-play-state:paused}
 }
 /* Omistus- ja maksuehdot hintojen alla */
 .owner{margin:28px 0 20px;padding:20px 22px;border-left:4px solid var(--accent);background:var(--surface)}
