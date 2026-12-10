@@ -28,7 +28,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const open = tools.hidden;
     tools.hidden = !open;
     play.setAttribute('aria-expanded', String(open));
-    play.textContent = open ? (EN ? 'Close' : 'Sulje') : (EN ? 'Try the 3D machine' : 'Kokeile 3D-konetta');
+    play.textContent = open ? (EN ? 'Close' : 'Sulje') : (EN ? 'Try the 3D page' : 'Kokeile 3D-sivua');
   });
   // Sähköpostiosoitteen kopiointi, jos koneella ei ole sähköpostiohjelmaa
   for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
