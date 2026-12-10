@@ -836,17 +836,17 @@ function start(renderer) {
     }
     machine.position.y = reduceMotion ? 0 : Math.sin(time * 0.8) * 0.4;
 
-    // Vaihto rataskoneesta läppäriin: kone kutistuu pois, läppäri kasvaa esiin ja kansi aukeaa
+    // Vaihto rataskoneesta läppäriin peräkkäin, ei päällekkäin: kone kutistuu pois (L 0–0,4), läppäri kasvaa (0,45–0,85), kansi aukeaa (0,6–1)
     const L = cur.laptop;
-    const mScale = Math.max(0.001, 1 - smooth(Math.min(1, L * 1.6)));
+    const mScale = Math.max(0.001, 1 - smooth(Math.min(1, L / 0.4)));
     machine.scale.setScalar(mScale);
     machine.visible = mScale > 0.01;
-    const lScale = smooth(Math.min(1, Math.max(0, (L - 0.25) / 0.5)));
+    const lScale = smooth(Math.min(1, Math.max(0, (L - 0.45) / 0.4))); // alkaa vasta, kun kone on kokonaan poissa
     laptop.visible = lScale > 0.01;
     laptop.scale.setScalar(Math.max(0.001, lScale));
     laptop.position.y = (reduceMotion ? 0 : Math.sin(time * 0.8) * 0.4) - 4;
     laptop.rotation.y = -0.35 + pointerSmooth.x * 0.12 + Math.sin(time * 0.5) * 0.14;
-    const open = smooth(Math.min(1, Math.max(0, (L - 0.45) / 0.55)));
+    const open = smooth(Math.min(1, Math.max(0, (L - 0.6) / 0.4)));
     hinge.rotation.x = -open * THREE.MathUtils.degToRad(108);
     // Näyttö herää, kun kansi on auki, ja hetken päästä tulee ilmoitus uudesta varauksesta.
     const now = performance.now() / 1000; // seinäkello: koneen aika hidastuu läppärin kohdalla
