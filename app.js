@@ -447,6 +447,24 @@ function start(renderer) {
   const shot = new Image();
   shot.onload = () => { drawScreen(screen.userData.p || 0); screenTex.needsUpdate = true; };
   shot.src = new URL('assets/kalentio-hallinta.jpg', import.meta.url).href;
+  // Ilmoitus "Uusi varaus": oma pieni pinta näytön päällä, jotta isoa näyttökuvaa ei tarvitse piirtää uudelleen
+  const toastCanvas = document.createElement('canvas');
+  toastCanvas.width = 680; toastCanvas.height = 248;
+  {
+    const t = toastCanvas.getContext('2d');
+    const x = 40, y = 30, w = 600, h = 168;
+    t.shadowColor = 'rgba(30,10,40,.30)'; t.shadowBlur = 36; t.shadowOffsetY = 14;
+    t.fillStyle = '#ffffff'; t.beginPath(); t.roundRect(x, y, w, h, 26); t.fill();
+    t.shadowColor = 'transparent';
+    t.fillStyle = '#3b1f4a'; t.beginPath(); t.roundRect(x, y, 14, h, [26, 0, 0, 26]); t.fill();
+    t.beginPath(); t.arc(x + 72, y + 62, 24, 0, Math.PI * 2); t.fill();
+    t.strokeStyle = '#fff'; t.lineWidth = 6; t.lineCap = 'round'; t.lineJoin = 'round';
+    t.beginPath(); t.moveTo(x + 61, y + 63); t.lineTo(x + 69, y + 71); t.lineTo(x + 84, y + 54); t.stroke();
+    t.fillStyle = '#1d1020'; t.font = '600 38px system-ui, sans-serif';
+    t.fillText(EN ? 'New booking' : 'Uusi varaus', x + 116, y + 76);
+    t.fillStyle = '#5b5560'; t.font = '30px system-ui, sans-serif';
+    t.fillText(EN ? 'Today 14:30 · Haircut' : 'Tänään 14:30 · Hiustenleikkaus', x + 116, y + 124);
+  }
   function drawScreen(glow) {
     if (shot.complete && shot.naturalWidth) {
       g2.drawImage(shot, 0, 0, 2048, 1280);
@@ -504,7 +522,7 @@ function start(renderer) {
   screen.position.set(0, -0.21, sz);
   // Heijastus näytön lasissa: lisätään vain kiilto kuvan päälle
   const gloss = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH),
-    new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.06, metalness: 1, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 0.35 }));
+    new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.06, metalness: 1, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 0.12 }));
   gloss.rotation.x = Math.PI / 2;
   gloss.position.set(0, -0.215, sz);
   // Kameralovi ja kamera
@@ -514,7 +532,17 @@ function start(renderer) {
   const cam = new THREE.Mesh(new THREE.CircleGeometry(0.09, 20), new THREE.MeshBasicMaterial({ color: 0x1b2230 }));
   cam.rotation.x = Math.PI / 2;
   cam.position.set(0, -0.225, sz + SH / 2 - 0.15);
-  hinge.add(bezel, screen, gloss, notch, cam);
+  const toastTex = new THREE.CanvasTexture(toastCanvas);
+  toastTex.colorSpace = THREE.SRGBColorSpace;
+  toastTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const TW = SW * 680 / 2048, TH = SH * 248 / 1280;
+  const toastMesh = new THREE.Mesh(new THREE.PlaneGeometry(TW, TH),
+    new THREE.MeshBasicMaterial({ map: toastTex, transparent: true, opacity: 0, toneMapped: false, depthWrite: false }));
+  toastMesh.rotation.x = Math.PI / 2;
+  // Oikea yläkulma: kankaan keskikohta (1668, 470) näytön pikseleinä
+  const toastX = SW * (1668 - 1024) / 2048, toastZ = sz + SH * (640 - 470) / 1280;
+  toastMesh.position.set(toastX, -0.212, toastZ);
+  hinge.add(bezel, screen, gloss, notch, cam, toastMesh);
   for (const o of [base, lid, pad, space, well]) meshes.push({ mesh: o, edges: (() => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), lineMat); e.visible = false; o.add(e); return e; })() });
 
   /* ---------- 4. Kamerakäsikirjoitus: yksi vihje jokaista osiota kohti ---------- */
@@ -549,6 +577,7 @@ function start(renderer) {
     return out;
   }
   const cur = { ...cues[0], up: 0, laptop: 0 };
+  let openedAt = null; // milloin läppärin kansi aukesi (näytön herääminen ja ilmoitus)
 
   /* ---------- Vuorovaikutus ---------- */
   const pointer = new THREE.Vector2(), pointerSmooth = new THREE.Vector2();
@@ -704,6 +733,17 @@ function start(renderer) {
     laptop.rotation.y = -0.35 + pointerSmooth.x * 0.12 + Math.sin(time * 0.5) * 0.14;
     const open = smooth(Math.min(1, Math.max(0, (L - 0.45) / 0.55)));
     hinge.rotation.x = -open * THREE.MathUtils.degToRad(108);
+    // Näyttö herää, kun kansi on auki, ja hetken päästä tulee ilmoitus uudesta varauksesta.
+    const now = performance.now() / 1000; // seinäkello: koneen aika hidastuu läppärin kohdalla
+    if (open > 0.8 && openedAt === null) openedAt = now;
+    if (open < 0.3) openedAt = null;
+    const since = openedAt === null ? -1 : now - openedAt;
+    const wake = reduceMotion ? 1 : Math.min(1, Math.max(0, since / 0.7));
+    const toast = reduceMotion ? 1 : smooth(Math.min(1, Math.max(0, (since - 1.6) / 0.45)));
+    // Herääminen: näyttökuvan kirkkaus 0 → 1 (materiaalin väri, ei uutta piirtoa)
+    screen.material.color.setScalar(0.04 + 0.9 * wake);
+    toastMesh.material.opacity = toast;
+    toastMesh.position.z = toastZ + (1 - toast) * SH * 0.05;
     if (laptop.visible && Math.abs(power - (screen.userData.p ?? -1)) > 0.02) {
       screen.userData.p = power; drawScreen(power); screenTex.needsUpdate = true;
     }

@@ -141,3 +141,9 @@
   addEventListener('resize', ask);
   update();
 })();
+
+// Kalentio-kuva puhelimella: ilmoitus liukuu esiin, kun kuva tulee näkyviin
+{
+  const fig = document.querySelector('.kfig');
+  if (fig) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { fig.classList.add('in'); io.disconnect(); } }, { threshold: 0.6 }).observe(fig);
+}
