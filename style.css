@@ -495,3 +495,9 @@ main{animation-delay:.45s}
 .owner ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
 .owner li{margin:0 0 6px}
 .owner strong{color:var(--ink)}
+
+/* Käsinkirjoitetut merkinnät: hillitysti muutamassa kohdassa, sama tyyli kuin etusivun "piirretty koodilla" */
+.hand{display:flex;align-items:flex-start;gap:2px;margin:26px 0 -14px clamp(0px,8vw,120px);font-family:"Reenie Beanie",cursive;font-size:27px;line-height:.95;color:var(--ink);transform:rotate(-3deg);transform-origin:left;pointer-events:none}
+.hand svg{width:58px;height:34px;margin-top:12px;flex:none}
+.hand path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:none),(max-width:800px){.hand.hover-only{display:none}}
