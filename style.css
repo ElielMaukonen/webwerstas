@@ -444,3 +444,22 @@ main{animation-delay:.45s}
 .sc a:active,.prices .pick:active,.dock .hold:active,.dock .toggle:active{transform:scale(.97);transition:transform .1s ease-out}
 /* Pariton viimeinen työkortti keskelle, ettei ruudukkoon jää tyhjää paikkaa */
 @media (min-width:801px){.showcase>li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - clamp(20px,3vw,40px)/2)}}
+/* Puhelimella: asiakkaan vahvistusnäkymä pienenä puhelimena Kalentio-kuvan oikeassa alakulmassa (sama kuin 3D-puhelin) */
+.kphone{display:none}
+@media (max-width:800px){
+  .kfig{margin-bottom:56px}
+  .kphone{display:grid;justify-items:center;align-content:start;gap:5px;position:absolute;right:4%;bottom:-48px;z-index:2;width:27%;aspect-ratio:9/19;
+    padding:0 0 8px;border:3px solid #1c1c20;border-radius:16px;background:#f6f3f7;overflow:hidden;color:#1d1020;font:600 8px/1.2 system-ui,sans-serif;text-align:center;
+    box-shadow:0 18px 36px -10px #000c,0 0 0 1px #3a3a40;opacity:0;transform:translateY(18px) rotate(3deg);
+    transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:.3s}
+  .kfig.in .kphone{opacity:1;transform:rotate(3deg)}
+  .kp-bar{justify-self:stretch;background:#3b1f4a;color:#fff;padding:12px 8px 6px;text-align:left;font-size:8px}
+  .kp-ok{display:grid;place-items:center;width:22px;height:22px;margin-top:6px;border-radius:50%;background:#2e9b5f;color:#fff;font-size:12px}
+  .kphone b{font-size:8.5px;padding:0 4px}
+  .kp-card{display:grid;gap:2px;justify-self:stretch;margin:2px 6px;padding:5px;border-radius:6px;background:#fff;text-align:left;box-shadow:0 2px 6px #1e0a281a}
+  .kp-card small{font-size:7px}
+  .kp-btn{justify-self:stretch;margin:2px 6px 0;padding:5px 0;border-radius:99px;background:#3b1f4a;color:#fff;font-size:7px}
+}
+@media (prefers-reduced-motion:reduce){.kphone{transition:none}}
+.no-webgl .kphone{display:grid}
+@media (max-width:800px){.kfig figcaption{padding-right:33%}}

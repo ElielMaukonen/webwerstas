@@ -660,7 +660,14 @@ function start(renderer) {
   const island = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(1.7, 0.42, 0.21), 6), new THREE.MeshBasicMaterial({ color: 0x000000 }));
   island.rotation.x = -Math.PI / 2; island.position.set(0, 1.245, -PH / 2 + 0.75);
   phone.add(phoneGlass, phoneScreen, island);
-  phone.position.set(LW / 2 + 6, 0, 6); // vähintään ~1,5 yksikön rako läppärin reunaan
+  // Läppärin oikealla puolella, vähintään ~1,5 yksikön rako runkoon.
+  const placePhone = () => {
+    // Puhelimella 3D on tekstin takana, joten sama puhelin näytetään siellä HTML:nä Kalentio-kuvan vieressä (.kphone)
+    phone.visible = !matchMedia('(max-width: 800px)').matches;
+    phone.position.set(LW / 2 + 6, 0, 6);
+  };
+  placePhone();
+  matchMedia('(max-width: 800px)').addEventListener('change', placePhone);
   phone.rotation.y = 0.1;
   laptop.add(phone);
   for (const o of [base, lid, pad, space, well]) meshes.push({ mesh: o, edges: (() => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), lineMat); e.visible = false; o.add(e); return e; })() });
