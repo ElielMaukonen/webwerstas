@@ -265,7 +265,7 @@ function start(renderer) {
   const sparkVel = new Float32Array(SPARKS * 3);
   const sparkLife = new Float32Array(SPARKS);
   sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
-  const sparkMat = new THREE.PointsMaterial({ color: 0xe0b400, size: 0.35, transparent: true, opacity: 0.9, blending: THREE.NormalBlending, depthWrite: false });
+  const sparkMat = new THREE.PointsMaterial({ color: 0xe0b400, size: 0.35, transparent: true, opacity: 0.9, depthWrite: false });
   const sparks = new THREE.Points(sparkGeo, sparkMat);
   sparks.frustumCulled = false;
   const contact = new THREE.Vector3(Math.cos(theta1) * rA, 3.1, -Math.sin(theta1) * rA);
