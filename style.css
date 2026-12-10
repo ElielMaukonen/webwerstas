@@ -442,3 +442,5 @@ main{animation-delay:.45s}
 .no-webgl .scribble,.no-webgl #alku .hint,.no-webgl .dock{display:none}
 /* Painallusvaste myös työkorteille, hintojen linkeille ja tarinan korteille (Apple: palaute heti painettaessa) */
 .sc a:active,.prices .pick:active,.dock .hold:active,.dock .toggle:active{transform:scale(.97);transition:transform .1s ease-out}
+/* Pariton viimeinen työkortti keskelle, ettei ruudukkoon jää tyhjää paikkaa */
+@media (min-width:801px){.showcase>li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - clamp(20px,3vw,40px)/2)}}
