@@ -216,7 +216,8 @@ p,li{text-wrap:pretty}
 @media (hover:none),(pointer:coarse){.dock{display:none}}
 .ref .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 10px;padding:0}
 .ref .tags li{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
-.creed{margin:40px 0 0;max-width:62ch;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--ink);padding-left:16px;border-left:2px solid var(--accent)}
+.creed{margin:44px 0 0;max-width:46ch;font-size:clamp(20px,2vw,28px);font-weight:600;line-height:1.4;color:var(--ink)}
+.creed::before{content:"";display:block;width:48px;height:3px;background:var(--accent);margin-bottom:18px}
 
 /* Työtavan ydinlause */
 .verbs{font-size:clamp(20px,2vw,28px);font-weight:600;margin:14px 0 0}
@@ -232,7 +233,7 @@ p,li{text-wrap:pretty}
 .mailform input,.mailform textarea{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;padding:4px 0;resize:vertical}
 .mailform input:focus,.mailform textarea:focus{outline:none}
 .mailform label:focus-within{border-bottom-color:var(--accent)}
-.mailform input::placeholder,.mailform textarea::placeholder{color:#a7a19499}
+.mailform input::placeholder,.mailform textarea::placeholder{color:#8f897d}
 .mailform .actions{margin-top:18px}
 .mf-note{margin:12px 0 0;font-size:13px;color:var(--muted)}
 button.btn{border:0;cursor:pointer;font:inherit}
@@ -242,7 +243,7 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .tile{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px;min-height:180px;padding:22px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:4px;transition:transform .2s}
 .tile.alt{background:var(--accent)}
 .tile:hover,.tile:focus-visible{transform:translateY(-3px)}
-.tl-k{grid-column:1/-1;align-self:start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.tl-k{grid-column:1/-1;align-self:start;font-size:15px;font-weight:600}
 .tl-t{font-size:clamp(24px,2.4vw,34px);font-weight:800;font-stretch:125%}
 .tile>span:last-child{font-size:28px}
 /* Kursori: valkoinen pallo, vain hiirellä */
@@ -251,3 +252,9 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .cursor.big{width:54px;height:54px;margin:-27px 0 0 -27px}
 .has-cursor,.has-cursor a,.has-cursor button{cursor:none}
 .has-cursor input,.has-cursor textarea{cursor:text}
+html{scroll-padding-top:110px}
+.top{background:#000000e0}
+.foot{align-items:baseline}
+.mf-to{display:flex;gap:14px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.mf-to span{flex:0 0 120px;font-size:13px;color:var(--steel)}
+@media (max-width:800px){.mf-to{flex-direction:column;gap:2px}.mf-to span{flex:none}}
