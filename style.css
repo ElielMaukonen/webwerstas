@@ -209,7 +209,7 @@ p,li{text-wrap:pretty}
 .subpage #tyot h1{font-size:clamp(40px,6vw,72px)}
 .subpage #tyot .lead{color:var(--muted);max-width:60ch}
 .quote{margin:0 4px 14px;padding-left:14px;border-left:2px solid var(--accent)}
-.quote p{color:var(--ink);font-style:italic}
+.quote p{color:var(--ink);font-style:italic;font-size:clamp(18px,1.6vw,21px);line-height:1.5}
 .quote footer{font-size:13px;color:var(--steel)}
 @media (max-width:800px){.subpage #tyot{padding-top:110px;padding-bottom:40px}.subpage .col{padding-top:0;background:none}}
 .foot a,.contact dd a{display:inline-block;padding-block:10px}

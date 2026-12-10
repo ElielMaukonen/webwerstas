@@ -6,7 +6,9 @@
   ready(() => {
     // 1) Otsikot nousevat esiin sana kerrallaan
     if (!reduce && 'IntersectionObserver' in window) {
-      const heads = document.querySelectorAll('h2:not(.sr):not(.ref h2), .subpage h1');
+      // Vain etusivun ensimmäinen osio-otsikko, ettei sama efekti toistu joka osiossa
+      const first = document.body.classList.contains('subpage') ? null : document.querySelector('h2:not(.sr):not(.ref h2)');
+      const heads = first ? [first] : [];
       const io = new IntersectionObserver((es) => es.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       }), { threshold: 0.3 });
