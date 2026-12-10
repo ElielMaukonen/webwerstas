@@ -38,8 +38,24 @@
     const form = document.querySelector('.mailform');
     if (form) {
       const min = form.querySelector('.mf-min');
+      const body = form.querySelector('#mf-body');
+      let anim = null;
       min.addEventListener('click', () => {
+        // Sisältö kutistuu otsikkopalkkiin ja avautuu siitä takaisin (sama reitti molempiin suuntiin).
+        // Animaatio alkaa nykyisestä korkeudesta, joten nopea uusi painallus kääntää sen kesken.
+        const from = body.getBoundingClientRect().height;
+        if (anim) anim.cancel();
         const small = form.classList.toggle('min');
+        if (!reduce && body.animate) {
+          body.style.display = 'block';
+          const to = small ? 0 : body.scrollHeight;
+          anim = body.animate(
+            [{ height: from + 'px', opacity: small ? 1 : 0 }, { height: to + 'px', opacity: small ? 0 : 1 }],
+            { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
+          );
+          body.style.overflow = 'hidden';
+          anim.onfinish = () => { body.style.display = ''; body.style.overflow = ''; anim = null; };
+        }
         min.setAttribute('aria-expanded', String(!small));
         min.textContent = small ? '+' : '–';
         min.setAttribute('aria-label', small ? (EN ? 'Open message window' : 'Avaa viesti-ikkuna') : (EN ? 'Minimise message window' : 'Pienennä viesti-ikkuna'));

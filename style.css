@@ -323,3 +323,17 @@ main{animation-delay:.45s}
 @media (prefers-reduced-motion:reduce){body::after{display:none}.top,main{animation:none}}
 .dock{transition:opacity .3s}.dock.away{opacity:0;pointer-events:none}
 .doc .crumbs{font-size:14px;margin:0 0 12px}.doc .crumbs a{color:var(--muted)}.doc .guides{list-style:none;padding:0}.doc .guides li{padding:18px 0;border-top:1px solid var(--line)}.doc .guides a{color:var(--ink);font-size:20px}
+
+/* Apple-tyyliset tarkennukset: painallusvaste korteille, läpikuultava yläpalkki ja käyttäjän asetukset */
+.ref:active,.tile:active,.top nav a:active{transform:scale(.985);transition:transform .1s ease-out}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top{background:#000000d9;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .top{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dock .hold,.dock .toggle{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  :root{--muted:#d6d0c4;--line:rgba(239,233,220,.5)}
+  .top{background:#000;border-bottom-color:#ffffff55}
+}
