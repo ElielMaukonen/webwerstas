@@ -130,7 +130,7 @@ p{line-height:1.6}
 .features li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--accent)}
 p,li{text-wrap:pretty}
 #tyot .col,#hinnat .col,#palvelut .col,#alku .col,#tyotapa .col,#kalentio .col,#yhteys .col{position:relative;isolation:isolate}
-#tyot .col::before,#hinnat .col::before,#palvelut .col::before,#alku .col::before,#tyotapa .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#ffffffe6 55%,#ffffff00);pointer-events:none}
+#tyot .col::before,#hinnat .col::before,#palvelut .col::before,#alku .col::before,#kalentio .col::before,#yhteys .col::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,#ffffffe6 55%,#ffffff00);pointer-events:none}
 .sec{overflow-x:clip}
 .kshot{display:none;width:100%;max-width:300px;height:auto;margin-top:28px;border-radius:10px;border:1px solid var(--line)}
 .no-webgl .kshot{display:block}
@@ -468,7 +468,7 @@ main{animation-delay:.45s}
 /* ---------- Asiakaslogot: jatkuva nauha sivuttain ----------
    Kaksi samanlaista listaa peräkkäin; kumpikin liukuu oman leveytensä verran vasemmalle, joten sauma ei näy.
    Reunat häivytetään maskilla. Hiiri päällä: nauha hidastuu pysähdyksiin. Vähennetty liike: logot rivissä paikallaan. */
-.logos{position:relative;z-index:2;padding:clamp(28px,5vh,48px) 0;background:var(--bg)}
+.logos{position:relative;z-index:2;padding:clamp(28px,5vh,48px) 0}
 .logos-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .marquee{display:flex;overflow:hidden}
 .marquee-track{flex:none;display:flex;align-items:center;margin:0;padding:0;list-style:none;

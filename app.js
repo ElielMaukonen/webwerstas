@@ -199,37 +199,44 @@ function start(renderer) {
     if (label) labelTargets.push({ obj: g, text: label });
     return inner;
   };
+  const outlineMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28 });
+  const _blk2 = blk2;
+  const blkO = (parent, w, d, h, r, mats, x, z, y = 0) => {
+    const m = _blk2(parent, w, d, h, r, mats, x, z, y);
+    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 35), outlineMat));
+    return m;
+  };
   const WW = 46, WD = 32;            // ikkunan koko
   const Y0 = -0.35;                  // pohjalevyn yläpinta
 
   // 1. Ikkuna: valkoinen pohjalevy
   const frameL = layer(-1.8, [0, -10, 0], 0.1, EN ? '1. Conversation' : '1. Keskustelu');
-  blk2(frameL, WW, WD, 1.2, 2.2, ui.white, 0, 0);
+  blkO(frameL, WW, WD, 1.2, 2.2, ui.white, 0, 0);
 
   // 4. Otsikkopalkki: liikennevalot ja osoiterivi
   const barL = layer(Y0, [0, 9, -5], 0.35, EN ? '4. Launch and care' : '4. Julkaisu ja ylläpito');
-  blk2(barL, WW - 1.2, 3.4, 0.12, 1.2, ui.soft, 0, -WD / 2 + 2.3);
+  blkO(barL, WW - 1.2, 3.4, 0.12, 1.2, ui.soft, 0, -WD / 2 + 2.3);
   [[ui.ink, -20], [ui.soft, -18.4], [ui.yellow, -16.8]].forEach(([m, x]) => {
     const d = addMesh(barL, new THREE.CylinderGeometry(0.55, 0.55, 0.3, 24), m);
     d.position.set(x, 0.35, -WD / 2 + 2.3);
   });
-  blk2(barL, 20, 1.6, 0.12, 0.8, ui.white, 2, -WD / 2 + 2.3, 0.25);
-  blk2(barL, 7, 0.4, 0.05, 0.2, ui.soft, -1.5, -WD / 2 + 2.3, 0.42);
+  blkO(barL, 20, 1.6, 0.12, 0.8, ui.white, 2, -WD / 2 + 2.3, 0.25);
+  blkO(barL, 7, 0.4, 0.05, 0.2, ui.soft, -1.5, -WD / 2 + 2.3, 0.42);
 
   // Navigaatio: logo ja valikko
   const navL = layer(Y0, [0, 14, -3], 0.45);
-  blk2(navL, 6, 1.2, 0.2, 0.3, ui.ink, -17.5, -10.4);
-  blk2(navL, 1.2, 1.2, 0.2, 0.3, ui.yellow, -13.6, -10.4);
-  [6, 10.5, 15, 19].forEach((x) => blk2(navL, 3.2, 0.7, 0.12, 0.35, ui.soft, x, -10.4));
+  blkO(navL, 6, 1.2, 0.2, 0.3, ui.ink, -17.5, -10.4);
+  blkO(navL, 1.2, 1.2, 0.2, 0.3, ui.yellow, -13.6, -10.4);
+  [6, 10.5, 15, 19].forEach((x) => blkO(navL, 3.2, 0.7, 0.12, 0.35, ui.soft, x, -10.4));
 
   // 2. Keltainen hero ja sen otsikko ja painike
   const heroL = layer(Y0, [0, 20, 0], 0.6, EN ? '2. Plan' : '2. Suunnitelma');
-  blk2(heroL, WW - 4, 11, 0.5, 1.4, ui.yellow, 0, -2.6);
+  blkO(heroL, WW - 4, 11, 0.5, 1.4, ui.yellow, 0, -2.6);
   const textL = layer(Y0 + 0.7, [0, 26, 0], 0.72);
-  blk2(textL, 24, 1.8, 0.25, 0.4, ui.ink, -6.5, -5.5);
-  blk2(textL, 17, 1.8, 0.25, 0.4, ui.ink, -10, -2.9);
-  blk2(textL, 20, 0.6, 0.12, 0.3, ui.white, -8.5, -0.5);
-  const cta = blk2(textL, 8, 2.2, 0.35, 1.1, ui.ink, -14.5, 1.8);
+  blkO(textL, 24, 1.8, 0.25, 0.4, ui.ink, -6.5, -5.5);
+  blkO(textL, 17, 1.8, 0.25, 0.4, ui.ink, -10, -2.9);
+  blkO(textL, 20, 0.6, 0.12, 0.3, ui.white, -8.5, -0.5);
+  const cta = blkO(textL, 8, 2.2, 0.35, 1.1, ui.ink, -14.5, 1.8);
 
   // 3. Kortit: kolme palvelukorttia kuvineen
   const cardsL = layer(Y0, [0, 32, 3], 0.85, EN ? '3. Build' : '3. Rakennus');
@@ -237,10 +244,10 @@ function start(renderer) {
     const c = new THREE.Group();
     c.position.set(x, 0, 9.6);
     cardsL.add(c);
-    blk2(c, 12.4, 9, 0.5, 1, ui.white, 0, 0);
-    blk2(c, 10.8, 4.2, 0.1, 0.6, ui.soft, 0, -1.6, 0.6);
-    blk2(c, 8, 0.7, 0.08, 0.3, ui.ink, -1.4, 2, 0.6);
-    blk2(c, 10.8, 0.5, 0.06, 0.25, ui.soft, 0, 3.3, 0.6);
+    blkO(c, 12.4, 9, 0.5, 1, ui.white, 0, 0);
+    blkO(c, 10.8, 4.2, 0.1, 0.6, ui.soft, 0, -1.6, 0.6);
+    blkO(c, 8, 0.7, 0.08, 0.3, ui.ink, -1.4, 2, 0.6);
+    blkO(c, 10.8, 0.5, 0.06, 0.25, ui.soft, 0, 3.3, 0.6);
     return c;
   });
 
@@ -805,7 +812,7 @@ function start(renderer) {
     for (const l of labelEls) {
       l.obj.getWorldPosition(l.p).project(camera);
       l.s = toScreen(l.p);
-      (l.s.x < c.x ? cols.left : cols.right).push(l);
+      cols.right.push(l); // kaikki nimet oikealle: vasemmalla on sivun tekstiä
     }
     const colW = Math.min(300, w * 0.22);
     for (const [side, list] of Object.entries(cols)) {
