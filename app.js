@@ -41,6 +41,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 1. Tekstin paljastus vierityksen mukaan ---------- */
 // Otsikko pilkotaan sanoiksi, jotka nousevat porrastetusti. Ruudunlukija lukee alkuperäisen tekstin.
+// Puhelimella pääotsikko näytetään heti valmiina: animointi siirtäisi sivun suurimman tekstin piirtoa (LCP) sekunteja.
+if (matchMedia('(max-width: 800px)').matches) document.querySelectorAll('h1.split').forEach((h) => h.classList.remove('split'));
 for (const h of document.querySelectorAll('.split')) {
   h.setAttribute('aria-label', h.textContent.replace(/\u00ad/g, '').trim().replace(/\s+/g, ' '));
   let n = 0;
@@ -99,7 +101,9 @@ async function boot() {
   if (renderer) { start(renderer); canvas.classList.add('ready'); }
 }
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
-const later = () => idle(boot, { timeout: 1500 });
+// Puhelimella 3D odottaa hetken, jotta avausanimaatio ja otsikko ehtivät piirtyä ennen raskasta käynnistystä.
+const bootDelay = matchMedia('(max-width: 800px)').matches ? 1800 : 0;
+const later = () => setTimeout(() => idle(boot, { timeout: 1500 }), bootDelay);
 if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 
 function start(renderer) {
@@ -795,6 +799,20 @@ function start(renderer) {
   // Ratasparin kulma, jolla hampaat osuvat toistensa väleihin
   const meshRot = (rotDriver, zDriver, zDriven, theta) =>
     theta + Math.PI - (Math.PI - (theta - rotDriver) * zDriver) / zDriven;
+
+  // Esilämmitys: läppärin varjostimet ja tekstuurit valmiiksi näytönohjaimelle joutoaikana,
+  // muuten ensimmäinen näkyminen Kalentio-kohdassa nykäisee (mitattu ~0,5 s hitaalla laitteella).
+  const warmUp = () => {
+    const wasVisible = laptop.visible;
+    laptop.visible = true;
+    laptop.traverse((o) => {
+      for (const m of [].concat(o.material || [])) for (const t of [m.map, m.alphaMap]) if (t) renderer.initTexture(t);
+    });
+    const done = renderer.compileAsync ? renderer.compileAsync(scene, camera) : renderer.compile(scene, camera);
+    laptop.visible = wasVisible;
+    return done;
+  };
+  (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => { try { warmUp(); } catch { /* ei kriittinen */ } }, { timeout: 4000 });
 
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.05);

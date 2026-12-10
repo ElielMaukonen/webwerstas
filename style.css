@@ -433,3 +433,5 @@ main{animation-delay:.45s}
 @media (max-width:800px){.story{height:260vh}.st-words{flex-direction:column;gap:46vh}.st-w.l{transform:translateY(calc((1 - var(--a))*-40vh))}.st-w.r{transform:translateY(calc((1 - var(--a))*40vh))}
   .st-fan{width:62vw}.st-card.c0{--x:-16%}.st-card.c1{--x:-5%}.st-card.c2{--x:5%}.st-card.c3{--x:16%}}
 @media (prefers-reduced-motion:reduce){.story{height:auto}.st-pin{position:relative;height:auto;min-height:100vh;--p:1 !important}}
+/* Ilman WebGL:ää ei ole 3D-konetta: piilotetaan siihen viittaavat vihjeet ja painikkeet */
+.no-webgl .scribble,.no-webgl #alku .hint,.no-webgl .dock{display:none}
