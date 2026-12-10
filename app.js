@@ -864,3 +864,16 @@ function start(renderer) {
     }
   });
 }
+
+// "Kokeile sepän pajaa" -nappi väistää hinnat- ja yhteysosiossa, ettei se peitä kortteja tai lomaketta
+(() => {
+  const btn = document.getElementById('play');
+  const secs = ['hinnat', 'yhteys'].map((id) => document.getElementById(id)).filter(Boolean);
+  if (!btn || !secs.length || !('IntersectionObserver' in window)) return;
+  const seen = new Set();
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    btn.classList.toggle('away', seen.size > 0 && btn.getAttribute('aria-expanded') !== 'true');
+  }, { rootMargin: '-30% 0px -30% 0px' });
+  secs.forEach((s) => io.observe(s));
+})();

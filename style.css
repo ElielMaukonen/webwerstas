@@ -562,3 +562,7 @@ main{animation-delay:.45s}
 }
 .prices .badge{align-self:flex-start}
 @media (max-width:800px){#alku{padding-top:calc(40vw + 84px)}#forge .fg-step{margin-top:-12px;font-size:20px}}
+.hand.to-left{margin-left:clamp(0px,16vw,230px)}
+.hand.to-left svg{margin-top:14px}
+#play{transition:opacity .3s,transform .3s}
+#play.away{opacity:0;transform:translateY(12px);pointer-events:none}
