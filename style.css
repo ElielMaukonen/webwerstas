@@ -389,3 +389,13 @@ main{animation-delay:.45s}
   .kfig.in .ktoast{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.ktoast{transition:none}}
+/* Työmme-kortti: hiiren alla koko sivusto vierii hitaasti ikkunassa (fx.js lataa ison kuvan vasta silloin) */
+.sc-view{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
+.sc-view>img{position:absolute;inset:0}
+.sc-view .sc-full{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:auto;opacity:0;transition:opacity .3s,transform var(--dur,6s) cubic-bezier(.45,0,.25,1)}
+.sc-view.ready .sc-full{opacity:1}
+.sc a:hover .sc-view>img:not(.sc-full){transform:none}
+.prices .pick{display:inline-block;margin-top:14px;color:var(--accent);font-weight:700;font-size:15px;text-decoration:none;border-bottom:1px solid transparent}
+.prices .pick:hover,.prices .pick:focus-visible{border-bottom-color:var(--accent)}
+.prices .pick span{display:inline-block;transition:transform .2s}
+.prices .pick:hover span{transform:translateX(4px)}

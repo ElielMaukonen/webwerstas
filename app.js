@@ -439,6 +439,55 @@ function start(renderer) {
   lid.position.z = (LD - 1) / 2;   // kansi kääntyy saranasta
   hinge.add(lid);
 
+  // Kalention logo kannessa: kiillotettu peilipinta harjatussa metallissa ja hento upotuksen varjo.
+  // Merkki kuten Kalention sovelluskuvake: pyöreäkulmainen kehys, nouseva aurinko säteineen ja horisontti.
+  function engraving(shadow) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 1024;
+    const g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024);
+    g.fillStyle = g.strokeStyle = '#fff';
+    if (shadow) g.filter = 'blur(6px)';
+    const cx = 512, top = 120, S = 460;            // merkin koko pikseleinä
+    const u = S / 64;                              // kuvakkeen 64 yksikön ruudukko
+    const x0 = cx - S / 2;
+    g.lineWidth = 2.2 * u;
+    g.beginPath(); g.roundRect(x0 + 1.1 * u, top + 1.1 * u, S - 2.2 * u, S - 2.2 * u, 13 * u); g.stroke();
+    // Aurinko: puoliympyrä (14,38)–(50,38), säde 18
+    g.beginPath(); g.moveTo(x0 + 14 * u, top + 38 * u); g.arc(x0 + 32 * u, top + 38 * u, 18 * u, Math.PI, 0); g.closePath(); g.fill();
+    // Säteet
+    g.lineCap = 'round'; g.lineWidth = 2.6 * u;
+    for (const a of [-150, -120, -90, -60, -30]) {
+      const r = (a * Math.PI) / 180, r1 = 21.5 * u, r2 = 26 * u;
+      g.beginPath();
+      g.moveTo(x0 + 32 * u + Math.cos(r) * r1, top + 38 * u + Math.sin(r) * r1);
+      g.lineTo(x0 + 32 * u + Math.cos(r) * r2, top + 38 * u + Math.sin(r) * r2);
+      g.stroke();
+    }
+    // Horisontti
+    g.beginPath(); g.roundRect(x0 + 9 * u, top + 42 * u, 46 * u, 7 * u, 3.5 * u); g.fill();
+    // Nimi merkin alla, harvennettuna
+    g.font = '600 112px system-ui, -apple-system, "Segoe UI", sans-serif';
+    g.textAlign = 'center';
+    if ('letterSpacing' in g) g.letterSpacing = '6px';
+    g.fillText('Kalentio', cx, top + S + 170);
+    const t = new THREE.CanvasTexture(c);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return t;
+  }
+  const LOGO = 11; // kankaan koko kannen yksiköissä (merkki noin 3,6 yksikköä)
+  const lidTop = 0.42 + 0.18 + 0.004; // kannen ulkopinta (paksuus + viiste) ja hiuksen verran ilmaa
+  const engraveShadow = new THREE.Mesh(new THREE.PlaneGeometry(LOGO, LOGO),
+    new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: engraving(true), transparent: true, opacity: 0.45, depthWrite: false }));
+  const engraveMirror = new THREE.Mesh(new THREE.PlaneGeometry(LOGO, LOGO),
+    new THREE.MeshPhysicalMaterial({ color: 0xffd9bd, metalness: 1, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06,
+      alphaMap: engraving(false), transparent: true, depthWrite: false, envMapIntensity: 2.4 }));
+  for (const [m, dy, dz] of [[engraveShadow, 0, 0.05], [engraveMirror, 0.003, 0]]) {
+    m.rotation.x = -Math.PI / 2;              // kasvot ylöspäin; merkin yläreuna kohti saranaa
+    m.position.set(0, lidTop + dy, (LD - 1) / 2 + 0.3 + dz);
+    hinge.add(m);
+  }
+
   // Näytön kuva piirretään koodilla: kalenterinäkymä, joka muistuttaa ajanvarausta
   const screenCanvas = document.createElement('canvas');
   screenCanvas.width = 2048; screenCanvas.height = 1280;
@@ -543,6 +592,68 @@ function start(renderer) {
   const toastX = SW * (1668 - 1024) / 2048, toastZ = sz + SH * (640 - 470) / 1280;
   toastMesh.position.set(toastX, -0.212, toastZ);
   hinge.add(bezel, screen, gloss, notch, cam, toastMesh);
+  // Puhelin läppärin vieressä: asiakkaan näkymä samasta varauksesta Kalention varaussivulla.
+  // Näyttö syttyy samaan aikaan kuin läppärin ilmoitus "Uusi varaus".
+  const phoneCanvas = document.createElement('canvas');
+  phoneCanvas.width = 600; phoneCanvas.height = 1300;
+  {
+    const t = phoneCanvas.getContext('2d');
+    const F = (w, px) => `${w} ${px}px system-ui, sans-serif`;
+    t.fillStyle = '#f6f3f7'; t.fillRect(0, 0, 600, 1300);
+    // Yläpalkki: Kalentio-merkki
+    t.fillStyle = '#3b1f4a'; t.fillRect(0, 0, 600, 170);
+    t.fillStyle = '#e0702f'; t.beginPath(); t.arc(70, 118, 16, Math.PI, 0); t.fill();
+    t.fillStyle = '#ffffff'; t.font = F(600, 34); t.fillText('Kalentio', 100, 130);
+    // Vahvistusmerkki
+    t.fillStyle = '#2e9b5f'; t.beginPath(); t.arc(300, 330, 74, 0, Math.PI * 2); t.fill();
+    t.strokeStyle = '#fff'; t.lineWidth = 14; t.lineCap = 'round'; t.lineJoin = 'round';
+    t.beginPath(); t.moveTo(262, 332); t.lineTo(290, 360); t.lineTo(342, 304); t.stroke();
+    t.textAlign = 'center'; t.fillStyle = '#1d1020'; t.font = F(700, 46);
+    t.fillText(EN ? 'Booking confirmed' : 'Varaus vahvistettu', 300, 480);
+    t.fillStyle = '#6a6470'; t.font = F(400, 28);
+    t.fillText(EN ? 'Confirmation sent by email' : 'Vahvistus lähetetty sähköpostiin', 300, 530);
+    // Varauksen tiedot kortissa
+    t.textAlign = 'left';
+    t.shadowColor = 'rgba(30,10,40,.12)'; t.shadowBlur = 24; t.shadowOffsetY = 8;
+    t.fillStyle = '#fff'; t.beginPath(); t.roundRect(44, 590, 512, 330, 28); t.fill();
+    t.shadowColor = 'transparent';
+    const rows = EN ? [['Service', 'Haircut'], ['Time', 'Today 14:30'], ['Duration', '45 min']]
+                    : [['Palvelu', 'Hiustenleikkaus'], ['Aika', 'Tänään 14:30'], ['Kesto', '45 min']];
+    rows.forEach(([k, v], i) => {
+      const y = 670 + i * 100;
+      t.fillStyle = '#8a8490'; t.font = F(400, 26); t.fillText(k, 80, y);
+      t.fillStyle = '#1d1020'; t.font = F(600, 34); t.fillText(v, 80, y + 42);
+      if (i < 2) { t.fillStyle = '#eee9f0'; t.fillRect(80, y + 66, 440, 2); }
+    });
+    // Painikkeet
+    t.fillStyle = '#3b1f4a'; t.beginPath(); t.roundRect(44, 970, 512, 96, 48); t.fill();
+    t.fillStyle = '#fff'; t.font = F(600, 30); t.textAlign = 'center';
+    t.fillText(EN ? 'Add to calendar' : 'Lisää kalenteriin', 300, 1029);
+    t.fillStyle = '#3b1f4a'; t.font = F(500, 28);
+    t.fillText(EN ? 'Change or cancel' : 'Muuta tai peru', 300, 1130);
+  }
+  const phoneTex = new THREE.CanvasTexture(phoneCanvas);
+  phoneTex.colorSpace = THREE.SRGBColorSpace;
+  phoneTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const PW = 7.2, PH = 15.2;
+  const phone = new THREE.Group();
+  const phoneBody = new THREE.Mesh(slab(PW, PH, 0.78, 1.05), [mat(0x2b2b30, 0.85, 0.3), mat(0x9a9ca2, 1, 0.12)]);
+  phone.add(phoneBody);
+  const phoneGlass = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(PW - 0.3, PH - 0.3, 0.9), 8),
+    new THREE.MeshBasicMaterial({ color: 0x050506 }));
+  phoneGlass.rotation.x = -Math.PI / 2; phoneGlass.position.y = 1.235;
+  const SPW = PW - 0.7, SPH = SPW * 1300 / 600;
+  const phoneScreen = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(SPW, SPH, 0.7), 8),
+    new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false, transparent: true, opacity: 0 }));
+  // ShapeGeometryn UV:t ovat muotoyksiköissä: skaalataan ne välille 0…1
+  { const uv = phoneScreen.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / SPW + 0.5, uv.getY(i) / SPH + 0.5); }
+  phoneScreen.rotation.x = -Math.PI / 2; phoneScreen.position.y = 1.24;
+  const island = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(1.7, 0.42, 0.21), 6), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+  island.rotation.x = -Math.PI / 2; island.position.set(0, 1.245, -PH / 2 + 0.75);
+  phone.add(phoneGlass, phoneScreen, island);
+  phone.position.set(LW / 2 + 3.2, 0, 7);
+  phone.rotation.y = 0.35;
+  laptop.add(phone);
   for (const o of [base, lid, pad, space, well]) meshes.push({ mesh: o, edges: (() => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), lineMat); e.visible = false; o.add(e); return e; })() });
 
   /* ---------- 4. Kamerakäsikirjoitus: yksi vihje jokaista osiota kohti ---------- */
@@ -588,7 +699,8 @@ function start(renderer) {
   // Pidä pohjassa: kone kiihtyy ja kupariratas alkaa hehkua
   const powerBtn = document.getElementById('power');
   const ring = powerBtn.querySelector('.ring');
-  let holding = false, power = 0;
+  let holding = false, power = 0, boost = 0;
+  addEventListener('ww:boost', (e) => { boost = Math.min(1, Math.max(boost, e.detail || 0.3)); });
   const down = (e) => { holding = true; if (e.pointerId !== undefined) powerBtn.setPointerCapture(e.pointerId); };
   const up = () => { holding = false; };
   powerBtn.addEventListener('pointerdown', down);
@@ -689,6 +801,8 @@ function start(renderer) {
 
     // Teho: nousee pohjassa pidettäessä, laskee hitaasti
     power = Math.min(1, Math.max(0, power + (holding ? dt * 0.7 : -dt * 0.45)));
+    // Sivun muut osat voivat antaa koneelle vauhtia (ww:boost, ks. fx.js): hintakortit ja viestilomake
+    if (boost > 0) { power = Math.max(power, boost); boost = Math.max(0, boost - dt * 0.6); }
     ring.style.strokeDashoffset = String(119.4 * (1 - power));
     const isFull = power > 0.98;
     if (isFull !== powerBtn.classList.contains('full')) {
@@ -743,6 +857,7 @@ function start(renderer) {
     // Herääminen: näyttökuvan kirkkaus 0 → 1 (materiaalin väri, ei uutta piirtoa)
     screen.material.color.setScalar(0.04 + 0.9 * wake);
     toastMesh.material.opacity = toast;
+    phoneScreen.material.opacity = toast; // asiakkaan vahvistus syttyy samalla hetkellä
     toastMesh.position.z = toastZ + (1 - toast) * SH * 0.05;
     if (laptop.visible && Math.abs(power - (screen.userData.p ?? -1)) > 0.02) {
       screen.userData.p = power; drawScreen(power); screenTex.needsUpdate = true;

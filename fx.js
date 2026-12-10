@@ -147,3 +147,60 @@
   const fig = document.querySelector('.kfig');
   if (fig) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { fig.classList.add('in'); io.disconnect(); } }, { threshold: 0.6 }).observe(fig);
 }
+
+// Työmme-kortit: vie hiiri kortin päälle, niin koko sivusto vierii ikkunassa ylhäältä alas
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (const view of document.querySelectorAll('.sc-view[data-full]')) {
+    const link = view.closest('a');
+    let full = null;
+    const go = () => {
+      if (!full) {
+        full = new Image();
+        full.className = 'sc-full';
+        full.alt = '';
+        full.decoding = 'async';
+        full.src = view.dataset.full;
+        view.appendChild(full);
+        full.addEventListener('load', () => { view.classList.add('ready'); if (link.matches(':hover, :focus-visible')) go(); }, { once: true });
+        return;
+      }
+      if (!full.complete) return;
+      const dist = full.offsetHeight - view.offsetHeight;
+      view.style.setProperty('--dur', Math.max(3, dist / 220).toFixed(1) + 's'); // tasainen nopeus
+      full.style.transform = `translateY(${-dist}px)`;
+    };
+    const back = () => {
+      if (!full) return;
+      view.style.setProperty('--dur', '.9s');
+      full.style.transform = 'translateY(0)';
+    };
+    link.addEventListener('pointerenter', go);
+    link.addEventListener('pointerleave', back);
+    link.addEventListener('focus', go);
+    link.addEventListener('blur', back);
+  }
+}
+
+/* Hintakortit ja lomake antavat koneelle vauhtia (ww:boost, kuunnellaan app.js:ssä).
+   "Pyydä tarjous" täyttää lomakkeen aiheen valitulla paketilla. */
+{
+  const boost = (v) => dispatchEvent(new CustomEvent('ww:boost', { detail: v }));
+  document.querySelectorAll('.prices li').forEach((li) => {
+    li.addEventListener('pointerenter', () => boost(li.classList.contains('featured') ? 0.6 : 0.4));
+  });
+  document.querySelectorAll('.prices .pick').forEach((a) => {
+    a.addEventListener('click', () => {
+      const f = document.querySelector('.mailform [name="aihe"]');
+      if (!f) return;
+      f.value = a.dataset.subject;
+      boost(0.8);
+      // Kohdistus vasta vierityksen jälkeen, ettei selain hyppää kesken
+      setTimeout(() => document.querySelector('.mailform [name="nimi"]')?.focus({ preventScroll: true }), 700);
+    });
+  });
+  const form = document.querySelector('.mailform');
+  if (form) {
+    form.addEventListener('input', () => boost(0.35));
+    form.addEventListener('submit', () => boost(1));
+  }
+}
