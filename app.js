@@ -28,7 +28,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const open = tools.hidden;
     tools.hidden = !open;
     play.setAttribute('aria-expanded', String(open));
-    play.textContent = open ? (EN ? 'Close' : 'Sulje') : (EN ? 'Try the 3D page' : 'Kokeile 3D-sivua');
+    play.textContent = open ? (EN ? 'Close' : 'Sulje') : (EN ? 'Try the 3D machine' : 'Kokeile 3D-konetta');
   });
   // Sähköpostiosoitteen kopiointi, jos koneella ei ole sähköpostiohjelmaa
   for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
@@ -144,9 +144,9 @@ function start(renderer) {
   const mat = (color, metalness, roughness, extra = {}) =>
     new THREE.MeshPhysicalMaterial({ color, metalness, roughness, ...extra });
   const steel  = [mat(0x9aa0a6, 1, 0.42), mat(0xd2d6da, 1, 0.1)];
-  const copper = [mat(0xfedf6a, 0, 0.42, { clearcoat: 0.5, clearcoatRoughness: 0.2 }), mat(0xf2cf4f, 0, 0.35)]; // keltainen #fedf6a
+  const copper = [mat(0xfedf6a, 1, 0.3), mat(0xfff0b0, 1, 0.08)]; // keltainen #fedf6a metallina
   const dark   = [mat(0xe9e9e9, 0.15, 0.35, { clearcoat: 0.7, clearcoatRoughness: 0.25 }), mat(0xbdbdc2, 1, 0.15)]; // vaalea pohjalevy: musta teksti erottuu koneen päällä
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.75 });
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x000000 });
 
   const machine = new THREE.Group();
   scene.add(machine);
@@ -154,6 +154,35 @@ function start(renderer) {
   const labelTargets = []; // { obj, text } osien nimet purkunäkymässä
   const meshes = [];     // piirustustilaa varten
 
+  // Piirustuksen apuviivat (keskiviivat, jakoympyrät, mittaviivat): näkyvät vain piirustustilassa
+  const drawingExtras = [];
+  const dashMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5 });
+  const thinMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.6 });
+  // Viiva pisteiden kautta. Katkoviiva tehdään itse pätkinä (pitkä–lyhyt kuten keskiviiva), koska
+  // kevennetyssä three.js-paketissa ei ole katkoviivamateriaalia.
+  function drawLine(parent, pts, dashed = false, loop = false) {
+    if (loop) pts = [...pts, pts[0]];
+    const seg = [];
+    if (dashed) {
+      const pattern = [2.2, 0.6, 0.4, 0.6]; // viiva, väli, piste, väli
+      let k = 0, left = pattern[0];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1], len = a.distanceTo(b);
+        let t = 0;
+        while (t < len) {
+          const step = Math.min(left, len - t);
+          if (k % 2 === 0) seg.push(a.clone().lerp(b, t / len), a.clone().lerp(b, (t + step) / len));
+          t += step; left -= step;
+          if (left <= 1e-6) { k = (k + 1) % pattern.length; left = pattern[k]; }
+        }
+      }
+    } else for (let i = 0; i < pts.length - 1; i++) seg.push(pts[i], pts[i + 1]);
+    const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), dashed ? dashMat : thinMat);
+    parent.add(l);
+    drawingExtras.push(l);
+    return l;
+  }
+  const circlePts = (rad, y, n = 96) => Array.from({ length: n }, (_, i) => new THREE.Vector3(Math.cos((i / n) * Math.PI * 2) * rad, y, Math.sin((i / n) * Math.PI * 2) * rad));
   function addMesh(parent, geometry, materials) {
     const mesh = new THREE.Mesh(geometry, materials);
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 30), lineMat);
@@ -168,126 +197,68 @@ function start(renderer) {
     parts.push({ obj, base: obj.position.clone(), lift: new THREE.Vector3(...lift), order });
   }
 
-  // Selainikkuna: verkkosivu kerroksina. Koossa se on yksi valmis sivu; vierittäessä kerrokset nousevat
-  // irti toisistaan kuin rakennusvaiheet (purkunäkymä), ja kursori klikkailee sivua.
-  const panelGeo = (w, d, r, h, bevel = 0.12) => {
-    const g = new THREE.ExtrudeGeometry(roundedRect(w, d, Math.min(r, w / 2 - 0.01, d / 2 - 0.01)), {
-      depth: h, curveSegments: 10, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2,
+  // Ratas: hampaat ääriviivana, akselin reikä ja keventävät reiät, pursotus viistetyllä reunalla.
+  function gearGeometry(teeth, module, thickness, lighten) {
+    const r = (module * teeth) / 2, ra = r + module, rf = r - 1.25 * module, p = (Math.PI * 2) / teeth;
+    const s = new THREE.Shape();
+    for (let i = 0; i < teeth; i++) {
+      const t = i * p;
+      [[rf, t - 0.5 * p], [rf, t - 0.27 * p], [ra, t - 0.12 * p], [ra, t + 0.12 * p], [rf, t + 0.27 * p]]
+        .forEach(([rr, a], j) => {
+          const x = rr * Math.cos(a), y = rr * Math.sin(a);
+          if (i === 0 && j === 0) s.moveTo(x, y); else s.lineTo(x, y);
+        });
+    }
+    s.closePath();
+    const hole = (x, y, rad) => { const h = new THREE.Path(); h.absarc(x, y, rad, 0, Math.PI * 2, true); s.holes.push(h); };
+    hole(0, 0, 1.7);
+    if (lighten) for (let k = 0; k < lighten; k++) {
+      const a = (k / lighten) * Math.PI * 2;
+      hole(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55, r * 0.17);
+    }
+    const g = new THREE.ExtrudeGeometry(s, {
+      depth: thickness, curveSegments: 28,
+      bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.16, bevelSegments: 3,
     });
-    g.rotateX(-Math.PI / 2);
-    return g;
-  };
-  const ui = {
-    white: [mat(0xffffff, 0, 0.32, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), mat(0xd9d9d9, 0, 0.35)],
-    ink:   [mat(0x111111, 0, 0.45), mat(0x333333, 0, 0.4)],
-    soft:  [mat(0xe4e4e4, 0, 0.5), mat(0xcfcfcf, 0, 0.45)],
-    yellow: copper,
-  };
-  // Lohko ryhmän sisään: (leveys, syvyys, korkeus, pyöristys, materiaali, x, z, y)
-  const blk2 = (parent, w, d, h, r, mats, x, z, y = 0) => {
-    const m = addMesh(parent, panelGeo(w, d, r, h), mats);
-    m.position.set(x, y, z);
-    return m;
-  };
-  // Kerros: oma ryhmä, joka nousee purkunäkymässä. inner liikkuu kerroksen sisällä (leijunta).
-  const layer = (y, lift, order, label) => {
-    const g = new THREE.Group();
-    g.position.y = y;
-    const inner = new THREE.Group();
-    g.add(inner);
-    addPart(g, lift, order);
-    if (label) labelTargets.push({ obj: g, text: label });
-    return inner;
-  };
-  const outlineMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28 });
-  const _blk2 = blk2;
-  const blkO = (parent, w, d, h, r, mats, x, z, y = 0) => {
-    const m = _blk2(parent, w, d, h, r, mats, x, z, y);
-    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 35), outlineMat));
-    return m;
-  };
-  const WW = 46, WD = 32;            // ikkunan koko
-  const Y0 = -0.35;                  // pohjalevyn yläpinta
-
-  // 1. Ikkuna: valkoinen pohjalevy
-  const frameL = layer(-1.8, [0, -10, 0], 0.1, EN ? '1. Conversation' : '1. Keskustelu');
-  blkO(frameL, WW, WD, 1.2, 2.2, ui.white, 0, 0);
-
-  // 4. Otsikkopalkki: liikennevalot ja osoiterivi
-  const barL = layer(Y0, [0, 9, -5], 0.35, EN ? '4. Launch and care' : '4. Julkaisu ja ylläpito');
-  blkO(barL, WW - 1.2, 3.4, 0.12, 1.2, ui.soft, 0, -WD / 2 + 2.3);
-  [[ui.ink, -20], [ui.soft, -18.4], [ui.yellow, -16.8]].forEach(([m, x]) => {
-    const d = addMesh(barL, new THREE.CylinderGeometry(0.55, 0.55, 0.3, 24), m);
-    d.position.set(x, 0.35, -WD / 2 + 2.3);
-  });
-  blkO(barL, 20, 1.6, 0.12, 0.8, ui.white, 2, -WD / 2 + 2.3, 0.25);
-  blkO(barL, 7, 0.4, 0.05, 0.2, ui.soft, -1.5, -WD / 2 + 2.3, 0.42);
-
-  // Navigaatio: logo ja valikko
-  const navL = layer(Y0, [0, 14, -3], 0.45);
-  blkO(navL, 6, 1.2, 0.2, 0.3, ui.ink, -17.5, -10.4);
-  blkO(navL, 1.2, 1.2, 0.2, 0.3, ui.yellow, -13.6, -10.4);
-  [6, 10.5, 15, 19].forEach((x) => blkO(navL, 3.2, 0.7, 0.12, 0.35, ui.soft, x, -10.4));
-
-  // 2. Keltainen hero ja sen otsikko ja painike
-  const heroL = layer(Y0, [0, 20, 0], 0.6, EN ? '2. Plan' : '2. Suunnitelma');
-  blkO(heroL, WW - 4, 11, 0.5, 1.4, ui.yellow, 0, -2.6);
-  const textL = layer(Y0 + 0.7, [0, 26, 0], 0.72);
-  blkO(textL, 24, 1.8, 0.25, 0.4, ui.ink, -6.5, -5.5);
-  blkO(textL, 17, 1.8, 0.25, 0.4, ui.ink, -10, -2.9);
-  blkO(textL, 20, 0.6, 0.12, 0.3, ui.white, -8.5, -0.5);
-  const cta = blkO(textL, 8, 2.2, 0.35, 1.1, ui.ink, -14.5, 1.8);
-
-  // 3. Kortit: kolme palvelukorttia kuvineen
-  const cardsL = layer(Y0, [0, 32, 3], 0.85, EN ? '3. Build' : '3. Rakennus');
-  const cards = [-14, 0, 14].map((x) => {
-    const c = new THREE.Group();
-    c.position.set(x, 0, 9.6);
-    cardsL.add(c);
-    blkO(c, 12.4, 9, 0.5, 1, ui.white, 0, 0);
-    blkO(c, 10.8, 4.2, 0.1, 0.6, ui.soft, 0, -1.6, 0.6);
-    blkO(c, 8, 0.7, 0.08, 0.3, ui.ink, -1.4, 2, 0.6);
-    blkO(c, 10.8, 0.5, 0.06, 0.25, ui.soft, 0, 3.3, 0.6);
-    return c;
-  });
-
-  // Kursori: musta nuoli valkoisella reunalla. Liikkuu painikkeelta kortille ja osoiteriville ja klikkaa.
-  const cursorL = layer(Y0 + 3, [3, 39, 5], 1);
-  const arrow = new THREE.Shape();
-  [[0, 0], [0, -4.4], [1.15, -3.25], [2, -5.2], [2.85, -4.8], [2.0, -2.95], [3.5, -2.95]].forEach(([x, y], i) => (i ? arrow.lineTo(x, y) : arrow.moveTo(x, y)));
-  arrow.closePath();
-  const arrowGeo = new THREE.ExtrudeGeometry(arrow, { depth: 0.35, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.22, bevelSegments: 2 });
-  arrowGeo.rotateX(-Math.PI / 2);
-  const cursor = addMesh(cursorL, arrowGeo, [ui.ink[0], ui.white[0]]);
-  const stops = [
-    new THREE.Vector3(-13, 0, 2.2),    // painike
-    new THREE.Vector3(1, 0, 9),        // keskimmäinen kortti
-    new THREE.Vector3(15, 0, 8.4),     // oikea kortti
-    new THREE.Vector3(4, 0, -WD / 2 + 2.6), // osoiterivi
-  ];
-  const tip = new THREE.Vector3();
-  let lastStop = -1;
-  function animateUI(t, e) {
-    // Kursori: 2,2 s per kohde, josta 1,4 s liikettä ja loput klikkaus
-    const seg = t / 2.2, i = Math.floor(seg) % stops.length, f = seg - Math.floor(seg);
-    const a = stops[i], b = stops[(i + 1) % stops.length];
-    let m = Math.min(1, f / 0.64); m = m * m * (3 - 2 * m);
-    tip.lerpVectors(a, b, m);
-    const click = f > 0.7 && f < 0.9 ? Math.sin(((f - 0.7) / 0.2) * Math.PI) : 0;
-    cursor.position.set(tip.x, -click * 1.6 + Math.sin(t * 2) * 0.12, tip.z);
-    // Painike ja kortit reagoivat, kun kursori klikkaa niitä
-    const target = (i + 1) % stops.length;
-    cta.position.y = target === 0 ? -click * 0.25 : 0;
-    cards.forEach((c, k) => {
-      const hit = (target === 1 && k === 1) || (target === 2 && k === 2) ? click : 0;
-      c.position.y = Math.sin(t * 1.4 + k * 1.3) * 0.18 * (1 - e) + hit * 0.6;
-    });
-    // Klikkauksen kohdasta lähtee keltaisia kipinöitä
-    contact.set(cursorL.parent.position.x + tip.x, cursorL.parent.position.y - 1.2, cursorL.parent.position.z + tip.z);
-    if (click > 0.9 && lastStop !== Math.floor(seg)) { lastStop = Math.floor(seg); sparkBurst = 14; }
+    g.rotateX(-Math.PI / 2); // makaamaan: pursotus ylöspäin
+    return { geometry: g, radius: r };
   }
 
-  // Kipinät klikkauksista (vain tehokkaalla laitteella)
+  // Rataskoneisto: kolme toisiinsa tarttuvaa ratasta.
+  const M = 1;
+  const gearDefs = [
+    { teeth: 30, lighten: 6, mats: steel,  y: 0.6 },
+    { teeth: 18, lighten: 5, mats: copper, y: 0.6 },
+    { teeth: 12, lighten: 0, mats: steel,  y: 0.6 },
+  ];
+  const theta1 = -0.55, theta2 = 0.95; // ratasparien välinen suunta
+  const rA = (M * 30) / 2, rB = (M * 18) / 2, rC = (M * 12) / 2;
+  const centers = [
+    new THREE.Vector2(0, 0),
+    new THREE.Vector2(Math.cos(theta1) * (rA + rB), Math.sin(theta1) * (rA + rB)),
+  ];
+  centers.push(centers[1].clone().add(new THREE.Vector2(Math.cos(theta2) * (rB + rC), Math.sin(theta2) * (rB + rC))));
+  const mid = new THREE.Vector2();
+  centers.forEach((c) => mid.add(c));
+  mid.divideScalar(3);
+  centers.forEach((c) => c.sub(mid));
+
+  const gears = gearDefs.map((d, i) => {
+    const { geometry } = gearGeometry(d.teeth, M, 3, d.lighten);
+    const pivot = new THREE.Group();
+    pivot.position.set(centers[i].x, d.y, -centers[i].y);
+    const mesh = addMesh(pivot, geometry, d.mats);
+    const pr = (M * d.teeth) / 2, ext = pr + 3;
+    drawLine(pivot, circlePts(pr, 3.45), true, true);
+    drawLine(pivot, [new THREE.Vector3(-ext, 3.45, 0), new THREE.Vector3(ext, 3.45, 0)], true);
+    drawLine(pivot, [new THREE.Vector3(0, 3.45, -ext), new THREE.Vector3(0, 3.45, ext)], true);
+    addPart(pivot, [centers[i].x * 0.25, 9 + i * 5, -centers[i].y * 0.25], 0.55 + i * 0.12);
+    // Purkunäkymän osat nimetään työvaiheiden mukaan (Työtapa-osio)
+    if (i < 2) labelTargets.push({ obj: pivot, text: i === 0 ? (EN ? '2. Plan' : '2. Suunnitelma') : (EN ? '3. Build' : '3. Rakennus') });
+    return { mesh, teeth: d.teeth, pivot };
+  });
+
+  // Kipinät: ratasparin kohtaamiskohdasta lentää kuparisia kipinöitä (vain tehokkaalla laitteella)
   const SPARKS = 60;
   const sparkGeo = new THREE.BufferGeometry();
   const sparkPos = new Float32Array(SPARKS * 3);
@@ -297,17 +268,16 @@ function start(renderer) {
   const sparkMat = new THREE.PointsMaterial({ color: 0xe0b400, size: 0.35, transparent: true, opacity: 0.9, blending: THREE.NormalBlending, depthWrite: false });
   const sparks = new THREE.Points(sparkGeo, sparkMat);
   sparks.frustumCulled = false;
-  const contact = new THREE.Vector3();
-  let sparkBurst = 0;
-  machine.add(sparks);
+  const contact = new THREE.Vector3(Math.cos(theta1) * rA, 3.1, -Math.sin(theta1) * rA);
+  gears[0].pivot.add(sparks);
   let sparkAcc = 0;
   function updateSparks(dt, rate) {
-    sparkAcc += dt * rate + sparkBurst; sparkBurst = 0;
+    sparkAcc += dt * rate;
     for (let i = 0; i < SPARKS; i++) {
       if (sparkLife[i] <= 0 && sparkAcc >= 1) {
-        sparkAcc -= 1; sparkLife[i] = 0.4 + Math.random() * 0.4;
+        sparkAcc -= 1; sparkLife[i] = 0.5 + Math.random() * 0.5;
         sparkPos.set([contact.x, contact.y, contact.z], i * 3);
-        sparkVel.set([(Math.random() - 0.5) * 7, 2 + Math.random() * 5, (Math.random() - 0.5) * 7], i * 3);
+        sparkVel.set([(Math.random() - 0.5) * 6, 2 + Math.random() * 5, (Math.random() - 0.5) * 6], i * 3);
       }
       if (sparkLife[i] > 0) {
         sparkLife[i] -= dt;
@@ -316,10 +286,73 @@ function start(renderer) {
         if (sparkLife[i] <= 0) sparkPos.set([0, -999, 0], i * 3);
       }
     }
-    sparkAcc = Math.min(sparkAcc, 20);
     sparkGeo.attributes.position.needsUpdate = true;
   }
   for (let i = 0; i < SPARKS; i++) sparkPos.set([0, -999, 0], i * 3);
+
+  // Pohjalevy: pyöristetty suorakulmio
+  {
+    const box = new THREE.Box2();
+    centers.forEach((c, i) => box.expandByPoint(c.clone().addScalar((gearDefs[i].teeth / 2 + 3))).expandByPoint(c.clone().addScalar(-(gearDefs[i].teeth / 2 + 3))));
+    const w = box.max.x - box.min.x, h = box.max.y - box.min.y, rad = 4;
+    const s = new THREE.Shape();
+    const x0 = box.min.x, y0 = box.min.y;
+    s.moveTo(x0 + rad, y0);
+    s.lineTo(x0 + w - rad, y0); s.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + rad);
+    s.lineTo(x0 + w, y0 + h - rad); s.quadraticCurveTo(x0 + w, y0 + h, x0 + w - rad, y0 + h);
+    s.lineTo(x0 + rad, y0 + h); s.quadraticCurveTo(x0, y0 + h, x0, y0 + h - rad);
+    s.lineTo(x0, y0 + rad); s.quadraticCurveTo(x0, y0, x0 + rad, y0);
+    const g = new THREE.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2, bevelSegments: 3, curveSegments: 12 });
+    g.rotateX(-Math.PI / 2);
+    const plate = new THREE.Group();
+    plate.position.y = -1.8;
+    addMesh(plate, g, dark);
+    addPart(plate, [0, -10, 0], 0.1);
+    labelTargets.push({ obj: plate, text: EN ? '1. Conversation' : '1. Keskustelu' });
+    {
+      const V = (x, y, z) => new THREE.Vector3(x, y, z);
+      const yy = 1.8, off = 3.2, a = 1.1;            // levyn yläpinnan korkeus ryhmässä, etäisyys reunasta, nuolen koko
+      const zF = -y0 + off, xR = x0 + w + off;       // etureuna (z = −y) ja oikea reuna
+      // Leveys: apuviivat reunoista ja mittaviiva nuolineen
+      drawLine(plate, [V(x0, yy, -y0 + 0.6), V(x0, yy, zF + 1)]);
+      drawLine(plate, [V(x0 + w, yy, -y0 + 0.6), V(x0 + w, yy, zF + 1)]);
+      drawLine(plate, [V(x0, yy, zF), V(x0 + w, yy, zF)]);
+      drawLine(plate, [V(x0 + a, yy, zF - a * 0.4), V(x0, yy, zF), V(x0 + a, yy, zF + a * 0.4)]);
+      drawLine(plate, [V(x0 + w - a, yy, zF - a * 0.4), V(x0 + w, yy, zF), V(x0 + w - a, yy, zF + a * 0.4)]);
+      // Syvyys
+      drawLine(plate, [V(x0 + w + 0.6, yy, -y0), V(xR + 1, yy, -y0)]);
+      drawLine(plate, [V(x0 + w + 0.6, yy, -(y0 + h)), V(xR + 1, yy, -(y0 + h))]);
+      drawLine(plate, [V(xR, yy, -y0), V(xR, yy, -(y0 + h))]);
+      drawLine(plate, [V(xR - a * 0.4, yy, -y0 - a), V(xR, yy, -y0), V(xR + a * 0.4, yy, -y0 - a)]);
+      drawLine(plate, [V(xR - a * 0.4, yy, -(y0 + h) + a), V(xR, yy, -(y0 + h)), V(xR + a * 0.4, yy, -(y0 + h) + a)]);
+    }
+
+    // Kulmapultit
+    const boltGeo = new THREE.CylinderGeometry(1.3, 1.3, 1, 6);
+    [[x0 + 2.6, y0 + 2.6], [x0 + w - 2.6, y0 + 2.6], [x0 + 2.6, y0 + h - 2.6], [x0 + w - 2.6, y0 + h - 2.6]].forEach(([bx, by], k) => {
+      const b = new THREE.Group();
+      b.position.set(bx, 0.3, -by);
+      addMesh(b, boltGeo, steel);
+      addPart(b, [bx * 0.15, 22 + k, -by * 0.15], 0.95);
+    });
+  }
+
+  // Akselit ja mutterit
+  const axleGeo = new THREE.CylinderGeometry(1.6, 1.6, 7, 32);
+  const nutGeo = new THREE.CylinderGeometry(2.5, 2.5, 1.6, 6);
+  centers.forEach((c, i) => {
+    const axle = new THREE.Group();
+    axle.position.set(c.x, 2, -c.y);
+    addMesh(axle, axleGeo, steel);
+    addPart(axle, [0, 16 + i * 2, 0], 0.75);
+    const nut = new THREE.Group();
+    nut.position.set(c.x, 4.6, -c.y);
+    addMesh(nut, nutGeo, i === 1 ? steel : copper);
+    addPart(nut, [0, 26 + i * 2, 0], 1.0);
+    if (i === 2) labelTargets.push({ obj: nut, text: EN ? '4. Launch and care' : '4. Julkaisu ja ylläpito' });
+  });
+
+  const machineMeshes = meshes.slice(); // läppäri ei kuulu piirustukseen
 
   /* ---------- 3b. Kannettava tietokone (Kalentio-kohta) ---------- */
   // Mitat noin 32 × 22 yksikköä. Kansi aukeaa saranan ympäri vierityksen mukaan.
@@ -736,6 +769,9 @@ function start(renderer) {
     return out;
   }
   const cur = { ...cues[0], up: 0, laptop: 0 };
+  const logoBand = document.querySelector('.logos');
+  let logoAway = 0;
+  const bandV = new THREE.Vector3();
   let openedAt = null; // milloin läppärin kansi aukesi (näytön herääminen ja ilmoitus)
 
   /* ---------- Vuorovaikutus ---------- */
@@ -760,17 +796,25 @@ function start(renderer) {
   powerBtn.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // Piirustustila: pinnat pois, pelkät reunaviivat näkyviin
-  const hiddenMat = new THREE.MeshBasicMaterial({ visible: false }); // piirustustilan yhteinen näkymätön materiaali
+  // Kone on oletuksena teknisenä piirustuksena: paperinvalkoiset pinnat peittävät taakse jäävät viivat,
+  // näkyvät reunat mustalla ja apuviivat katkoviivoina. Painike näyttää valmiin metallisen koneen.
+  const paperMat = new THREE.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  for (const m of meshes) m.mesh.userData.mats = m.mesh.material;
+  const setDrawing = (on) => {
+    for (const { mesh, edges } of machineMeshes) {
+      edges.visible = on;
+      mesh.material = on ? paperMat : mesh.userData.mats;
+    }
+    for (const l of drawingExtras) l.visible = on;
+    sparkMat.color.set(on ? 0x000000 : 0xe0b400);
+  };
+  setDrawing(true);
   const bpBtn = document.getElementById('blueprint');
   bpBtn.addEventListener('click', () => {
-    const on = bpBtn.getAttribute('aria-pressed') !== 'true';
-    bpBtn.setAttribute('aria-pressed', String(on));
-    for (const { mesh, edges } of meshes) {
-      edges.visible = on;
-      mesh.material = on ? hiddenMat : mesh.userData.mats;
-    }
+    const solid = bpBtn.getAttribute('aria-pressed') !== 'true';
+    bpBtn.setAttribute('aria-pressed', String(solid));
+    setDrawing(!solid);
   });
-  for (const m of meshes) m.mesh.userData.mats = m.mesh.material;
 
   /* ---------- Koko ja laatu ---------- */
   function resize() {
@@ -838,6 +882,8 @@ function start(renderer) {
   const v = new THREE.Vector3();
   const target = new THREE.Vector3();
   const copperFace = copper[0];
+  const meshRot = (rotDriver, zDriver, zDriven, theta) =>
+    theta + Math.PI - (Math.PI - (theta - rotDriver) * zDriver) / zDriven;
 
   // Ratasparin kulma, jolla hampaat osuvat toistensa väleihin
 
@@ -869,7 +915,7 @@ function start(renderer) {
       powerBtn.classList.toggle('full', isFull);
       powerBtn.querySelector('.hold-label').textContent = isFull ? (EN ? 'Full speed' : 'Täysillä') : (EN ? 'Hold down' : 'Pidä pohjassa');
     }
-    copperFace.emissive.setRGB(1, 0.8, 0.2).multiplyScalar(power * power * 0.3);
+    copperFace.emissive.setRGB(0.9, 0.3, 0.08).multiplyScalar(power * power * 0.35);
 
     // Kamera kohti nykyistä vihjettä
     const tc = targetCue();
@@ -878,7 +924,12 @@ function start(renderer) {
 
     const timeScale = (reduceMotion ? 0.6 : 1) * cur.spin * (1 + power * 7);
     time += dt * timeScale;
-    animateUI(time, cur.explode);
+    rotA += dt * 0.55 * timeScale;
+    const rotB = meshRot(rotA, 30, 18, theta1);
+    const rotC = meshRot(rotB, 18, 12, theta2);
+    gears[0].mesh.rotation.y = rotA;
+    gears[1].mesh.rotation.y = rotB;
+    gears[2].mesh.rotation.y = rotC;
 
     // Purkunäkymä: ylimmät osat lähtevät ensin ja palaavat viimeisinä
     const e = cur.explode;
@@ -892,7 +943,18 @@ function start(renderer) {
 
     // Vaihto rataskoneesta läppäriin peräkkäin, ei päällekkäin: kone kutistuu pois (L 0–0,4), läppäri kasvaa (0,45–0,85), kansi aukeaa (0,6–1)
     const L = cur.laptop;
-    const mScale = Math.max(0.001, 1 - smooth(Math.min(1, L / 0.4)));
+    // Logokaruselli: kone väistää kutistumalla, kun logorivi kulkee näytön keskiosan yli
+    let away = 0;
+    if (logoBand) {
+      const r = logoBand.getBoundingClientRect();
+      const b = (r.top + r.height / 2) / innerHeight;
+      machine.getWorldPosition(bandV).project(camera);
+      const wy = Number.isFinite(bandV.y) ? 0.5 - bandV.y * 0.5 : 0.5; // koneen keskikohta näytöllä (0 ylä, 1 ala); ensimmäisellä ruudulla kamera ei ole vielä paikallaan
+      away = smooth(Math.min(1, Math.max(0, 1 - Math.abs(b - wy) / 0.42)));
+    }
+    logoAway += (away - logoAway) * ease;
+    if (!Number.isFinite(logoAway)) logoAway = 0;
+    const mScale = Math.max(0.001, (1 - smooth(Math.min(1, L / 0.4))) * (1 - logoAway));
     machine.scale.setScalar(mScale);
     machine.visible = mScale > 0.01;
     const lScale = smooth(Math.min(1, Math.max(0, (L - 0.45) / 0.4))); // alkaa vasta, kun kone on kokonaan poissa
@@ -921,7 +983,7 @@ function start(renderer) {
     machine.rotation.y = pointerSmooth.x * 0.25;
     const lowPower = document.documentElement.classList.contains('low-power');
     sparks.visible = !reduceMotion && !lowPower;
-    if (sparks.visible) updateSparks(dt, power * 30 * (1 - cur.explode));
+    if (sparks.visible) updateSparks(dt, (2 + power * 40) * cur.spin * (1 - cur.explode));
 
     // Kamera: kehystetään koon mukaan, joten sama vihje toimii puhelimella ja näytöllä
     const vfov = THREE.MathUtils.degToRad(camera.fov);
