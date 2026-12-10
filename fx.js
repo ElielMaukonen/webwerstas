@@ -46,23 +46,57 @@
         document.documentElement.classList.add('has-drag');
         const grip = form.querySelector('.mf-grip');
         grip.title = 'Raahaa siirtääksesi, tuplaklikkaa palauttaaksesi';
-        let sx = 0, sy = 0, ox = 0, oy = 0, dx = 0, dy = 0, r0 = null;
+        let sx = 0, sy = 0, ox = 0, oy = 0, dx = 0, dy = 0, r0 = null, raf = 0;
+        let vx = 0, vy = 0, lt = 0, lx = 0, ly = 0;
+        const set = () => { form.style.transform = `translate(${dx}px, ${dy}px)`; };
+        // Reunoilla vastus kasvaa vähitellen (rubber band), ei kovaa pysähdystä
+        const band = (o, d) => (o * d * 0.55) / (d + 0.55 * Math.abs(o));
+        const soft = (v, lo, hi, d) => v < lo ? lo - band(lo - v, d) : v > hi ? hi + band(v - hi, d) : v;
+        const bounds = () => [ox - r0.left, ox + innerWidth - r0.right, oy - r0.top + 70, oy + innerHeight - r0.top - 60];
+        // Kriittisesti vaimennettu jousi (ei ylitystä), alkaa nykyisestä paikasta ja nopeudesta
+        const springTo = (tx, ty) => {
+          cancelAnimationFrame(raf);
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dx = tx; dy = ty; vx = vy = 0; set(); return; }
+          const w = (2 * Math.PI) / 0.4; let prev = performance.now();
+          const step = (now) => {
+            const t = Math.min((now - prev) / 1000, 0.032); prev = now;
+            vx += (-w * w * (dx - tx) - 2 * w * vx) * t; vy += (-w * w * (dy - ty) - 2 * w * vy) * t;
+            dx += vx * t; dy += vy * t; set();
+            if (Math.hypot(dx - tx, dy - ty) > 0.3 || Math.hypot(vx, vy) > 5) raf = requestAnimationFrame(step);
+            else { dx = tx; dy = ty; vx = vy = 0; set(); }
+          };
+          raf = requestAnimationFrame(step);
+        };
         grip.addEventListener('pointerdown', (e) => {
+          cancelAnimationFrame(raf);
           sx = e.clientX; sy = e.clientY; ox = dx; oy = dy; r0 = form.getBoundingClientRect();
+          lt = e.timeStamp; lx = e.clientX; ly = e.clientY; vx = vy = 0;
           grip.setPointerCapture(e.pointerId); form.classList.add('dragging');
         });
         grip.addEventListener('pointermove', (e) => {
           if (!form.classList.contains('dragging')) return;
-          const nx = ox + e.clientX - sx, ny = oy + e.clientY - sy;
-          // pidetään ikkuna näkyvissä
-          dx = Math.min(Math.max(nx, ox - r0.left), ox + innerWidth - r0.right);
-          dy = Math.min(Math.max(ny, oy - r0.top + 70), oy + innerHeight - r0.top - 60);
-          form.style.transform = `translate(${dx}px, ${dy}px)`;
+          const dt = Math.max(e.timeStamp - lt, 1) / 1000;
+          vx = (e.clientX - lx) / dt; vy = (e.clientY - ly) / dt; lt = e.timeStamp; lx = e.clientX; ly = e.clientY;
+          const [x0, x1, y0, y1] = bounds();
+          dx = soft(ox + e.clientX - sx, x0, x1, innerWidth);
+          dy = soft(oy + e.clientY - sy, y0, y1, innerHeight);
+          set();
         });
-        const end = () => form.classList.remove('dragging');
+        const end = () => {
+          if (!form.classList.contains('dragging')) return;
+          form.classList.remove('dragging');
+          const [x0, x1, y0, y1] = bounds();
+          springTo(Math.min(Math.max(dx, x0), x1), Math.min(Math.max(dy, y0), y1));
+        };
         grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
-        grip.addEventListener('dblclick', () => { dx = dy = 0; form.style.transform = ''; });
+        grip.addEventListener('dblclick', () => { vx = vy = 0; springTo(0, 0); });
       }
     }
   });
 })();
+
+// Piilota 3D-napit, kun viestilomake on näkyvissä, ettei nappi peitä kenttiä
+{
+  const dock = document.querySelector('.dock'), mf = document.querySelector('.mailform');
+  if (dock && mf) new IntersectionObserver(([e]) => dock.classList.toggle('away', e.isIntersecting)).observe(mf);
+}
