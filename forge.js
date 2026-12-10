@@ -158,8 +158,15 @@
     }
 
     // Kuinka valmis sivu on: vierityksen mukaan 0…7 osaa
+    let loopStart = performance.now();
     const target = () => {
-      if (mobile()) return 7;
+      if (mobile()) {
+        // Puhelimella seppä näkyy vain alussa: sivu rakentuu ajan kanssa (n. 1,6 s per osa), on hetken valmiina ja alkaa alusta
+        if (reduce) return 4;
+        const t = (performance.now() - loopStart) / 1000;
+        if (t > 17) { loopStart = performance.now(); return 0; }
+        return Math.min(7, Math.floor(t / 1.6));
+      }
       const max = document.documentElement.scrollHeight - innerHeight;
       const p = max > 0 ? scrollY / max : 0;
       return Math.min(7, Math.floor(p * 8.2));

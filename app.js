@@ -108,7 +108,9 @@ if (document.readyState === 'complete') later(); else addEventListener('load', l
 
 function start(renderer) {
   const isPhone = matchMedia('(max-width: 800px)').matches;
-  let pixelRatio = Math.min(devicePixelRatio || 1, isPhone ? 1.5 : 2);
+  const maxRatio = Math.min(devicePixelRatio || 1, isPhone ? 2 : 2);
+  let pixelRatio = maxRatio;
+  let drewLast = true, sinceStart = 0, slow = 0;
   renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0xffffff, 1); // sivun valkoinen tausta
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1006,29 +1008,32 @@ function start(renderer) {
     // Kursori kääntää studiota: heijastukset liikkuvat metallin pinnalla
     scene.environmentRotation.set(pointerSmooth.y * 0.45, -pointerSmooth.x * 0.8 + time * 0.05, 0);
 
-    renderer.render(scene, camera);
     drawLabels(phone);
+    // 3D:ssä on enää Kalention läppäri: kun se ei näy, ei piirretä mitään eikä mitata nopeutta
+    if (!laptop.visible) {
+      if (drewLast) { renderer.clear(); drewLast = false; }
+      frames = 0; fpsTimer = 0;
+      return;
+    }
+    drewLast = true;
+    renderer.render(scene, camera);
 
-    // Mukautuva laatu: jos kuvia tulee alle 40/s, pienennetään tarkkuutta
-    frames++; fpsTimer += dt;
-    if (fpsTimer > 2) {
+    // Mukautuva laatu: tarkkuutta pienennetään vain, jos laite oikeasti hidastelee, ja nostetaan takaisin,
+    // kun kuvia tulee taas sujuvasti. Ensimmäiset sekunnit (varjostimien käännös) jätetään huomiotta.
+    frames++; fpsTimer += dt; sinceStart += dt;
+    if (fpsTimer > 2 && sinceStart > 4) {
       const fps = frames / fpsTimer;
-      if (fps < 40 && pixelRatio > 1) {
-        pixelRatio = Math.max(1, pixelRatio - 0.5);
-        renderer.setPixelRatio(pixelRatio);
-        resize();
-      } else if (fps < 40 && fps >= 24 && pixelRatio > 0.8) {
-        // Väliporras: noin 30 ruutua sekunnissa → hieman pienempi tarkkuus, rae-efekti säilyy
-        pixelRatio = 0.8;
-        renderer.setPixelRatio(pixelRatio);
-        resize();
-      } else if (fps < 24 && pixelRatio > 0.6) {
-        // Hidas laite: kevyempi tila (pienempi tarkkuus, ei rae-efektiä)
-        pixelRatio = 0.6;
-        renderer.setPixelRatio(pixelRatio);
-        document.documentElement.classList.add('low-power');
-        resize();
-      }
+      const floor = isPhone ? 1 : 1.25;
+      if (fps < 24 && pixelRatio > 0.75) {
+        slow++;
+        if (slow >= 2) { pixelRatio = Math.max(0.75, pixelRatio - 0.25); renderer.setPixelRatio(pixelRatio); resize(); }
+      } else if (fps < 45 && pixelRatio > floor) {
+        slow = 0;
+        pixelRatio = Math.max(floor, pixelRatio - 0.25); renderer.setPixelRatio(pixelRatio); resize();
+      } else if (fps > 57 && pixelRatio < maxRatio) {
+        slow = 0;
+        pixelRatio = Math.min(maxRatio, pixelRatio + 0.25); renderer.setPixelRatio(pixelRatio); resize();
+      } else slow = 0;
       frames = 0; fpsTimer = 0;
     }
   });
