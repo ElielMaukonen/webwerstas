@@ -217,3 +217,37 @@ p,li{text-wrap:pretty}
 .ref .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 10px;padding:0}
 .ref .tags li{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 .creed{margin:40px 0 0;max-width:62ch;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--ink);padding-left:16px;border-left:2px solid var(--accent)}
+
+/* Työtavan ydinlause */
+.verbs{font-size:clamp(20px,2vw,28px);font-weight:600;margin:14px 0 0}
+.verbs em{font-style:normal;color:var(--bg);background:var(--accent);border-radius:999px;padding:0 .45em}
+/* Saatavuus */
+.avail{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:600}
+.avail .dot{width:9px;height:9px;border-radius:50%;background:#4cc36a;box-shadow:0 0 0 4px #4cc36a33}
+/* Viestilomake */
+.mailform{margin-top:28px;border:1px solid var(--line);border-radius:12px;background:#000000cc;padding:0 18px 18px}
+.mf-head{margin:0 -18px 6px;padding:12px 18px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px;color:var(--muted)}
+.mailform label{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}
+.mailform label span{flex:0 0 120px;font-size:13px;color:var(--steel)}
+.mailform input,.mailform textarea{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;padding:4px 0;resize:vertical}
+.mailform input:focus,.mailform textarea:focus{outline:none}
+.mailform label:focus-within{border-bottom-color:var(--accent)}
+.mailform input::placeholder,.mailform textarea::placeholder{color:#a7a19499}
+.mailform .actions{margin-top:18px}
+.mf-note{margin:12px 0 0;font-size:13px;color:var(--muted)}
+button.btn{border:0;cursor:pointer;font:inherit}
+@media (max-width:800px){.mailform label{flex-direction:column;gap:2px}.mailform label span{flex:none}}
+/* Työmme: seuraavan askeleen laatat */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px}
+.tile{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px;min-height:180px;padding:22px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:4px;transition:transform .2s}
+.tile.alt{background:var(--accent)}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px)}
+.tl-k{grid-column:1/-1;align-self:start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.tl-t{font-size:clamp(24px,2.4vw,34px);font-weight:800;font-stretch:125%}
+.tile>span:last-child{font-size:28px}
+/* Kursori: valkoinen pallo, vain hiirellä */
+.cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;pointer-events:none;z-index:100;mix-blend-mode:difference;transition:width .2s,height .2s,margin .2s,opacity .2s;opacity:0}
+.cursor.on{opacity:1}
+.cursor.big{width:54px;height:54px;margin:-27px 0 0 -27px}
+.has-cursor,.has-cursor a,.has-cursor button{cursor:none}
+.has-cursor input,.has-cursor textarea{cursor:text}

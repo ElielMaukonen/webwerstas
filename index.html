@@ -9,6 +9,8 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
+<script src="cursor.js" defer></script>
+<script src="form.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#alku">Siirry sisältöön</a>
@@ -71,6 +73,7 @@
   <section id="tyotapa" class="sec bottom" data-cue="3">
     <div class="col wide">
       <h2>Työtapa: osa kerrallaan, oikeassa järjestyksessä.</h2>
+      <p class="verbs">Me <em>kuuntelemme</em>, <em>suunnittelemme</em> ja <em>rakennamme</em>.</p>
       <ol class="steps">
         <li><span class="num">1</span><h3>Keskustelu</h3><p>Selvitämme, mitä tarvitset ja mitä et.</p></li>
         <li><span class="num">2</span><h3>Suunnitelma</h3><p>Saat selkeän ehdotuksen sisällöstä, aikataulusta ja hinnasta.</p></li>
@@ -99,19 +102,24 @@
   <section id="yhteys" class="sec left-space" data-cue="4">
     <div class="col">
       <h2>Kerro, mitä aiot rakentaa.</h2>
-      <p class="lead">Lähetä muutama rivi tai soita, niin kerromme, miten voimme auttaa. Viestiin riittää:</p>
-      <ul class="features">
-        <li>mitä yrityksesi tekee ja mitä haluat rakentaa</li>
-        <li>onko sinulla jo sivut tai järjestelmä, jota korvata</li>
-        <li>toivottu aikataulu</li>
-      </ul>
+      <!-- SAATAVUUS: päivitä tämä rivi itse, kun tilanne muuttuu. -->
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Otamme uusia projekteja vastaan.</p>
+      <p class="lead">Kirjoita muutama rivi alle tai soita, niin kerromme, miten voimme auttaa.</p>
       <dl class="contact">
         <dt>Puhelin</dt><dd><a href="tel:+358401534304">040 153 4304</a></dd>
         <dt>Sähköposti</dt><dd><a href="mailto:info@webwerstas.fi">info@webwerstas.fi</a> <button type="button" class="copy" data-copy="info@webwerstas.fi">Kopioi</button><span class="copied" role="status"></span></dd>
         <dt>Sijainti</dt><dd>Helsinki</dd>
         <dt>Y-tunnus</dt><dd>3367143-3</dd>
       </dl>
-      <div class="actions"><a class="btn" href="mailto:info@webwerstas.fi?subject=Projekti%3A%20&amp;body=Yritys%3A%20%0AMit%C3%A4%20haluan%20rakentaa%3A%20%0ANykyiset%20sivut%20tai%20j%C3%A4rjestelm%C3%A4%3A%20%0AAikataulu%3A%20">Lähetä viesti</a><a class="btn ghost" href="tel:+358401534304">Soita 040 153 4304</a></div>
+      <form class="mailform" action="mailto:info@webwerstas.fi" method="post" enctype="text/plain">
+        <div class="mf-head" aria-hidden="true">Uusi viesti</div>
+        <label><span>Vastaanottaja</span><input value="info@webwerstas.fi" readonly tabindex="-1"></label>
+        <label><span>Aihe</span><input name="aihe" placeholder="Esim. nettisivut parturille" required></label>
+        <label><span>Kuka olet</span><input name="nimi" placeholder="Nimi ja yritys (tai yksityishenkilö)" required autocomplete="name"></label>
+        <label class="tall"><span>Mitä tarvitset</span><textarea name="viesti" rows="4" placeholder="Mitä haluat rakentaa, onko sinulla jo sivut ja toivottu aikataulu" required></textarea></label>
+        <div class="actions"><button class="btn" type="submit">Avaa viesti sähköpostissa</button><a class="btn ghost" href="tel:+358401534304">Soita 040 153 4304</a></div>
+        <p class="mf-note">Painike avaa viestin omassa sähköpostiohjelmassasi. Mitään ei tallenneta tälle sivulle.</p>
+      </form>
     </div>
   </section>
 
