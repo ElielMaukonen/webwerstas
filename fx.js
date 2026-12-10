@@ -11,6 +11,7 @@
       }), { threshold: 0.3 });
       heads.forEach((h) => {
         if (h.children.length) return; // ei pilkota otsikoita, joissa on muita elementtejä
+        if (h.getBoundingClientRect().top < innerHeight) return; // heti näkyvä otsikko näytetään suoraan (nopeampi LCP)
         const label = h.textContent.replace(/\u00ad/g, '');
         h.setAttribute('aria-label', label);
         h.innerHTML = label.split(' ').map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');

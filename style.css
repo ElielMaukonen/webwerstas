@@ -319,6 +319,6 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;b
 .top,main{animation:intro-rise .7s cubic-bezier(.2,.7,.2,1) .35s backwards}
 main{animation-delay:.45s}
 @keyframes intro-lift{to{transform:translateY(-101%)}}
-@keyframes intro-rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes intro-rise{from{transform:translateY(18px)}}
 @media (prefers-reduced-motion:reduce){body::after{display:none}.top,main{animation:none}}
 .dock{transition:opacity .3s}.dock.away{opacity:0;pointer-events:none}
