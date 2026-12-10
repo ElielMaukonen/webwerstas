@@ -88,11 +88,11 @@ const canvas = document.getElementById('scene');
 let renderer = null;
 // 3D käynnistetään vasta, kun sivun teksti on näkyvissä: sisältö tulee esiin nopeammin varsinkin puhelimella.
 async function boot() {
-  try { THREE = await import('./vendor/three.module.min.js'); }
+  try { THREE = await import('./vendor/three.custom.min.js'); }
   catch (e) { document.documentElement.classList.add('no-webgl'); return; }
   const phone = matchMedia('(max-width: 800px)').matches;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: !phone, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   } catch (e) {
     document.documentElement.classList.add('no-webgl');
   }
@@ -108,7 +108,7 @@ function start(renderer) {
   renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0x000000, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.55;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 1000);
@@ -129,18 +129,18 @@ function start(renderer) {
   panel(22, 14, 3.2, [-22, 20, 20]);            // pääsoftbox, vinosti ylhäältä
   panel(2.4, 34, 7, [30, 4, 12]);               // valolista: reunaviiva
   panel(2.4, 34, 4, [-30, 4, -14]);             // valolista toiselta puolelta
-  panel(16, 10, 2.2, [8, 22, -24], 0xff9a5c);   // lämmin kuparinen takavalo
+  panel(16, 10, 3.4, [8, 22, -24], 0xff9a5c);   // lämmin kuparinen takavalo
   panel(40, 6, 0.35, [0, -20, 0]);              // heikko täyte alhaalta
   panel(30, 12, 1.4, [6, 30, 26]);              // pehmeä etuvalo ylhäältä
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(studio, 0.03).texture;
-  scene.environmentIntensity = 1.5;
+  scene.environmentIntensity = 2.1;
 
   /* ---------- 3. Materiaalit: tasainen pinta + kiillotettu reuna ---------- */
   const mat = (color, metalness, roughness, extra = {}) =>
     new THREE.MeshPhysicalMaterial({ color, metalness, roughness, ...extra });
   const steel  = [mat(0x9aa0a6, 1, 0.42), mat(0xd2d6da, 1, 0.1)];
-  const copper = [mat(0xd8723a, 1, 0.36), mat(0xf2a273, 1, 0.08)];
+  const copper = [mat(0xe07a3c, 1, 0.3), mat(0xf2a273, 1, 0.08)];
   const dark   = [mat(0x18181a, 0.7, 0.5, { clearcoat: 0.7, clearcoatRoughness: 0.25 }), mat(0x55555a, 1, 0.15)];
   const lineMat = new THREE.LineBasicMaterial({ color: 0xe0702f, transparent: true, opacity: 0.85 });
 
@@ -441,7 +441,7 @@ function start(renderer) {
 
   // Näytön kuva piirretään koodilla: kalenterinäkymä, joka muistuttaa ajanvarausta
   const screenCanvas = document.createElement('canvas');
-  screenCanvas.width = 1536; screenCanvas.height = 960;
+  screenCanvas.width = 2048; screenCanvas.height = 1280;
   const g2 = screenCanvas.getContext('2d');
   // Oikea kuvakaappaus Kalention hallintanäkymästä (demotili); piirretty kalenteri on varalla, kunnes kuva latautuu
   const shot = new Image();
@@ -449,11 +449,11 @@ function start(renderer) {
   shot.src = new URL('assets/kalentio-hallinta.jpg', import.meta.url).href;
   function drawScreen(glow) {
     if (shot.complete && shot.naturalWidth) {
-      g2.drawImage(shot, 0, 0, 1536, 960);
-      if (glow > 0) { g2.fillStyle = `rgba(224,112,47,${glow * 0.08})`; g2.fillRect(0, 0, 1536, 960); }
+      g2.drawImage(shot, 0, 0, 2048, 1280);
+      if (glow > 0) { g2.fillStyle = `rgba(224,112,47,${glow * 0.08})`; g2.fillRect(0, 0, 2048, 1280); }
       return;
     }
-    g2.setTransform(1.5, 0, 0, 1.5, 0, 0);
+    g2.setTransform(2, 0, 0, 2, 0, 0);
     const W = 1024, H = 640;
     g2.fillStyle = '#0d0d0f'; g2.fillRect(0, 0, W, H);
     g2.fillStyle = '#16161a'; g2.fillRect(0, 0, W, 56); g2.fillRect(0, 56, 190, H);
@@ -487,7 +487,7 @@ function start(renderer) {
   const screenTex = new THREE.CanvasTexture(screenCanvas);
   screenTex.generateMipmaps = true;
   screenTex.colorSpace = THREE.SRGBColorSpace;
-  screenTex.anisotropy = 8;
+  screenTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   // Näyttö: musta lasi reunasta reunaan, ohuet kehykset, alareunassa leveämpi leuka ja yläreunassa kameralovi
   const LIDD = LD - 1;
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x040405, roughness: 0.12, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
@@ -524,8 +524,9 @@ function start(renderer) {
     { frame: 62, polar: 58, azim: 25,  shift: 0.2,   explode: 0,    spin: 1 },  // alku
     { frame: 44, polar: 38, azim: -35, shift: -0.22, explode: 0,    spin: 0.6 },// palvelut (lähikuva)
     { frame: 54, polar: 74, azim: 4,   shift: 0.19,  explode: 0,    spin: 0.4, laptop: 1 },// kalentio (läppäri)
-    { frame: 150, polar: 66, azim: 160, shift: 0.24,  explode: 1,    spin: 0.7, up: 0.3 }, // työtapa (osina)
-    { frame: 150, polar: 60, azim: 230, shift: 0.24,  explode: 0.5,  spin: 0.8, up: 0.3 }, // hinnat
+    { frame: 120, polar: 28, azim: 100, shift: 0,     explode: 0.25, spin: 1.3 },// työmme (kone kauempana korttien takana)
+    { frame: 270, polar: 66, azim: 160, shift: 0.3,   explode: 1,    spin: 0.7, up: 0.2 }, // työtapa (osina, otsikon yläpuolella)
+    { frame: 170, polar: 60, azim: 230, shift: 0.24,  explode: 0.5,  spin: 0.8, up: 0.32 }, // hinnat
     { frame: 58, polar: 52, azim: 300, shift: -0.2,  explode: 0,    spin: 1 },  // yhteys (taas koossa)
   ];
   const sections = [...document.querySelectorAll('[data-cue]')];

@@ -209,7 +209,7 @@ p,li{text-wrap:pretty}
 .subpage #tyot h1{font-size:clamp(40px,6vw,72px)}
 .subpage #tyot .lead{color:var(--muted);max-width:60ch}
 .quote{margin:0 4px 14px;padding-left:14px;border-left:2px solid var(--accent)}
-.quote p{color:var(--ink);font-style:italic;font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.quote p{color:var(--ink);font-style:italic;font-size:16px;line-height:1.55}
 .quote footer{font-size:13px;color:var(--steel)}
 @media (max-width:800px){.subpage #tyot{padding-top:110px;padding-bottom:40px}.subpage .col{padding-top:0;background:none}}
 .foot a,.contact dd a{display:inline-block;padding-block:10px}
@@ -343,3 +343,32 @@ main{animation-delay:.45s}
   .top nav a{min-height:44px;display:inline-flex;align-items:center}
   .foot a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* Työmme etusivulla: isot selainikkunat, jotka kääntyvät suoriksi vieritettäessä (fx.js) */
+.showcase-sec{min-height:auto}
+.showcase{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);perspective:1400px}
+.sc{--t:0;transform:translateY(calc(var(--t) * 70px)) rotateX(calc(var(--t) * 22deg)) scale(calc(1 - var(--t) * .08));transform-origin:50% 100%;opacity:calc(1 - var(--t) * .6);will-change:transform}
+.sc:nth-child(even){margin-top:clamp(0px,8vw,120px)}
+.sc a{display:block;text-decoration:none;color:var(--ink);border-radius:12px;overflow:hidden;background:#0d0d0e;border:1px solid var(--line);
+  box-shadow:0 40px 80px -30px #000,0 0 0 1px #00000080;transition:border-color .25s,box-shadow .25s}
+.sc a:hover,.sc a:focus-visible{border-color:var(--accent);box-shadow:0 40px 90px -30px #000,0 0 60px -10px #e0702f55}
+.sc-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#17171a;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sc-bar i{width:9px;height:9px;border-radius:50%;background:#3a3a3e}
+.sc-bar span{margin-left:10px;padding:3px 12px;border-radius:999px;background:#0d0d0e}
+.sc img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sc a:hover img{transform:scale(1.03)}
+.sc-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 18px;flex-wrap:wrap}
+.sc-meta strong{font-size:20px}
+.sc-meta span{color:var(--muted);font-size:14px}
+#tyot .actions{margin-top:48px}
+@media (max-width:800px){
+  .showcase{grid-template-columns:1fr}
+  .sc:nth-child(even){margin-top:0}
+  /* Puhelimella ei tyhjiä ruudullisia: osio on sisällön korkuinen */
+  .sec:not(#alku){min-height:auto;padding-top:120px}
+  #alku{padding-top:28vh}
+}
+@media (prefers-reduced-motion:reduce){.sc{transform:none;opacity:1}}
+.who{margin:22px 0 0;padding:16px 18px;border-left:2px solid var(--accent);background:#ffffff08;color:var(--muted);font-size:15px;line-height:1.6;max-width:52ch}.who strong{color:var(--ink);display:block;margin-bottom:4px}
+.tags .own{border-color:var(--accent);color:var(--accent)}
+@media (max-width:800px){.sc{transform:translateY(calc(var(--t) * 28px)) rotateX(calc(var(--t) * 12deg))}}

@@ -120,3 +120,24 @@
   const dock = document.querySelector('.dock'), mf = document.querySelector('.mailform');
   if (dock && mf) new IntersectionObserver(([e]) => dock.classList.toggle('away', e.isIntersecting)).observe(mf);
 }
+
+// Työmme-kortit: kallistettu selainikkuna kääntyy suoraksi, kun se nousee näkyviin (--t 1 → 0).
+(() => {
+  const cards = [...document.querySelectorAll('.sc')];
+  if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const h = innerHeight;
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      // 1 kun kortin yläreuna on ruudun alareunassa, 0 kun se on noussut 40 % ruudusta
+      const t = Math.min(1, Math.max(0, (r.top - h * 0.55) / (h * 0.45)));
+      c.style.setProperty('--t', t.toFixed(3));
+    }
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  update();
+})();
