@@ -110,7 +110,7 @@ function start(renderer) {
   const isPhone = matchMedia('(max-width: 800px)').matches;
   let pixelRatio = Math.min(devicePixelRatio || 1, isPhone ? 1.5 : 2);
   renderer.setPixelRatio(pixelRatio);
-  renderer.setClearColor(0x000000, 1);
+  renderer.setClearColor(0xffffff, 1); // sivun valkoinen tausta
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.55;
 
@@ -133,7 +133,7 @@ function start(renderer) {
   panel(22, 14, 3.2, [-22, 20, 20]);            // pääsoftbox, vinosti ylhäältä
   panel(2.4, 34, 7, [30, 4, 12]);               // valolista: reunaviiva
   panel(2.4, 34, 4, [-30, 4, -14]);             // valolista toiselta puolelta
-  panel(16, 10, 3.4, [8, 22, -24], 0xff9a5c);   // lämmin kuparinen takavalo
+  panel(16, 10, 3.4, [8, 22, -24], 0xffffff);   // neutraali takavalo (keltainen värjäsi alumiinin)
   panel(40, 6, 0.35, [0, -20, 0]);              // heikko täyte alhaalta
   panel(30, 12, 1.4, [6, 30, 26]);              // pehmeä etuvalo ylhäältä
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -144,9 +144,9 @@ function start(renderer) {
   const mat = (color, metalness, roughness, extra = {}) =>
     new THREE.MeshPhysicalMaterial({ color, metalness, roughness, ...extra });
   const steel  = [mat(0x9aa0a6, 1, 0.42), mat(0xd2d6da, 1, 0.1)];
-  const copper = [mat(0xe07a3c, 1, 0.3), mat(0xf2a273, 1, 0.08)];
-  const dark   = [mat(0x18181a, 0.7, 0.5, { clearcoat: 0.7, clearcoatRoughness: 0.25 }), mat(0x55555a, 1, 0.15)];
-  const lineMat = new THREE.LineBasicMaterial({ color: 0xe0702f, transparent: true, opacity: 0.85 });
+  const copper = [mat(0xfedf6a, 1, 0.3), mat(0xfff0b0, 1, 0.08)]; // keltainen #fedf6a metallina
+  const dark   = [mat(0xe9e9e9, 0.15, 0.35, { clearcoat: 0.7, clearcoatRoughness: 0.25 }), mat(0xbdbdc2, 1, 0.15)]; // vaalea pohjalevy: musta teksti erottuu koneen päällä
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.75 });
 
   const machine = new THREE.Group();
   scene.add(machine);
@@ -232,7 +232,7 @@ function start(renderer) {
   const sparkVel = new Float32Array(SPARKS * 3);
   const sparkLife = new Float32Array(SPARKS);
   sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
-  const sparkMat = new THREE.PointsMaterial({ color: 0xffa060, size: 0.35, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+  const sparkMat = new THREE.PointsMaterial({ color: 0xe0b400, size: 0.35, transparent: true, opacity: 0.9, blending: THREE.NormalBlending, depthWrite: false });
   const sparks = new THREE.Points(sparkGeo, sparkMat);
   sparks.frustumCulled = false;
   const contact = new THREE.Vector3(Math.cos(theta1) * rA, 3.1, -Math.sin(theta1) * rA);
@@ -575,7 +575,7 @@ function start(renderer) {
   // Kuparinen hehku koneen kiihtyessä: oma ohut pinta, jonka läpinäkyvyyttä muutetaan.
   // (Ennen koko 2048 px näyttökuva piirrettiin ja ladattiin näytönohjaimelle uudelleen joka ruudulla.)
   const glowPlane = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH),
-    new THREE.MeshBasicMaterial({ color: 0xe0702f, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+    new THREE.MeshBasicMaterial({ color: 0xfedf6a, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
   glowPlane.rotation.x = Math.PI / 2;
   glowPlane.position.set(0, -0.2105, sz);
   // Heijastus näytön lasissa: lisätään vain kiilto kuvan päälle
