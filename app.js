@@ -28,7 +28,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const open = tools.hidden;
     tools.hidden = !open;
     play.setAttribute('aria-expanded', String(open));
-    play.textContent = open ? (EN ? 'Close' : 'Sulje') : (EN ? 'Try the 3D machine' : 'Kokeile 3D-konetta');
+    play.textContent = open ? (EN ? 'Close' : 'Sulje') : (EN ? 'Try the forge' : 'Kokeile sepän pajaa');
   });
   // Sähköpostiosoitteen kopiointi, jos koneella ei ole sähköpostiohjelmaa
   for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
@@ -810,7 +810,7 @@ function start(renderer) {
   };
   setDrawing(true);
   const bpBtn = document.getElementById('blueprint');
-  bpBtn.addEventListener('click', () => {
+  if (bpBtn) bpBtn.addEventListener('click', () => {
     const solid = bpBtn.getAttribute('aria-pressed') !== 'true';
     bpBtn.setAttribute('aria-pressed', String(solid));
     setDrawing(!solid);
@@ -845,7 +845,7 @@ function start(renderer) {
   });
   const centerV = new THREE.Vector3();
   function drawLabels(phone) {
-    const show = phone ? 0 : Math.min(1, Math.max(0, (cur.explode - 0.55) / 0.35));
+    const show = 0; // purkunäkymän nimet kuuluivat rataskoneelle
     labelLayer.style.opacity = String(show);
     if (show <= 0) return;
     const w = innerWidth, h = innerHeight;
@@ -956,7 +956,7 @@ function start(renderer) {
     if (!Number.isFinite(logoAway)) logoAway = 0;
     const mScale = Math.max(0.001, (1 - smooth(Math.min(1, L / 0.4))) * (1 - logoAway));
     machine.scale.setScalar(mScale);
-    machine.visible = mScale > 0.01;
+    machine.visible = false; // rataskone on korvattu sepällä (forge.js); 3D:ssä näkyy vain Kalention läppäri
     const lScale = smooth(Math.min(1, Math.max(0, (L - 0.45) / 0.4))); // alkaa vasta, kun kone on kokonaan poissa
     laptop.visible = lScale > 0.01;
     laptop.scale.setScalar(Math.max(0.001, lScale));

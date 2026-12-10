@@ -501,3 +501,25 @@ main{animation-delay:.45s}
 .hand svg{width:58px;height:34px;margin-top:12px;flex:none}
 .hand path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:none),(max-width:800px){.hand.hover-only{display:none}}
+/* Seppä takoo nettisivua (forge.js): kiinteästi taustalla, tekstin vastakkaisella puolella */
+#forge{position:fixed;top:50%;left:0;width:min(46vw,680px);z-index:1;pointer-events:none;opacity:0;
+  transform:translate(calc(100vw - 100% - 3vw),-46%) scale(.94);transition:opacity .5s ease,transform .8s cubic-bezier(.22,.8,.25,1)}
+#forge svg{display:block;width:100%;height:auto;overflow:visible}
+#forge .fg-step{margin:-4px 0 0 52%;font-family:"Reenie Beanie",cursive;font-size:30px;line-height:1;color:var(--ink);transform:rotate(-3deg)}
+#forge [data-s]{display:none;transform-box:fill-box;transform-origin:center}
+#forge [data-s].on{display:inline}
+#forge .fg-cur{animation:fg-blink 1s steps(1) infinite}
+@keyframes fg-blink{50%{opacity:0}}
+#forge .fg-monitor,#forge .fg-hot{transform-box:fill-box;transform-origin:bottom}
+#forge.on{opacity:1}
+#forge.right{transform:translate(calc(100vw - 100% - 3vw),-46%)}
+#forge.left{transform:translate(3vw,-40%)}
+#forge.low{transform:translate(calc(100vw - 100% - 2vw),-12%) scale(.8)}
+/* Puhelimella seppä näkyy vain aloitusnäkymässä otsikon yläpuolella */
+@media (max-width:800px){
+  #forge{width:80vw;top:92px;transform:translate(10vw,0) scale(.96)}
+  #forge.mobile{transform:translate(10vw,0)}
+  #forge .fg-step{font-size:22px}
+  #alku{padding-top:calc(52vw + 150px)}
+}
+@media (prefers-reduced-motion:reduce){#forge{transition:opacity .3s}#forge .fg-cur{animation:none}}
