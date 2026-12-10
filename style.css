@@ -475,7 +475,14 @@ main{animation-delay:.45s}
   animation:marquee 45s linear infinite;will-change:transform}
 /* Tasaväliset paikat: jokainen logo saa saman levyisen alueen, kuten wearedirect.co:ssa */
 .marquee-track li{flex:none;width:clamp(150px,17vw,246px);display:flex;justify-content:center}
-.marquee-track img{display:block;height:clamp(22px,2.2vw,30px);width:auto;max-width:70%;object-fit:contain;opacity:.45;filter:grayscale(1)}
+.marquee-track img{display:block;height:calc(var(--k,1)*clamp(22px,2.2vw,30px));width:auto;max-width:85%;object-fit:contain;opacity:.45;filter:grayscale(1)}
+/* Logojen koot tasattu: sama näkyvä pinta-ala kaikille leveydestä riippumatta (korkeus ∝ 1/√kuvasuhde).
+   Tint ja Pyörähuolto saavat hieman lisää, koska niissä on pientä tekstiä. */
+.marquee-track img[src$="maku.png"]{--k:1.05}
+.marquee-track img[src$="poljinpaja.png"]{--k:.74}
+.marquee-track img[src$="lautapojat.png"]{--k:.76}
+.marquee-track img[src$="tint.png"]{--k:1.32}
+.marquee-track img[src$="hpyorahuolto.png"]{--k:1.08}
 @keyframes marquee{to{transform:translate3d(-100%,0,0)}}
 @media (prefers-reduced-motion:reduce){
   .marquee{-webkit-mask-image:none;mask-image:none;justify-content:center}
