@@ -541,3 +541,10 @@ main{animation-delay:.45s}
 @media (prefers-reduced-motion:reduce){.sm-arm,.sm-sp{animation:none}}
 /* Puhelin: valmis seppä Yhteystietojen yläpuolella */
 @media (max-width:800px){#yhteys.sec{padding-top:calc(62vw + 30px)}#forge.mend{position:absolute}}
+/* Osioiden välit: tiiviimmät, ettei sivulle jää tyhjiä aukkoja */
+.sec:not(#alku){min-height:0;padding-top:110px;padding-bottom:70px}
+@media (max-width:800px){
+  .sec:not(#alku){padding-top:56px;padding-bottom:40px}
+  #yhteys.sec{padding-top:calc(62vw + 20px)}
+}
+@media (max-width:800px){.story{height:200vh}}
