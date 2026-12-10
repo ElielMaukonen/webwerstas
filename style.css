@@ -297,8 +297,9 @@ html{scroll-padding-top:110px}
 .viewtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .refs.list{grid-template-columns:1fr}
 .refs.list .ref{display:grid;grid-template-columns:240px 1fr;column-gap:24px;align-items:start}
-.refs.list .ref img{grid-row:1/span 6}
-.refs.list .ref>*:not(img){grid-column:2}
+.refs.list .ref .sc-view{grid-row:1/span 6}
+.refs.list .ref>*:not(.sc-view){grid-column:2}
+.refs.list .ref .sc-view{grid-column:1}
 
 /* Raahattava viesti-ikkuna */
 .mf-head{display:flex;justify-content:space-between;align-items:center}

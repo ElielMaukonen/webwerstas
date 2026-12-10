@@ -151,7 +151,8 @@
 // Työmme-kortit: vie hiiri kortin päälle, niin koko sivusto vierii ikkunassa ylhäältä alas
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const view of document.querySelectorAll('.sc-view[data-full]')) {
-    const link = view.closest('a');
+    // Etusivulla kortti on linkki, Työmme-sivulla artikkeli, jonka sisällä on linkki
+    const link = view.closest('a') || view.closest('.ref');
     let full = null;
     const go = () => {
       if (!full) {
@@ -161,7 +162,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
         full.decoding = 'async';
         full.src = view.dataset.full;
         view.appendChild(full);
-        full.addEventListener('load', () => { view.classList.add('ready'); if (link.matches(':hover, :focus-visible')) go(); }, { once: true });
+        full.addEventListener('load', () => { view.classList.add('ready'); if (link.matches(':hover, :focus-within')) go(); }, { once: true });
         return;
       }
       if (!full.complete) return;
@@ -176,8 +177,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     };
     link.addEventListener('pointerenter', go);
     link.addEventListener('pointerleave', back);
-    link.addEventListener('focus', go);
-    link.addEventListener('blur', back);
+    link.addEventListener('focusin', go);
+    link.addEventListener('focusout', back);
   }
 }
 
