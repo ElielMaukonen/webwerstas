@@ -876,7 +876,8 @@ function start(renderer) {
     // Herääminen: näyttökuvan kirkkaus 0 → 1 (materiaalin väri, ei uutta piirtoa)
     screen.material.color.setScalar(0.04 + 0.9 * wake);
     toastMesh.material.opacity = toast;
-    phoneScreen.material.opacity = toast; // asiakkaan vahvistus syttyy samalla hetkellä
+    // Puhelimen näyttö syttyy heti läppärin kanssa (ei odota ilmoitusta)
+    phoneScreen.material.opacity = reduceMotion ? 1 : smooth(Math.min(1, Math.max(0, since / 0.5)));
     toastMesh.position.z = toastZ + (1 - toast) * SH * 0.05;
     if (laptop.visible && Math.abs(power - (screen.userData.p ?? -1)) > 0.02) {
       screen.userData.p = power; drawScreen(power); screenTex.needsUpdate = true;
