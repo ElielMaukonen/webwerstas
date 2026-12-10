@@ -3,7 +3,8 @@ const EN = document.documentElement.lang === 'en'; // englanninkielinen versio (
 // Kaikki osat piirretään koodilla (three.js). Ei videoita, ei 3D-malleja.
 // Rakenne: 1) tekstin paljastus, 2) studio-valaistus, 3) osat, 4) kamerakäsikirjoitus, 5) silmukka.
 
-import * as THREE from './vendor/three.module.min.js';
+// three.js ladataan vasta sivun latauduttua (ks. boot), jotta teksti ja valikko toimivat heti.
+let THREE;
 
 document.documentElement.classList.add('js');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -86,7 +87,9 @@ updateReveals();
 const canvas = document.getElementById('scene');
 let renderer = null;
 // 3D käynnistetään vasta, kun sivun teksti on näkyvissä: sisältö tulee esiin nopeammin varsinkin puhelimella.
-function boot() {
+async function boot() {
+  try { THREE = await import('./vendor/three.module.min.js'); }
+  catch (e) { document.documentElement.classList.add('no-webgl'); return; }
   const phone = matchMedia('(max-width: 800px)').matches;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: !phone, powerPreference: 'high-performance' });
