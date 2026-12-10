@@ -311,3 +311,12 @@ html{scroll-padding-top:110px}
 .mailform input,.mailform textarea{scroll-margin-top:110px}
 @media (max-width:800px){.viewtoggle{display:none}}
 .refs.list .ref .quote{display:block}
+
+/* Avausanimaatio: näkyy aina kun sivu avataan tai päivitetään (myös Safarissa) */
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:#000;
+  border-bottom:2px solid var(--accent);transform:translateY(0);animation:intro-lift .75s cubic-bezier(.7,0,.2,1) .15s forwards}
+.top,main{animation:intro-rise .7s cubic-bezier(.2,.7,.2,1) .35s backwards}
+main{animation-delay:.45s}
+@keyframes intro-lift{to{transform:translateY(-101%)}}
+@keyframes intro-rise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){body::after{display:none}.top,main{animation:none}}
