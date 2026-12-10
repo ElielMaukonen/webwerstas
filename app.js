@@ -521,7 +521,6 @@ function start(renderer) {
   function drawScreen(glow) {
     if (shot.complete && shot.naturalWidth) {
       g2.drawImage(shot, 0, 0, 2048, 1280);
-      if (glow > 0) { g2.fillStyle = `rgba(224,112,47,${glow * 0.08})`; g2.fillRect(0, 0, 2048, 1280); }
       return;
     }
     g2.setTransform(2, 0, 0, 2, 0, 0);
@@ -573,6 +572,12 @@ function start(renderer) {
   );
   screen.rotation.x = Math.PI / 2;
   screen.position.set(0, -0.21, sz);
+  // Kuparinen hehku koneen kiihtyessä: oma ohut pinta, jonka läpinäkyvyyttä muutetaan.
+  // (Ennen koko 2048 px näyttökuva piirrettiin ja ladattiin näytönohjaimelle uudelleen joka ruudulla.)
+  const glowPlane = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH),
+    new THREE.MeshBasicMaterial({ color: 0xe0702f, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+  glowPlane.rotation.x = Math.PI / 2;
+  glowPlane.position.set(0, -0.2105, sz);
   // Heijastus näytön lasissa: lisätään vain kiilto kuvan päälle
   const gloss = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH),
     new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.06, metalness: 1, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 0.12 }));
@@ -595,7 +600,7 @@ function start(renderer) {
   // Oikea yläkulma: kankaan keskikohta (1668, 470) näytön pikseleinä
   const toastX = SW * (1668 - 1024) / 2048, toastZ = sz + SH * (640 - 470) / 1280;
   toastMesh.position.set(toastX, -0.212, toastZ);
-  hinge.add(bezel, screen, gloss, notch, cam, toastMesh);
+  hinge.add(bezel, screen, glowPlane, gloss, notch, cam, toastMesh);
   // Puhelin läppärin vieressä: asiakkaan näkymä samasta varauksesta Kalention varaussivulla.
   // Näyttö syttyy samaan aikaan kuin läppärin ilmoitus "Uusi varaus".
   const phoneCanvas = document.createElement('canvas');
@@ -879,9 +884,7 @@ function start(renderer) {
     // Puhelimen näyttö syttyy heti läppärin kanssa (ei odota ilmoitusta)
     phoneScreen.material.opacity = reduceMotion ? 1 : smooth(Math.min(1, Math.max(0, since / 0.5)));
     toastMesh.position.z = toastZ + (1 - toast) * SH * 0.05;
-    if (laptop.visible && Math.abs(power - (screen.userData.p ?? -1)) > 0.02) {
-      screen.userData.p = power; drawScreen(power); screenTex.needsUpdate = true;
-    }
+    glowPlane.material.opacity = power * 0.08;
     machine.rotation.x = pointerSmooth.y * 0.16;
     machine.rotation.z = -pointerSmooth.x * 0.1;
     machine.rotation.y = pointerSmooth.x * 0.25;
@@ -919,6 +922,11 @@ function start(renderer) {
       const fps = frames / fpsTimer;
       if (fps < 40 && pixelRatio > 1) {
         pixelRatio = Math.max(1, pixelRatio - 0.5);
+        renderer.setPixelRatio(pixelRatio);
+        resize();
+      } else if (fps < 40 && fps >= 24 && pixelRatio > 0.8) {
+        // Väliporras: noin 30 ruutua sekunnissa → hieman pienempi tarkkuus, rae-efekti säilyy
+        pixelRatio = 0.8;
         renderer.setPixelRatio(pixelRatio);
         resize();
       } else if (fps < 24 && pixelRatio > 0.6) {

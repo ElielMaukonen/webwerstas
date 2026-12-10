@@ -435,3 +435,5 @@ main{animation-delay:.45s}
 @media (prefers-reduced-motion:reduce){.story{height:auto}.st-pin{position:relative;height:auto;min-height:100vh;--p:1 !important}}
 /* Ilman WebGL:ää ei ole 3D-konetta: piilotetaan siihen viittaavat vihjeet ja painikkeet */
 .no-webgl .scribble,.no-webgl #alku .hint,.no-webgl .dock{display:none}
+/* Painallusvaste myös työkorteille, hintojen linkeille ja tarinan korteille (Apple: palaute heti painettaessa) */
+.sc a:active,.prices .pick:active,.dock .hold:active,.dock .toggle:active{transform:scale(.97);transition:transform .1s ease-out}
