@@ -482,3 +482,9 @@ main{animation-delay:.45s}
   .marquee-track{animation:none;flex-wrap:wrap;justify-content:center;row-gap:28px}
   .marquee-track[aria-hidden]{display:none}
 }
+/* Omistus- ja maksuehdot hintojen alla */
+.owner{margin:28px 0 20px;padding:20px 22px;border-left:4px solid var(--accent);background:var(--surface)}
+.owner h3{margin:0 0 10px}
+.owner ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.owner li{margin:0 0 6px}
+.owner strong{color:var(--ink)}
