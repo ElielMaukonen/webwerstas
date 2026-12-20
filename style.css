@@ -566,3 +566,5 @@ main{animation-delay:.45s}
 .hand.to-left svg{margin-top:14px}
 #play{transition:opacity .3s,transform .3s}
 #play.away{opacity:0;transform:translateY(12px);pointer-events:none}
+.marquee-track img[src$="kalentio.png"]{--k:1.08}
+.marquee-track img[src$="soittovuoro.png"]{--k:.95}
