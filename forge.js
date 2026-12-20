@@ -133,13 +133,13 @@
     show(0);
 
     // Missä kohtaa sivua seppä näkyy ja kummalla puolella (teksti on toisella puolella)
-    const places = { alku: 'right', palvelut: 'left', tyotapa: 'right low', yhteys: 'left' };
+    const places = { alku: 'right', palvelut: 'left', soittovuoro: 'left', tyotapa: 'right low', yhteys: 'left' };
     const sections = [...document.querySelectorAll('main section[id], body > section[id], section[id]')];
     const logos = document.querySelector('.logos');
     let place = '', curId = '';
     // Montako osaa näytöllä on valmiina missäkin kohdassa sivua: joka kerta, kun seppä tulee taas
     // näkyviin, työ on edennyt, ja vasta Yhteystiedoissa sivu on valmis.
-    const stageAt = { alku: 1, palvelut: 3, kalentio: 4, tarina: 4, tyot: 5, tyotapa: 6, hinnat: 6, yhteys: 7 };
+    const stageAt = { alku: 1, palvelut: 3, kalentio: 4, soittovuoro: 4, tarina: 4, tyot: 5, tyotapa: 6, hinnat: 6, yhteys: 7 };
     function where() {
       const mid = innerHeight / 2;
       let best = null, bestD = Infinity;
