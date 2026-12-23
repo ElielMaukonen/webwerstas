@@ -568,3 +568,5 @@ main{animation-delay:.45s}
 #play.away{opacity:0;transform:translateY(12px);pointer-events:none}
 .marquee-track img[src$="kalentio.png"]{--k:.8}
 .marquee-track img[src$="soittovuoro.png"]{--k:.76}
+/* Puhelimella otsikko näkyy heti ilman sisääntuloanimaatiota (nopeampi LCP). Sääntö on lopussa, koska yllä oleva .split-määrittely muuten kumoaisi sen. */
+@media (max-width:800px){.split .w>span{transform:none;transition:none}}
